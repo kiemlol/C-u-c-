@@ -1,0 +1,68 @@
+# Sông Mơ
+
+A playable browser fishing game, in Vietnamese, built with Three.js and the [Papercraft skill](https://github.com/xikhar/papercraft). Procedural assets; no generated or third-party image assets.
+
+## Run
+
+Node 22+:
+
+```sh
+npm ci
+npm run dev
+```
+
+Port 3000, bound to 0.0.0.0. `npm run build` creates `dist/` for static hosting.
+
+## Play
+
+Enter a name. Your figure walks to the river and sits down. Click “Giật cần” to catch a fish (3-second cooldown); “Thử quà tặng” awards 350 points. Simulated anglers catch fish every 7 game seconds. The top 3 players with at least 1,000 points occupy the upper river. Rank changes move figures along the stairs to their new seats. Room settings adjust the score threshold and 1–6 upper seats. LocalStorage preserves your session. Maximum 24 anglers.
+
+The fish notebook tracks your discoveries. Sound, zoom, drag-to-look, interface-free stream view and responsive layouts are included. Press Escape to leave stream view.
+
+## TikTok integration status
+
+**This is a local simulation, not a connected TikTok LIVE client.** No real gifts are charged or received. No TikTok account is configured. A production bridge must receive real room events and validate them on a server; do not put API secrets in the browser. The current event interface accepts normalized events via `window.songMo.event()`:
+
+```js
+// playerId is the internal numeric ID in window.songMo.game.players.
+songMo.event({ type: 'gift', playerId: 12, points: 350 });
+songMo.event({ type: 'catch', playerId: 12 });
+```
+
+Multiple devices are not synchronized; rankings currently belong to one browser. No authentication, payments, production server, or live audience service is included.
+
+## Verification
+
+`npm test` checks game rules, rank changes and persistence.
+
+`node tests/browser.cjs` runs headless Chromium at `/usr/bin/chromium`: join, fish, gifts, promotion/demotion, collection, settings, persistence, cinema view and phone layout. `node tests/capture.cjs` produces a deterministic settled desktop screenshot through the skill's fixed-step harness. Images are in `frames/`.
+
+## Paper design
+
+The complete paper specification is at the beginning of `scene.js`. `harness.js` and `vendor/lib` are the unmodified Papercraft runtime, under MIT; see `vendor/LICENSE`. All scene pieces and gameplay are written for this fishing valley. `?test` renders the tree, rock and flower material test; `?diag=key` checks shadows with the key alone; `?size=1080x1920` renders a vertical scene. The normal phone UI is also responsive.
+
+## Living river update
+
+Twelve fish species with small, medium and large paper models, segmented fins and moving tails. River highlights drift downstream; falling foam strokes and expanding splash rings animate the waterfall. Ambient fish breach on both levels.
+
+Each catch is a 9-second deterministic cycle: bite 1s, fight 3.5s (sideways/near/far runs and breaches), hoist 1.2s, wriggle display 2s, recast 1.3s. The line begins at the transformed rod tip; the hook and fish mouth move together. Score and notebook update only after the 2-second display. Walking and rank relocation wait until the rig finishes recasting. The player's next bite starts automatically after 15 seconds when simulation is not paused.
+
+`npm test` includes continuous pose and game rule tests. `node tests/river-browser.cjs` checks the catch phases, mouth attachment, deferred scoring and 12-species notebook on port 3002.
+
+## Character and camera update
+
+Original chibi anglers inspired by the supplied layout reference: big readable faces, colored fishing vests, hair and brimmed hats, with paper profiles for depth. Expressions change between neutral/blink, surprise, effort and joy. Walking swings opposite arms/legs; fishing has breathing, braced pulling, head motion, celebration and recasting. The pole grip follows the right hand.
+
+Seating rows now use 6.4-unit spacing, extending the 24-player lower-bank capacity to z=56. River, floating highlights, jump zones, shore foliage and trees continue beyond z=90; the ground extends to z=155.
+
+The event camera prioritizes big-fish bites over joining players, queues joining events, and visits a different random angler during quiet periods. Targets pan at a bounded speed with eased zoom; focus and shadow coverage track the camera. The camera status button toggles automatic shots versus overview, and the reset-view button returns to overview before resuming tours.
+
+`node tests/characters-browser.cjs` checks walking, surprise/effort/happy states, extended lower seats, join and big-fish shots, touring, camera toggles and portrait rendering.
+
+## Balanced camera and guest testing
+
+Overview aims at the river centerline, with zero yaw. Cinema closeups aim slightly toward the selected bank while preserving both banks and removing the unused outer woodland. HUD space is accounted for separately in the projection using the leaderboard's actual bounds. Portrait and desktop compositions no longer share a fixed world-space right offset.
+
+The “Thêm người thử” button is available with the HUD visible and in cinema mode. Each click adds a separate zero-point guest through the same join-event path, walks them to an empty seat, and directs a joining shot without replacing your own player. It resumes automatic camera and immediately retargets the test visitor unless a big-fish shot is active. The existing 24-seat room limit applies and reports a message when full.
+
+`tests/framing.test.js` checks composition across banks and HUD modes. `node tests/framing-browser.cjs` checks portrait cinema overview, both-bank visibility on left and right closeups, repeated guest additions, camera targets, and player identity.

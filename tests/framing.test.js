@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';import {cameraFraming} from '../camera-framing.js';
+for(const width of [390,1440])for(const bank of [-1,1]){const f=cameraFraming({riverX:2,actorX:2+bank*6.2,portrait:width<800,cinema:true,width,sidebarLeft:width*.55});assert.equal(f.screenCenter,.5);assert.equal(f.x,2+bank*.8);assert.equal(f.distance,58);}
+const hud=cameraFraming({riverX:0,actorX:6.2,portrait:true,cinema:false,width:390,sidebarLeft:207});assert.ok(hud.screenCenter<.3);assert.equal(hud.x,3.7);const overview=cameraFraming({riverX:-1,cinema:true,width:390});assert.equal(overview.x,-1);assert.equal(overview.screenCenter,.5);console.log('Passed symmetric river framing, bank-aware closeups, HUD space and full-width cinema.');
