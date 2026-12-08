@@ -9,6 +9,7 @@ export const FISH=original.map((f,i)=>({...f,size:[0.7, 1.05, 0.8, 1.3, 1.2, 2][
 {name:'Cá hải tượng đỏ',icon:'🐟',size:2.8,points:800,rarity:'Huyền thoại',color:'#b5755c',weight:0.9},
 {name:'Long ngư hắc kim',icon:'🐟',size:3.2,points:1200,rarity:'Thần thoại',color:'#475d70',weight:0.6},
 ]);
+const SMALL_FISH=FISH.filter(f=>!isBigFish(f));
 const initial=[['Linh Mây',1850,'#d8b385'],['Cáo Nhỏ',1620,'#cba38c'],['Minh Anh',1340,'#b3c2a4'],['Mộc Miên',920,'#bec9ac'],['Gió Hạ',780,'#b7c7c6'],['An Nhiên',650,'#d6c294'],['Bông Gòn',540,'#c8a9b1'],['Khoai Tây',460,'#a5b7cc'],['Mèo Lười',380,'#cbb894'],['Trà Đào',290,'#cfaaa2'],['Nắng Mai',210,'#c9c89c'],['Mít Nhỏ',150,'#9bb8a3']];
 export class FishingGame{
  constructor(saved){this.players=saved?.players?.length?saved.players:initial.map(([name,score,color],id)=>({id,name,score,color,catches:[]}));this.nextId=Math.max(...this.players.map(p=>p.id))+1;this.me=saved?.me??null;this.threshold=saved?.threshold??1000;this.slots=saved?.slots??3;this.seed=824;this.paused=saved?.paused??false;this.activeFishingCycles=new Map();this.nextFishingCycleId=0;this.bigFishOwnerId=null;this.bigFishCycleId=null;this.recalculate();}
@@ -18,7 +19,7 @@ export class FishingGame{
  join(name){name=name.trim();if(!name)throw Error('Nhập tên của bạn để chọn chỗ câu nhé.');if(this.me!==null)return this.players.find(p=>p.id===this.me);const p=this.addPlayer(name);this.me=p.id;return p;}
  points(id,amount){const p=this.players.find(p=>p.id===id);if(!p)throw Error('Không tìm thấy người chơi.');p.score=Math.max(0,p.score+amount);this.recalculate();return p;}
  get bigFishLocked(){return this.bigFishOwnerId!==null;}
- rollFish(){this.sweepFishing();const allowed=this.bigFishLocked?FISH.filter(f=>!isBigFish(f)):FISH;let r=this.random()*allowed.reduce((n,f)=>n+f.weight,0);for(const f of allowed){r-=f.weight;if(r<0)return f;}return allowed.at(-1);}
+ rollFish({smallOnly=false}={}){this.sweepFishing();const allowed=smallOnly||this.bigFishLocked?SMALL_FISH:FISH;let r=this.random()*allowed.reduce((n,f)=>n+f.weight,0);for(const f of allowed){r-=f.weight;if(r<0)return f;}return allowed.at(-1);}
  beginFishing(id,spec,at){
   this.sweepFishing();
   if(!this.players.some(p=>p.id===id)||!FISH.includes(spec)||this.activeFishingCycles.has(id)||(isBigFish(spec)&&this.bigFishLocked))return null;

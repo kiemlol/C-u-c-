@@ -71,4 +71,8 @@ The overview-first scheduling and room-wide single-big-fish rules are documented
 
 ## Camera V3 and 60-player map
 
-The current overview visits a local river window instead of fitting the entire room. Its river progress pauses for events and resumes afterward. Small-fish opportunities occur every 12–20 seconds and ordinary tours every 20–30 seconds, with at least eight seconds of overview before either. Capacity is now 60, with extended downstream seating and scenery. See [CAMERA_V3_REPORT.md](CAMERA_V3_REPORT.md) for architecture, configuration, baseline comparisons, test details and measured limitations; older update sections above describe historical versions.
+V3 introduced an overview that visits a local river window instead of fitting the entire room. Its river progress pauses for events and resumes afterward. Its initial cadence used small-fish opportunities every 12–20 seconds and ordinary tours every 20–30 seconds. The feedback update below supersedes the ordinary-tour policy. Capacity is now 60, with extended downstream seating and scenery. See [CAMERA_V3_REPORT.md](CAMERA_V3_REPORT.md) for architecture, configuration, baseline comparisons, test details and measured limitations; older update sections above describe historical versions.
+
+## Camera feedback fixes
+
+The latest update disables automatic idle tours, fairly randomizes fresh small-fish subjects across guests and the self-player, increases guest small-fish activity, moves overview closer, and removes lower-bank foreground blur. [CAMERA_FEEDBACK_FIX.md](CAMERA_FEEDBACK_FIX.md) describes this policy and its tests; the earlier V3 cadence/report is historical.

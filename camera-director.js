@@ -11,7 +11,7 @@ export class CameraDirector{
  setMode(mode,id=null){if(!Object.values(MODES).includes(mode))throw Error('Unknown camera mode');this.mode=mode;this.followId=id;}
  request(id,kind,t,data={}){
   if(!PRIORITY[kind]||kind==='fish')return false;
-  if(kind==='tour'&&(!this.auto||this.shot||t-this.overviewSince<this.config.OVERVIEW_MIN_DURATION))return false;
+  if(kind==='tour'&&(!this.config.IDLE_TOUR_ENABLED||!this.auto||this.shot||t-this.overviewSince<this.config.OVERVIEW_MIN_DURATION))return false;
   if(kind==='gift'){let burst=this.giftBursts.get(id);if(!burst||t-burst.at>3)burst={at:t,points:0};burst.points+=data.points??this.config.giftThreshold;this.giftBursts.set(id,burst);if(burst.points<this.config.giftThreshold)return false;data={...data,points:burst.points};burst.points=0;}
   const duplicate=this.shot?.id===id&&this.shot.kind===kind?this.shot:this.queue.find(e=>e.id===id&&e.kind===kind);
   if(duplicate){duplicate.points=(duplicate.points||0)+(data.points||0);if(kind==='gift')duplicate.until=Math.max(duplicate.until,Math.min(duplicate.started+8,t+3));return true;}
@@ -23,7 +23,7 @@ export class CameraDirector{
   return true;
  }
  activate(e,t){e.started=t;e.until=t+(e.kind==='gift'?4:e.kind==='tour'?(e.groupSize>1?this.config.IDLE_TOUR_DURATION_MAX:this.config.IDLE_TOUR_DURATION_MIN+this.random()*(this.config.IDLE_TOUR_DURATION_MAX-this.config.IDLE_TOUR_DURATION_MIN)):e.kind==='fish'?this.config.SMALL_FISH_MAX_DURATION:10);this.shot=e;this.lastId=e.id;this.lastSwitch=t;if(e.kind==='gift')this.lastGift.set(e.id,t);}
- valid(e,t,ctx){if(t>e.expires)return false;if(!ctx)return this.shot===e?t<e.until:t<e.expires;const a=ctx.actors.get(e.id);if(!a)return false;const rig=ctx.rigs.get(e.id);
+ valid(e,t,ctx){if(e.kind==='tour'&&!this.config.IDLE_TOUR_ENABLED)return false;if(t>e.expires)return false;if(!ctx)return this.shot===e?t<e.until:t<e.expires;const a=ctx.actors.get(e.id);if(!a)return false;const rig=ctx.rigs.get(e.id);
   if((e.kind==='big-fish'||e.kind==='fish')&&this.shot!==e&&rig?.phase==='display'&&t-rig.cycle.at>6.9)return false;
   if(e.kind==='big-fish'||e.kind==='fish')return !!rig?.cycle&&isBigFish(rig.cycle.spec)===(e.kind==='big-fish')&&rig.cycle.at===(e.cycleAt??rig.cycle.at)&&(e.cycleId===undefined||rig.cycle.id===e.cycleId)&&(!!PHASE_SHOTS[rig.phase]||(e.kind==='big-fish'&&rig.phase==='recast'))&&(e.kind!=='fish'||t<e.until);
   if(e.kind==='join')return a.route.length>0||t-(e.settledAt??t)<1.5;
@@ -40,10 +40,10 @@ export class CameraDirector{
   this.queue=this.queue.filter(e=>players.some(p=>p.id===e.id)&&this.valid(e,t,ctx));
   const candidate=this.queue[0];if(candidate&&(!this.shot||(candidate.priority>this.shot.priority&&this.shot.kind!=='big-fish'&&(this.shot.state!=='FISH_SHOWCASE'||candidate.kind==='big-fish')&&(candidate.kind==='big-fish'||t-this.lastSwitch>this.config.minHold)))){if(!this.shot||candidate.kind==='big-fish'||candidate.id===this.shot.id||t-this.lastSwitch>=this.config.cooldown)this.activate(this.queue.shift(),t);}
   const lowAllowed=!this.shot&&t-this.overviewSince>=this.config.OVERVIEW_MIN_DURATION;
-  const tourDue=t>=this.nextTour,smallDue=t>=this.smallFish.nextAt;
+  const tourDue=this.config.IDLE_TOUR_ENABLED&&t>=this.nextTour,smallDue=t>=this.smallFish.nextAt;
   const preferTour=tourDue&&(!smallDue||this.nextTour<=this.smallFish.nextAt||this.lastLowKind==='fish');
   const small=this.smallFish.poll(t,ctx,players,lowAllowed&&!preferTour);if(small){this.activate(small,t);this.lastLowKind='fish';}
-  if(!this.shot&&lowAllowed&&(tourDue||((this.smallFish.lastMissAt===t||this.smallFish.retryUntil!==null)&&t-(this.lastTourStarted??0)>=this.config.IDLE_TOUR_INTERVAL_MIN))&&players.length){
+  if(this.config.IDLE_TOUR_ENABLED&&!this.shot&&lowAllowed&&(tourDue||((this.smallFish.lastMissAt===t||this.smallFish.retryUntil!==null)&&t-(this.lastTourStarted??0)>=this.config.IDLE_TOUR_INTERVAL_MIN))&&players.length){
    const eligible=players.filter(p=>!ctx||!ctx.actors.get(p.id)?.route.length),others=eligible.filter(p=>p.id!==this.lastId),available=others.length?others:eligible;
    available.sort((a,b)=>(this.exposure.get(a.id)||0)-(this.exposure.get(b.id)||0)||a.id-b.id);
    const least=this.exposure.get(available[0]?.id)||0,pool=available.filter(p=>(this.exposure.get(p.id)||0)<=least+6),p=pool[Math.floor(this.random()*pool.length)];

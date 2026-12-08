@@ -1,10 +1,10 @@
-export const OVERVIEW_PATH_CONFIG={speed:.9,minLength:28,maxLength:40,turnDistance:4,contextPadding:1};
+export const OVERVIEW_PATH_CONFIG={speed:.9,minLength:26,maxLength:38,turnDistance:4,contextPadding:1};
 // State advances only while overview is actually selected; interruptions never reset it.
 export class RiverOverviewPath{
  constructor(config={}){this.config={...OVERVIEW_PATH_CONFIG,...config};this.center=null;this.direction=1;this.velocity=0;this.distanceTravelled=0;this.low=0;this.high=0;this.length=28;}
  update(dt,lo,hi,count,active=true){
   if(!Number.isFinite(lo)||!Number.isFinite(hi)){lo=-24;hi=-4;}
-  this.count=count;const range=Math.max(0,hi-lo);this.length=Math.min(this.config.maxLength,Math.max(this.config.minLength,28+count*.3));
+  this.count=count;const range=Math.max(0,hi-lo);this.length=Math.min(this.config.maxLength,Math.max(this.config.minLength,this.config.minLength+count*.3));
   const inset=Math.min(this.length/2,range/2),smallTravel=Math.min(3,range*.2+1);
   if(count<=6)this.length=Math.min(this.length,Math.max(20,range+16));
   this.low=range>this.length?lo+inset:(lo+hi)/2-smallTravel;this.high=range>this.length?hi-inset:(lo+hi)/2+smallTravel;
@@ -20,7 +20,7 @@ export class RiverOverviewPath{
    this.distanceTravelled+=Math.abs(this.center-before);remaining-=h;
   }return this;
  }
- get contextPadding(){const k=Math.max(0,Math.min(1,((this.count||1)-8)/16));return this.config.contextPadding*(1+.5*k*k*(3-2*k));}
+ get contextPadding(){const k=Math.max(0,Math.min(1,((this.count||1)-8)/16));return this.config.contextPadding*(1+.2*k*k*(3-2*k));}
  resumeNear(z){if(this.center!==null&&Math.abs(z-this.center)>this.length){this.center=Math.max(this.low,Math.min(this.high,z));this.velocity=0;}}
  reset(){Object.assign(this,new RiverOverviewPath(this.config));}
 }
