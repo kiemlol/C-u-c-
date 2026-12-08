@@ -1,0 +1,33 @@
+{
+  "visits": 6,
+  "heldWideDistance": 118.85709361698181,
+  "heldPhysicalDistance": 118.58680801227551,
+  "maxPhysicalDistanceDrift": 2.842170943040401e-14,
+  "maxDistanceDrift": 0.003440123382816296,
+  "minZ": 11.016531018032568,
+  "maxZ": 158.5829823284315,
+  "directFishTransition": {
+    "from": 5,
+    "to": 45,
+    "intermediateOverview": false
+  },
+  "regionalReturn": {
+    "shot": null,
+    "goalZ": 17.09023975711316,
+    "actorZ": 132.8,
+    "visit": {
+      "serial": 7,
+      "id": 8,
+      "z": 17.09023975711316,
+      "fromZ": 133.07161565630682,
+      "afterEvent": true,
+      "at": 92.999999999996
+    },
+    "flow": {
+      "chains": 1,
+      "regionalReturns": 1
+    },
+    "goalFov": 28
+  },
+  "errors": []
+}

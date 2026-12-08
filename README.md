@@ -75,4 +75,9 @@ V3 introduced an overview that visits a local river window instead of fitting th
 
 ## Camera feedback fixes
 
-The latest update disables automatic idle tours, fairly randomizes fresh small-fish subjects across guests and the self-player, increases guest small-fish activity, moves overview closer, and removes lower-bank foreground blur. [CAMERA_FEEDBACK_FIX.md](CAMERA_FEEDBACK_FIX.md) describes this policy and its tests; the earlier V3 cadence/report is historical.
+The previous feedback update disabled automatic idle tours, fairly randomizes fresh small-fish subjects across guests and the self-player, increases guest small-fish activity, moves overview closer, and removes lower-bank foreground blur. [CAMERA_FEEDBACK_FIX.md](CAMERA_FEEDBACK_FIX.md) describes this policy and its tests; the earlier V3 cadence/report is historical.
+
+
+## Flexible overview and camera flow
+
+Auto overview can now rapidly visit another populated river region while holding its wide lens. A completed fish shot can lead directly to a different fresh catch or to overview elsewhere, without a mandatory return to the old anchor. [CAMERA_VARIETY_REPORT.md](CAMERA_VARIETY_REPORT.md) documents settings, regression tests and visual evidence.

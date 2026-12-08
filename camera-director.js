@@ -4,7 +4,7 @@ export const MODES={AUTO:'AUTO',OVERVIEW:'OVERVIEW',FOLLOW:'FOLLOW',MANUAL:'MANU
 export const PHASE_SHOTS={bite:'FISH_BITE',fight:'FISH_FIGHT',hoist:'FISH_HOIST',display:'FISH_SHOWCASE'};
 const PRIORITY={'big-fish':7,gift:6,promotion:5,join:4,fish:3,tour:2};
 export class CameraDirector{
- constructor(config={}){this.config={...CAMERA_CADENCE,giftThreshold:350,minHold:1.2,cooldown:1.5,maxQueue:24,giftCooldown:8,...config};this.mode='AUTO';this.shot=null;this.queue=[];this.lastId=null;this.seed=42;this.nextTour=this.tourInterval();this.overviewSince=0;this.smallFish=new SmallFishScheduler(this.config);this.reason='OVERVIEW';this.exposure=new Map();this.lastSwitch=-99;this.lastGift=new Map();this.giftBursts=new Map();this.followId=null;this.lastTickMode='AUTO';}
+ constructor(config={}){this.config={...CAMERA_CADENCE,giftThreshold:350,minHold:1.2,cooldown:1.5,maxQueue:24,giftCooldown:8,...config};this.mode='AUTO';this.shot=null;this.queue=[];this.lastId=null;this.seed=42;this.nextTour=this.tourInterval();this.overviewSince=0;this.overviewHoldUntil=this.config.OVERVIEW_MIN_DURATION;this.overviewMoveSerial=0;this.overviewMove=null;this.flowStats={chains:0,regionalReturns:0};this.smallFish=new SmallFishScheduler(this.config);this.reason='OVERVIEW';this.exposure=new Map();this.lastSwitch=-99;this.lastGift=new Map();this.giftBursts=new Map();this.followId=null;this.lastTickMode='AUTO';}
  random(){this.seed=(1664525*this.seed+1013904223)>>>0;return this.seed/4294967296;}
  tourInterval(){return this.config.IDLE_TOUR_INTERVAL_MIN+this.random()*(this.config.IDLE_TOUR_INTERVAL_MAX-this.config.IDLE_TOUR_INTERVAL_MIN);}
  get auto(){return this.mode==='AUTO';}set auto(v){this.mode=v?'AUTO':'OVERVIEW';}
@@ -31,15 +31,22 @@ export class CameraDirector{
   return t<e.until;
  }
  tick(t,players,ctx){
-  if(this.lastTickMode!==this.mode){if(this.mode==='AUTO'){this.overviewSince=t;if(this.shot?.kind==='fish'||this.shot?.kind==='tour')this.shot=null;this.queue=this.queue.filter(e=>e.kind!=='fish'&&e.kind!=='tour');}this.lastTickMode=this.mode;}
+  if(this.lastTickMode!==this.mode){if(this.mode==='AUTO'){this.overviewSince=t;this.overviewHoldUntil=t+this.config.OVERVIEW_MIN_DURATION;if(this.shot?.kind==='fish'||this.shot?.kind==='tour')this.shot=null;this.queue=this.queue.filter(e=>e.kind!=='fish'&&e.kind!=='tour');}this.lastTickMode=this.mode;}
   if(this.mode==='MANUAL'||this.mode==='OVERVIEW')return null;
   if(this.mode==='FOLLOW'){const p=players.find(p=>p.id===this.followId);return p?{id:p.id,kind:'follow',state:PHASE_SHOTS[ctx?.rigs.get(p.id)?.phase]||'IDLE_TOUR'}:null;}
+  let completed=null;
   if(this.shot){const a=ctx?.actors.get(this.shot.id);if(a&&!a.route.length&&this.shot.settledAt===undefined)this.shot.settledAt=t;
-   if(!this.valid(this.shot,t,ctx)){this.shot=null;this.overviewSince=t;}
+   if(!this.valid(this.shot,t,ctx)){completed=this.shot;this.shot=null;this.overviewSince=t;this.overviewHoldUntil=t+this.config.OVERVIEW_MIN_DURATION+this.random()*this.config.OVERVIEW_HOLD_JITTER;}
   }
   this.queue=this.queue.filter(e=>players.some(p=>p.id===e.id)&&this.valid(e,t,ctx));
   const candidate=this.queue[0];if(candidate&&(!this.shot||(candidate.priority>this.shot.priority&&this.shot.kind!=='big-fish'&&(this.shot.state!=='FISH_SHOWCASE'||candidate.kind==='big-fish')&&(candidate.kind==='big-fish'||t-this.lastSwitch>this.config.minHold)))){if(!this.shot||candidate.kind==='big-fish'||candidate.id===this.shot.id||t-this.lastSwitch>=this.config.cooldown)this.activate(this.queue.shift(),t);}
-  const lowAllowed=!this.shot&&t-this.overviewSince>=this.config.OVERVIEW_MIN_DURATION;
+  if(!this.shot&&completed){
+   const fishing=completed.kind==='fish'||completed.kind==='big-fish',chance=completed.kind==='big-fish'?this.config.BIG_FISH_CHAIN_CHANCE:this.config.FISH_CHAIN_CHANCE;
+   const next=fishing&&(completed.chainDepth||0)<this.config.FISH_CHAIN_MAX&&this.random()<chance?this.smallFish.pick(t,ctx,players,completed.id):null;
+   if(next){next.chainDepth=(completed.chainDepth||0)+1;this.activate(next,t);this.lastLowKind='fish';this.flowStats.chains++;}
+   else{this.overviewMove={serial:++this.overviewMoveSerial,fromId:completed.id};this.flowStats.regionalReturns++;}
+  }
+  const lowAllowed=!this.shot&&t>=this.overviewHoldUntil&&t-this.overviewSince>=this.config.OVERVIEW_MIN_DURATION;
   const tourDue=this.config.IDLE_TOUR_ENABLED&&t>=this.nextTour,smallDue=t>=this.smallFish.nextAt;
   const preferTour=tourDue&&(!smallDue||this.nextTour<=this.smallFish.nextAt||this.lastLowKind==='fish');
   const small=this.smallFish.poll(t,ctx,players,lowAllowed&&!preferTour);if(small){this.activate(small,t);this.lastLowKind='fish';}
@@ -53,6 +60,6 @@ export class CameraDirector{
   if(this.shot){const phase=ctx?.rigs.get(this.shot.id)?.phase;this.shot.state=(this.shot.kind==='big-fish'||this.shot.kind==='fish')?(PHASE_SHOTS[phase]||(phase==='recast'?'FISH_SHOWCASE':'FISH_BITE')):({join:'JOIN_FOLLOW',promotion:'RANK_PROMOTION',gift:'GIFT_SPOTLIGHT',tour:'IDLE_TOUR'}[this.shot.kind]);this.exposure.set(this.shot.id,(this.exposure.get(this.shot.id)||0)+Math.max(0,t-(this.previousTime??t)));}
   this.previousTime=t;this.reason=this.shot?.state||'OVERVIEW';return this.shot;
  }
- overview(t){this.shot=null;this.queue=[];this.overviewSince=t;this.reason='OVERVIEW';}
+ overview(t){this.shot=null;this.queue=[];this.overviewSince=t;this.overviewHoldUntil=t+this.config.OVERVIEW_MIN_DURATION;this.overviewMove=null;this.reason='OVERVIEW';}
  reset(){const mode=this.mode,followId=this.followId;Object.assign(this,new CameraDirector(this.config));this.mode=mode;this.followId=followId;}
 }
