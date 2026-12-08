@@ -3,27 +3,17 @@ import {fishingPose,CYCLE_SECONDS} from './fishing-cycle.js';
 import {FISH} from './game.js';
 import {RIVER_END} from './world-config.js';
 import {isBigFish} from './fishing-rules.js';
+import {createFishAssetFactory} from './fish-assets.js';
 // Cut outlines point their mouth at the origin; the fish can wriggle without detaching from the hook.
 export function createRiverLife({H,card,ellipse,rect,rx,game}){
- const templates=new Map(),rigs=new Map(),currents=[],falls=[],wild=[],ripples=[];
- function fishAsset(spec){
-  if(templates.has(spec))return templates.get(spec).clone(true);
-  const big=isBigFish(spec),c=spec.color,g=new THREE.Group(),hinge=new THREE.Group();g.add(hinge);
-  const outline=[[0,0],[-.18,.2],[-.55,.42],[-1.02,.4],[-1.45,.12],[-1.47,-.12],[-1,-.36],[-.5,-.32],[-.12,-.13]];
-  const body=card(outline,c,P=>{P.gradient(c,'#283e4b');P.layer([[-.15,-.08],[-.6,-.22],[-1.32,-.08],[-1,-.31],[-.5,-.3]],'#d9d1a6');P.layer(g=>{for(let row=0;row<3;row++)for(let j=0;j<5;j++){g.fillStyle=(row+j)%2?'#c5b574':'#809d99';g.beginPath();g.ellipse(-.4-j*.18,-.13+row*.14,.075,.065,0,0,Math.PI);g.fill();}});if(big)P.layer([[-.38,.25],[-.6,.32],[-.53,-.1],[-.4,-.17]],'#314952');P.layer(ellipse(-.17,.09,.09,.09),'#f0d49a');P.layer(ellipse(-.15,.09,.045,.055),'#243c43');P.rim();});hinge.add(body);
-  const finColor=big?'#cb9b4f':'#ce9c91';const dorsal=card([[-.5,.29],[-.65,.7],[-.83,.44],[-1.2,.65],[-1.25,.22]],finColor);dorsal.position.z=-.09;hinge.add(dorsal);
-  const lower=card([[-.65,-.17],[-.9,-.65],[-1.1,-.28]],finColor);lower.position.z=.09;hinge.add(lower);
-  const tailPivot=new THREE.Group();tailPivot.position.x=-1.4;
-  tailPivot.add(card([[0,0],[-.6,.45],[-.48,0],[-.6,-.4]],finColor,P=>{P.gradient(finColor,c);P.layer([[0,0],[-.55,.36],[-.27,0]],'#dbc48a');P.rim();}));hinge.add(tailPivot);
-  if(big){const armor=card([[-.4,.2],[-.7,.45],[-1,.4],[-1.25,.15]],'#d5bc7b');armor.rotation.x=.45;armor.position.z=.1;hinge.add(armor);}
-  g.scale.setScalar(spec.size*.75);g.userData.spec=spec;templates.set(spec,g);return g.clone(true);
- }
+ const rigs=new Map(),currents=[],falls=[],wild=[],ripples=[];
+ const fishAsset=createFishAssetFactory({card,ellipse});
  function ripple(x,y,z,strength=1){let r=ripples.find(r=>!r.on);if(!r){if(ripples.length>32)return;const node=new THREE.Mesh(new THREE.RingGeometry(.35,.4,36),new THREE.MeshBasicMaterial({color:'#e9eed7',transparent:true,opacity:.6,depthWrite:false,side:THREE.DoubleSide}));node.rotation.x=-Math.PI/2;H.scene.add(node);r={node,on:false};ripples.push(r);}Object.assign(r,{on:true,age:0,strength});r.node.position.set(x,y,z);r.node.visible=true;}
  // Water slips travel down both river levels, falling strokes continue down the waterfall.
  const slip=new THREE.Mesh(new THREE.PlaneGeometry(.65,.055),new THREE.MeshBasicMaterial({color:'#dcebd2',transparent:true,opacity:.55,depthWrite:false,side:THREE.DoubleSide}));
  for(let i=0;i<200;i++){const node=slip.clone();node.rotation.x=-Math.PI/2;H.scene.add(node);currents.push({node,lane:Math.sin(i*8.3)*2.2,phase:i/200,upper:i<20});}
  const drop=new THREE.Mesh(new THREE.PlaneGeometry(.09,.75),new THREE.MeshBasicMaterial({color:'#e4edda',side:THREE.DoubleSide}));for(let i=0;i<35;i++){const node=drop.clone();node.position.z=-15.1+(i%3)*.025;H.scene.add(node);falls.push({node,x:-2.65+(i%9)*.63,phase:i/35});}
- for(let i=0;i<12;i++){const f=FISH[(i*5+1)%FISH.length],node=fishAsset(f);H.scene.add(node);wild.push({node,spec:f,offset:i*4.3,upper:i===0||i===5});}
+ for(let i=0;i<12;i++){const ambient=FISH.slice(0,12),f=ambient[(i*5+1)%ambient.length],node=fishAsset(f);H.scene.add(node);wild.push({node,spec:f,offset:i*4.3,upper:i===0||i===5});}
  function getRig(a){let r=rigs.get(a.p.id);if(r)return r;
   // Replace the fixed line with an updatable curve anchored at the true rod tip.
   a.line.geometry.dispose();a.line.geometry=new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(39),3));
@@ -48,7 +38,7 @@ export function createRiverLife({H,card,ellipse,rect,rx,game}){
   // Rod is a child of rodPivot; its local +Y end determines the line origin at every pose.
   a.group.updateMatrixWorld(true);const rod=a.rodPivot.children[0];rod.localToWorld(r.tip.set(.02,3,0));a.group.worldToLocal(r.tip);
   const attr=a.line.geometry.attributes.position;for(let j=0;j<13;j++){let u=j/12;attr.setXYZ(j,r.tip.x+(pose.x-r.tip.x)*u,r.tip.y+(pose.y-r.tip.y)*u-Math.sin(u*Math.PI)*(cycle?.07:.28),r.tip.z+(pose.z-r.tip.z)*u);}attr.needsUpdate=true;a.line.geometry.computeBoundingSphere();
-  if(r.fish){r.fish.visible=visible&&pose.fish;r.fish.position.copy(a.float.position);r.fish.position.y-=.2;r.fish.rotation.set(0,-a.group.rotation.y,pose.phase==='display'?.12+pose.roll*.5:pose.roll);r.fish.children[0].rotation.y=Math.sin(t*22)*.15;const tail=r.fish.children[0].children[3];if(tail?.isGroup)tail.rotation.y=Math.sin(t*28)*.5;}
+  if(r.fish){r.fish.visible=visible&&pose.fish;r.fish.position.copy(a.float.position);r.fish.position.y-=.2;r.fish.rotation.set(0,-a.group.rotation.y,pose.phase==='display'?.12+pose.roll*.5:pose.roll);r.fish.children[0].rotation.y=Math.sin(t*22)*.15;const tail=r.fish.children[0].children[3];if(tail?.isGroup)tail.rotation.y=Math.sin(t*28)*.5;if(r.fish.userData.rareModel){r.fish.children[0].children[1].rotation.y=Math.sin(t*10)*.055;r.fish.children[0].children[2].rotation.x=Math.sin(t*12)*.045;}}
   if(cycle){if(pose.phase==='fight'&&Math.sin(age*4.55)>.98&&(!r.lastSplash||t-r.lastSplash>.5)){const p=a.group.localToWorld(a.float.position.clone().setY(.06));ripple(p.x,a.pos.y+.08,p.z);r.lastSplash=t;}if(age>=7.7&&!cycle.awarded){cycle.awarded=true;onLand(a.p.id,cycle.spec);}if(age>=CYCLE_SECONDS){game.endFishing(a.p.id,cycle.id);r.cycle=null;if(r.fish)r.fish.visible=false;}}
  }
  function update(t,dt){game.sweepFishing();for(const [id,cycle] of game.activeFishingCycles)if(rigs.get(id)?.cycle!==cycle)game.endFishing(id,cycle.id);for(const [id,r] of rigs)if(r.cycle&&(!r.a.group.parent||!game.players.some(p=>p.id===id)||game.activeFishingCycles.get(id)!==r.cycle))cancel(id);for(const c of currents){const u=(c.phase+t*(c.upper?.04:2.75/(RIVER_END+13)))%1,z=c.upper?-28+u*12:-13+u*(RIVER_END+13);const x=c.upper?c.lane*.85:rx(z)+c.lane;c.node.position.set(x,c.upper?6.27:.11,z);c.node.rotation.z=Math.sin(t+c.phase*20)*.12;}

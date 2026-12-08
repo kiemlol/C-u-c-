@@ -1,3 +1,4 @@
+import {RARE_FISH} from './rare-fish.js';
 import {ROOM_CAPACITY} from './world-config.js';
 import {isBigFish} from './fishing-rules.js';
 const original=[{name:'Cá diếc',icon:'🐟',points:45,rarity:'Phổ biến',color:'#9cbb9e'},{name:'Cá chép',icon:'🐠',points:80,rarity:'Phổ biến',color:'#d6a265'},{name:'Cá rô',icon:'🐟',points:60,rarity:'Phổ biến',color:'#93afa9'},{name:'Cá hồi',icon:'🐠',points:140,rarity:'Hiếm',color:'#d19b91'},{name:'Cá koi',icon:'🐡',points:220,rarity:'Quý hiếm',color:'#caad68'},{name:'Cá rồng',icon:'🐉',points:400,rarity:'Huyền thoại',color:'#b2a3c2'}];
@@ -8,7 +9,7 @@ export const FISH=original.map((f,i)=>({...f,size:[0.7, 1.05, 0.8, 1.3, 1.2, 2][
 {name:'Cá tầm bạch kim',icon:'🐟',size:2.35,points:550,rarity:'Huyền thoại',color:'#8baabd',weight:1.5},
 {name:'Cá hải tượng đỏ',icon:'🐟',size:2.8,points:800,rarity:'Huyền thoại',color:'#b5755c',weight:0.9},
 {name:'Long ngư hắc kim',icon:'🐟',size:3.2,points:1200,rarity:'Thần thoại',color:'#475d70',weight:0.6},
-]);
+],RARE_FISH);
 const SMALL_FISH=FISH.filter(f=>!isBigFish(f));
 const initial=[['Linh Mây',1850,'#d8b385'],['Cáo Nhỏ',1620,'#cba38c'],['Minh Anh',1340,'#b3c2a4'],['Mộc Miên',920,'#bec9ac'],['Gió Hạ',780,'#b7c7c6'],['An Nhiên',650,'#d6c294'],['Bông Gòn',540,'#c8a9b1'],['Khoai Tây',460,'#a5b7cc'],['Mèo Lười',380,'#cbb894'],['Trà Đào',290,'#cfaaa2'],['Nắng Mai',210,'#c9c89c'],['Mít Nhỏ',150,'#9bb8a3']];
 export class FishingGame{

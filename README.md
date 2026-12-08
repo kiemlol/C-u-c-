@@ -15,7 +15,7 @@ Port 3000, bound to 0.0.0.0. `npm run build` creates `dist/` for static hosting.
 
 ## Play
 
-Enter a name. Your figure walks to the river and sits down. Click “Giật cần” to catch a fish (3-second cooldown); “Thử quà tặng” awards 350 points. Simulated anglers catch fish every 7 game seconds. The top 3 players with at least 1,000 points occupy the upper river. Rank changes move figures along the stairs to their new seats. Room settings adjust the score threshold and 1–6 upper seats. LocalStorage preserves your session. Maximum 24 anglers.
+Enter a name. Your figure walks to the river and sits down. Click “Giật cần” to catch a fish (3-second cooldown); “Thử quà tặng” awards 350 points. Simulated anglers catch fish every 7 game seconds. The top 3 players with at least 1,000 points occupy the upper river. Rank changes move figures along the stairs to their new seats. Room settings adjust the score threshold and 1–6 upper seats. LocalStorage preserves your session. Maximum 60 anglers.
 
 The fish notebook tracks your discoveries. Sound, zoom, drag-to-look, interface-free stream view and responsive layouts are included. Press Escape to leave stream view.
 
@@ -43,11 +43,11 @@ The complete paper specification is at the beginning of `scene.js`. `harness.js`
 
 ## Living river update
 
-Twelve fish species with small, medium and large paper models, segmented fins and moving tails. River highlights drift downstream; falling foam strokes and expanding splash rings animate the waterfall. Ambient fish breach on both levels.
+Twenty-four fish species with small, medium and large paper models, segmented fins and moving tails. River highlights drift downstream; falling foam strokes and expanding splash rings animate the waterfall. Ambient fish breach on both levels.
 
 Each catch is a 9-second deterministic cycle: bite 1s, fight 3.5s (sideways/near/far runs and breaches), hoist 1.2s, wriggle display 2s, recast 1.3s. The line begins at the transformed rod tip; the hook and fish mouth move together. Score and notebook update only after the 2-second display. Walking and rank relocation wait until the rig finishes recasting. The player's next bite starts automatically after 15 seconds when simulation is not paused.
 
-`npm test` includes continuous pose and game rule tests. `node tests/river-browser.cjs` checks the catch phases, mouth attachment, deferred scoring and 12-species notebook on port 3002.
+`npm test` includes continuous pose and game rule tests. `node tests/river-browser.cjs` checks the catch phases, mouth attachment, deferred scoring and 24-species notebook on port 3002.
 
 ## Character and camera update
 
@@ -81,3 +81,9 @@ The previous feedback update disabled automatic idle tours, fairly randomizes fr
 ## Flexible overview and camera flow
 
 Auto overview can now rapidly visit another populated river region while holding its wide lens. A completed fish shot can lead directly to a different fresh catch or to overview elsewhere, without a mandatory return to the old anchor. [CAMERA_VARIETY_REPORT.md](CAMERA_VARIETY_REPORT.md) documents settings, regression tests and visual evidence.
+
+## Rare fish collection
+
+Twelve ancient and mythical fish have been added from the user’s reference collection, bringing the notebook to **24 species**. Each uses its own layered cut-card anatomy, printed armor/scales, eyes, teeth and fins, with articulated tail and fin flutter. The notebook draws the same shapes as the 3D assets. Existing catch indices and saves remain compatible; the room-wide one-big-fish rule still applies.
+
+See [RARE_FISH_REPORT.md](RARE_FISH_REPORT.md) for the reference mapping, rarity weights, asset implementation and browser evidence. `node tests/rare-fish-browser.cjs` checks all 12 actual catch cycles against the production build on port 3002, with the source asset studio served on port 3003.

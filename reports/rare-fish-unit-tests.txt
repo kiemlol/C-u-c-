@@ -1,0 +1,40 @@
+
+> song-mo@1.0.0 test
+> node tests/game.test.js && node tests/rare-fish.test.js && node tests/motion.test.js && node tests/director.test.js && node tests/framing.test.js && node tests/cinematic.test.js && node tests/fishing-room.test.js && node tests/camera-variety.test.js && node tests/camera-feedback.test.js && node tests/overview-v3.test.js && node tests/room-simulation.js
+
+Passed: join, points, catching, promotion, demotion, tie ordering, persistence, configurable slots.
+Passed 12 reference species, valid cut outlines, distinct anatomy, animated clone isolation, hook origin, normalized bounds, notebook art, legacy save IDs, weighted availability and global big-fish lock.
+Passed cycle phases, 2s display, continuous hook motion, directional pulls, jumping/diving and deferred scoring.
+Passed camera priority, overview floor, recurring nonrepeat tours and lock mode.
+Passed symmetric river framing, bank-aware closeups, HUD space and full-width cinema.
+Passed live lifecycle, expired fish, showcase protection, gift coalescing, manual ownership, FPS independence, angle wrapping and adaptive bounds.
+Passed single big-fish ownership, synchronous admission, weighted filtering, release/reset/orphans, RNG independence, small-fish cadence, overview hold and big priority.
+Passed wide-region randomness, paused/manual ownership, held lens and spring continuity, direct fish chains, protected showcase, chain cap and gameplay RNG independence.
+Passed physical no-zoom range and continuous look-at handoff.
+Passed random small-fish coverage across 12 players, no empty Auto tours, weighted extra-small catches and fair bot scheduling.
+Passed local path speed/turn/pause/resume, pending opportunities, retained tour deadline and 60-player admission.
+Passed path FPS independence and bounded pending selection without stale-cycle playback.
+{
+  "simulatedSeconds": 600,
+  "players": 24,
+  "overviewSeconds": 223.67,
+  "smallFishShots": 28,
+  "bigFishShots": 10,
+  "tourShots": 0,
+  "sceneChanges": 90,
+  "maxConcurrentBigFish": 1,
+  "totalCatches": 681,
+  "bigCycles": 10,
+  "smallCycles": 681,
+  "failedAttempts": 0,
+  "longestOverviewSeconds": 14.23,
+  "actorSwitches": 54,
+  "selfSmallFishShots": 1,
+  "directFishChains": 13,
+  "regionalOverviewReturns": 29,
+  "overviewPercent": 37.28,
+  "sceneChangesPerMinute": 9,
+  "smallFishShotsPerMinute": 2.8,
+  "actorSwitchesPerMinute": 5.4,
+  "distinctSmallFishSubjects": 22
+}
