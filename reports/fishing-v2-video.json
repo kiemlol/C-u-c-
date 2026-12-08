@@ -1,0 +1,39 @@
+{
+  "fps": 12,
+  "resolution": [
+    540,
+    960
+  ],
+  "source": "Production WebGL renderer at deterministic fixed-clock times",
+  "clips": [
+    {
+      "outcome": "MISSED",
+      "ok": true,
+      "duration": 2.8,
+      "failureAt": 0.8,
+      "phases": {
+        "bite": 9,
+        "missed": 9,
+        "recovery": 15,
+        "idle": 10
+      },
+      "dir": "frames/fishing-v2/clip-missed"
+    },
+    {
+      "outcome": "LINE_BREAK",
+      "ok": true,
+      "duration": 4.340316259674728,
+      "failureAt": 2.140316259674728,
+      "phases": {
+        "bite": 12,
+        "fight": 13,
+        "line_break": 3,
+        "escape": 10,
+        "recovery": 14,
+        "idle": 10
+      },
+      "dir": "frames/fishing-v2/clip-line_break"
+    }
+  ],
+  "errors": []
+}

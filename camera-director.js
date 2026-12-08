@@ -1,7 +1,7 @@
 import {SmallFishScheduler,CAMERA_CADENCE} from './camera-small-fish.js';
 import {isBigFish} from './fishing-rules.js';
 export const MODES={AUTO:'AUTO',OVERVIEW:'OVERVIEW',FOLLOW:'FOLLOW',MANUAL:'MANUAL'};
-export const PHASE_SHOTS={bite:'FISH_BITE',fight:'FISH_FIGHT',hoist:'FISH_HOIST',display:'FISH_SHOWCASE'};
+export const PHASE_SHOTS={bite:'FISH_BITE',fight:'FISH_FIGHT',hoist:'FISH_HOIST',display:'FISH_SHOWCASE',missed:'FISH_BITE',line_break:'FISH_FIGHT',escape:'FISH_FIGHT',recovery:'FISH_FIGHT'};
 const PRIORITY={'big-fish':7,gift:6,promotion:5,join:4,fish:3,tour:2};
 export class CameraDirector{
  constructor(config={}){this.config={...CAMERA_CADENCE,giftThreshold:350,minHold:1.2,cooldown:1.5,maxQueue:24,giftCooldown:8,...config};this.mode='AUTO';this.shot=null;this.queue=[];this.lastId=null;this.seed=42;this.nextTour=this.tourInterval();this.overviewSince=0;this.overviewHoldUntil=this.config.OVERVIEW_MIN_DURATION;this.overviewMoveSerial=0;this.overviewMove=null;this.flowStats={chains:0,regionalReturns:0};this.smallFish=new SmallFishScheduler(this.config);this.reason='OVERVIEW';this.exposure=new Map();this.lastSwitch=-99;this.lastGift=new Map();this.giftBursts=new Map();this.followId=null;this.lastTickMode='AUTO';}

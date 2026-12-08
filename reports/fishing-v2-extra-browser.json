@@ -1,0 +1,45 @@
+{
+  "players": 60,
+  "results": [
+    {
+      "zone": "LOWER_RIVER",
+      "ok": true,
+      "id": 3,
+      "failureAt": 1.7497904366347938,
+      "duration": 3.9497904366347942,
+      "phase": "line_break",
+      "stub": true,
+      "gap": 4.35999002694361e-8,
+      "rod": "bamboo",
+      "shot": 3,
+      "lock": true
+    },
+    {
+      "zone": "LOWER_RIVER",
+      "ok": true,
+      "id": 6,
+      "failureAt": 3.6124611127190294,
+      "duration": 5.8124611127190295,
+      "phase": "line_break",
+      "stub": true,
+      "gap": 1.5169874267809056e-7,
+      "rod": "bamboo",
+      "shot": 6,
+      "lock": true
+    },
+    {
+      "zone": "UPPER_WATERFALL",
+      "ok": true,
+      "id": 0,
+      "failureAt": 3.491524895420298,
+      "duration": 5.691524895420298,
+      "phase": "line_break",
+      "stub": true,
+      "gap": 6.121239048055016e-8,
+      "rod": "divine-dragon",
+      "shot": 0,
+      "lock": true
+    }
+  ],
+  "errors": []
+}

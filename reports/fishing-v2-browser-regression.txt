@@ -1,0 +1,121 @@
+browser.cjs.log
+Passed browser: join, catch, gifts, promotion, demotion, collection, settings, cinema, persistence, mobile, no page errors.
+
+
+
+camera-feedback-browser.cjs.log
+
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: TypeError: Cannot read properties of null (reading 'size')
+    at songMo.game.beginFishing (eval at evaluate (:370:30), <anonymous>:1:418)
+    at Object.v [as start] (http://localhost:3002/assets/index-BghkU3jt.js:4426:16607)
+    at fv (http://localhost:3002/assets/index-BghkU3jt.js:4426:63067)
+    at http://localhost:3002/assets/index-BghkU3jt.js:4426:72454
+    at zt (http://localhost:3002/assets/index-BghkU3jt.js:4425:24481)
+    at Object.step (http://localhost:3002/assets/index-BghkU3jt.js:4426:1160)
+    at eval (eval at evaluate (:370:30), <anonymous>:1:18)
+    at UtilityScript.evaluate (<anonymous>:372:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /workspace/song-mo-github/tests/camera-feedback-browser.cjs:5:1300 {
+  log: []
+}
+
+Node.js v24.22.3
+
+
+camera-variety-browser.cjs.log
+{"visits":6,"heldWideDistance":118.85709361698181,"heldPhysicalDistance":118.58680801227551,"maxPhysicalDistanceDrift":2.842170943040401e-14,"maxDistanceDrift":0.003440123382816296,"minZ":11.016531018032568,"maxZ":158.5829823284315,"directFishTransition":{"from":5,"to":45,"intermediateOverview":false},"regionalReturn":{"shot":null,"goalZ":17.09023975711316,"actorZ":132.8,"visit":{"serial":7,"id":8,"z":17.09023975711316,"fromZ":133.07805604855363,"afterEvent":true,"at":92.999999999996},"flow":{"chains":1,"regionalReturns":1},"goalFov":28},"errors":[]}
+
+
+
+characters-browser.cjs.log
+Passed characters: walk, surprised/effort/happy faces, extended seats, joining/big fish camera, quiet overview, mobile and camera toggle; no page errors.
+
+
+
+cinematic-browser.cjs.log
+[{"width":390,"height":844,"count":1,"outside":0,"occluded":false,"overviewSeconds":18.00000000000026,"overviewDistanceIntegral":2795.7813023257177,"overviewLookAtTravel":10.293041895361567,"overviewCameraZTravel":105.05509224507477,"distance":29.120000000000065,"render":[390,844],"errors":[]},{"width":1440,"height":900,"count":12,"outside":0,"occluded":false,"overviewSeconds":18.00000000000026,"overviewDistanceIntegral":1771.1961075812326,"overviewLookAtTravel":18.318736513075507,"overviewCameraZTravel":18.77329575913238,"distance":29.120000000000065,"render":[1440,900],"errors":[]},{"width":1080,"height":1920,"count":24,"outside":0,"occluded":false,"overviewSeconds":18.00000000000026,"overviewDistanceIntegral":2150.4004801637943,"overviewLookAtTravel":24.056553852863324,"overviewCameraZTravel":126.01656306542336,"distance":29.12000000000006,"render":[1080,1920],"errors":[]}]
+
+
+
+framing-browser.cjs.log
+Passed mobile cinema: centered overview, both banks visible on left/right closeups, repeated guest joining, correct camera events, no page errors.
+
+
+
+overview-session-browser.cjs.log
+Captured 10 seconds
+Captured 20 seconds
+Captured 30 seconds
+Captured 40 seconds
+Captured 50 seconds
+Captured 60 seconds
+Simulated 90 seconds
+Simulated 120 seconds
+Simulated 150 seconds
+Simulated 180 seconds
+Simulated 210 seconds
+Simulated 240 seconds
+Simulated 270 seconds
+Simulated 300 seconds
+Simulated 330 seconds
+Simulated 360 seconds
+Simulated 390 seconds
+Simulated 420 seconds
+Simulated 450 seconds
+Simulated 480 seconds
+Simulated 510 seconds
+Simulated 540 seconds
+Simulated 570 seconds
+Simulated 600 seconds
+{"seconds":599.999999999783,"overviewSeconds":269.7666666665843,"tourShots":0,"smallFishShots":18,"bigFishShots":6,"changes":106,"maxBig":1,"longestOverview":24.783333333310793,"actorSwitches":55,"overviewPercent":44.961111111113645,"camera":{"outside":0,"occluded":false,"overviewSeconds":269.76666666675,"overviewDistanceIntegral":28088.585324568463,"overviewLookAtTravel":1652.6369779807276,"overviewCameraZTravel":2943.527097413614},"pathTravel":140.71615483324695}
+
+
+
+overview-v3-browser.cjs.log
+{"count":1,"baselineDistance":88.26152007822539,"localDistance":86.67656320884767,"reductionPercent":1.795750705373067,"window":20,"viewedZTravel":9.265331249172872,"cameraZTravel":22.78952417402109,"outside":0,"errors":[]}
+{"count":6,"baselineDistance":97.65154741070593,"localDistance":78.30264330134939,"reductionPercent":19.814231952698414,"window":27.8,"viewedZTravel":22.512266427180283,"cameraZTravel":36.255677278519464,"outside":0,"errors":[]}
+{"count":12,"baselineDistance":129.1135658539986,"localDistance":83.91873727767822,"reductionPercent":35.00393492921311,"window":29.6,"viewedZTravel":31.25037625223614,"cameraZTravel":40.22245470452496,"outside":0,"errors":[]}
+{"count":24,"baselineDistance":185.00000000000117,"localDistance":105.9314838209541,"reductionPercent":42.73973847516031,"window":33.2,"viewedZTravel":45.812067326886364,"cameraZTravel":84.41936044692122,"outside":0,"errors":[]}
+{"count":60,"baselineDistance":185.00000000000117,"localDistance":110.34383678126214,"reductionPercent":40.35468282093976,"window":38,"viewedZTravel":53.99998581319604,"cameraZTravel":70.84925077315833,"outside":0,"errors":[]}
+
+
+
+rare-fish-browser.cjs.log
+Rendered all 12 paper models in studio
+Passed catch amber-bonefish
+Passed catch obsidian-dragonshark
+Passed catch rainbow-phoenixfish
+Passed catch bronze-dragonshark
+Passed catch tidal-elder-dragon
+Passed catch inferno-antlerfish
+Passed catch jade-cyclops
+Passed catch blood-eye-devourer
+Passed catch crimson-tusk-dragon
+Passed catch azure-eye-devourer
+Passed catch glacier-crystal-dragon
+Passed catch abyss-ghostfish
+Passed all 12 catch cycles, live hook attachment, safe framing, lock exclusion/release, score timing, notebook and save reload.
+
+
+
+river-browser.cjs.log
+Passed browser: fish fight/display/recast, mouth-hook attachment, delayed scoring, 24-species notebook, no page errors.
+
+
+
+room-browser.cjs.log
+Passed room browser: same-step exclusivity, bridge small catches and scores, lock through recast, cancel, restart, missing player, Manual independence.
+
+
+
+FEEDBACK RETRY
+Natural self-player session: 150 seconds
+Natural self-player session: 300 seconds
+Natural self-player session: 450 seconds
+Natural self-player session: 600 seconds
+Passed cohort 24
+Passed cohort 60

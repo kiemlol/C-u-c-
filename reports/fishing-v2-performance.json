@@ -1,0 +1,65 @@
+{
+  "players": 60,
+  "render": [
+    540,
+    960
+  ],
+  "renderer": "Headless Chromium / software WebGL in Cloud; live rAF, not fixed-step timing",
+  "samples": [
+    {
+      "mixed": false,
+      "wallSeconds": 7.157299999999253,
+      "frames": 7,
+      "fps": 0.978022438629194,
+      "medianFrameMs": 1216.6000000000058,
+      "p95FrameMs": 1250,
+      "activeCycles": 60,
+      "rodIds": [
+        "bamboo"
+      ]
+    },
+    {
+      "mixed": true,
+      "wallSeconds": 6.087000000000742,
+      "frames": 6,
+      "fps": 0.9857072449481302,
+      "medianFrameMs": 1216.7000000000044,
+      "p95FrameMs": 1283.2999999999956,
+      "activeCycles": 60,
+      "rodIds": [
+        "bamboo",
+        "jade",
+        "cloud-dragon",
+        "divine-dragon"
+      ]
+    },
+    {
+      "mixed": false,
+      "wallSeconds": 7.117100000002233,
+      "frames": 7,
+      "fps": 0.9835466692891492,
+      "medianFrameMs": 1183.300000000003,
+      "p95FrameMs": 1316.5999999999913,
+      "activeCycles": 60,
+      "rodIds": [
+        "bamboo"
+      ]
+    },
+    {
+      "mixed": true,
+      "wallSeconds": 7.302500000000742,
+      "frames": 7,
+      "fps": 0.9585758301950412,
+      "medianFrameMs": 1216.6000000000058,
+      "p95FrameMs": 1399.8999999999942,
+      "activeCycles": 60,
+      "rodIds": [
+        "bamboo",
+        "jade",
+        "cloud-dragon",
+        "divine-dragon"
+      ]
+    }
+  ],
+  "errors": []
+}

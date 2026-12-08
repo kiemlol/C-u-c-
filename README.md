@@ -15,7 +15,7 @@ Port 3000, bound to 0.0.0.0. `npm run build` creates `dist/` for static hosting.
 
 ## Play
 
-Enter a name. Your figure walks to the river and sits down. Click “Giật cần” to catch a fish (3-second cooldown); “Thử quà tặng” awards 350 points. Simulated anglers catch fish every 7 game seconds. The top 3 players with at least 1,000 points occupy the upper river. Rank changes move figures along the stairs to their new seats. Room settings adjust the score threshold and 1–6 upper seats. LocalStorage preserves your session. Maximum 60 anglers.
+Enter a name. Your figure walks to the river and sits down. “Thử cá cắn câu” starts a fishing cycle that can succeed, miss or break its line; “Thử quà tặng” awards 350 ranking points without fishingXP. The room keeps its existing full-roll cadence every 7 game seconds plus fair small-only rolls; individual bots take turns. The top 3 players with at least 1,000 points occupy the upper river. Rank changes move figures along the stairs to their new seats. Room settings adjust the score threshold and 1–6 upper seats. LocalStorage preserves your session. Maximum 60 anglers.
 
 The fish notebook tracks your discoveries. Sound, zoom, drag-to-look, interface-free stream view and responsive layouts are included. Press Escape to leave stream view.
 
@@ -87,3 +87,23 @@ Auto overview can now rapidly visit another populated river region while holding
 Twelve ancient and mythical fish have been added from the user’s reference collection, bringing the notebook to **24 species**. Each uses its own layered cut-card anatomy, printed armor/scales, eyes, teeth and fins, with articulated tail and fin flutter. The notebook draws the same shapes as the 3D assets. Existing catch indices and saves remain compatible; the room-wide one-big-fish rule still applies.
 
 See [RARE_FISH_REPORT.md](RARE_FISH_REPORT.md) for the reference mapping, rarity weights, asset implementation and browser evidence. `node tests/rare-fish-browser.cjs` checks all 12 actual catch cycles against the production build on port 3002, with the source asset studio served on port 3003.
+
+## Fishing Gameplay V2 — phases 1 and 2
+
+Catches now use two-tier rarity/species rolls based on the actual river seat and equipped rod. Each admitted cycle snapshots its odds and resolves SUCCESS, MISSED or LINE_BREAK once. Failures recover automatically and keep the existing room-wide big-fish lock through recovery. Successful fish award their original score plus the same amount of fishingXP; gifts award no fishingXP.
+
+The equipment button opens four Papercraft rods (Trúc, Thanh Trúc, Long Vân, Thần Long), unlocked at 0 / 1,500 / 6,000 / 20,000 fishingXP. Equipment changes wait until the cycle ends. Room settings include Fishing Balance with validated odds, thresholds, auto-equip and restore defaults. Existing saves migrate from valid catch history without using gift/ranking points or resetting progress.
+
+See [FISHING_V2_REPORT.md](FISHING_V2_REPORT.md) for architecture, exact probabilities, migration, measured balance, 800,000 probability trials, 30-minute/60-player simulation and browser evidence. `FishingGame.catch()` now begins a cycle instead of awarding immediately; `landFish()` requires a valid, successful cycle at its award gate. The normalized LIVE event interface is unchanged. Camera profiles/cadence, bot cadence, map, capacity, fish models and base fish scores are preserved.
+
+```sh
+npm test
+npm run build
+node tests/fishing-v2-simulation.js
+# production dist on :3002; source/studio on :3003
+node tests/fishing-v2-browser.cjs
+node tests/fishing-v2-extra-browser.cjs
+node tests/fishing-v2-video.cjs
+node tests/browser-regression-runner.cjs
+node tests/fishing-v2-performance.cjs
+```
