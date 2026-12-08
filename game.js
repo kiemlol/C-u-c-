@@ -1,23 +1,15 @@
-import {RARE_FISH} from './rare-fish.js';
+import {FISH} from './fish-catalog.js';
+export {FISH};
 import {ROOM_CAPACITY} from './world-config.js';
 import {isBigFish,rarityKey,fishingZoneAt} from './fishing-rules.js';
-import {DEFAULT_FISHING_BALANCE,validateFishingBalance,rodSnapshot,selectFishingFish,freezeDeep} from './fishing-balance.js';
+import {DEFAULT_FISHING_BALANCE,validateFishingBalance,migrateFishingBalance,rodSnapshot,selectFishingFish,extraCastIsSmallOnly,freezeDeep} from './fishing-balance.js';
 import {migrateFishingPlayer,unlockFishingRods} from './fishing-rods.js';
 import {rollFishingOutcome,OUTCOMES} from './fishing-outcomes.js';
 import {fishingCyclePhase} from './fishing-cycle.js';
-const original=[{name:'Cá diếc',icon:'🐟',points:45,rarity:'Phổ biến',color:'#9cbb9e'},{name:'Cá chép',icon:'🐠',points:80,rarity:'Phổ biến',color:'#d6a265'},{name:'Cá rô',icon:'🐟',points:60,rarity:'Phổ biến',color:'#93afa9'},{name:'Cá hồi',icon:'🐠',points:140,rarity:'Hiếm',color:'#d19b91'},{name:'Cá koi',icon:'🐡',points:220,rarity:'Quý hiếm',color:'#caad68'},{name:'Cá rồng',icon:'🐉',points:400,rarity:'Huyền thoại',color:'#b2a3c2'}];
-export const FISH=original.map((f,i)=>({...f,size:[0.7, 1.05, 0.8, 1.3, 1.2, 2][i],weight:[22,19,18,12,8,3][i]})).concat([
-{name:'Cá bảy màu',icon:'🐟',size:0.55,points:35,rarity:'Phổ biến',color:'#ba82aa',weight:8},
-{name:'Cá trê',icon:'🐟',size:1.5,points:180,rarity:'Hiếm',color:'#5a8893',weight:6},
-{name:'Cá lóc hoàng đế',icon:'🐟',size:1.9,points:320,rarity:'Quý hiếm',color:'#517e68',weight:3},
-{name:'Cá tầm bạch kim',icon:'🐟',size:2.35,points:550,rarity:'Huyền thoại',color:'#8baabd',weight:1.5},
-{name:'Cá hải tượng đỏ',icon:'🐟',size:2.8,points:800,rarity:'Huyền thoại',color:'#b5755c',weight:0.9},
-{name:'Long ngư hắc kim',icon:'🐟',size:3.2,points:1200,rarity:'Thần thoại',color:'#475d70',weight:0.6},
-],RARE_FISH);
 const initial=[['Linh Mây',1850,'#d8b385'],['Cáo Nhỏ',1620,'#cba38c'],['Minh Anh',1340,'#b3c2a4'],['Mộc Miên',920,'#bec9ac'],['Gió Hạ',780,'#b7c7c6'],['An Nhiên',650,'#d6c294'],['Bông Gòn',540,'#c8a9b1'],['Khoai Tây',460,'#a5b7cc'],['Mèo Lười',380,'#cbb894'],['Trà Đào',290,'#cfaaa2'],['Nắng Mai',210,'#c9c89c'],['Mít Nhỏ',150,'#9bb8a3']];
 export class FishingGame{
  constructor(saved){
-  try{this.fishingBalance=validateFishingBalance(saved?.fishingBalance||DEFAULT_FISHING_BALANCE);}catch{this.fishingBalance=DEFAULT_FISHING_BALANCE;}
+  try{this.fishingBalance=migrateFishingBalance(saved?.fishingBalance);}catch{this.fishingBalance=DEFAULT_FISHING_BALANCE;}
   this.players=saved?.players?.length?saved.players:initial.map(([name,score,color],id)=>({id,name,score,color,catches:[]}));
   this.players.forEach(p=>migrateFishingPlayer(p,FISH,this.fishingBalance));
   this.nextId=Math.max(...this.players.map(p=>p.id))+1;this.me=saved?.me??null;this.threshold=saved?.threshold??1000;this.slots=saved?.slots??3;
@@ -34,10 +26,11 @@ export class FishingGame{
  beginFishing(id,spec=null,at=0,context={}){
   this.sweepFishing();const p=this.players.find(p=>p.id===id),zone=this.location(id,context);
   if(!p||!zone||!Number.isFinite(at)||this.activeFishingCycles.has(id)||(spec&&!FISH.includes(spec))||(spec&&isBigFish(spec)&&(this.bigFishLocked||context.smallOnly)))return null;
-  const rod=rodSnapshot(p.rodId,this.fishingBalance),selected=spec?null:selectFishingFish(FISH,()=>this.random(),{zone,rodId:rod.id,balance:this.fishingBalance,smallOnly:!!context.smallOnly,locked:this.bigFishLocked});
+  const smallOnly=!!context.smallOnly||(!!context.extraCast&&extraCastIsSmallOnly(zone,this.fishingBalance,()=>this.random()));
+  const rod=rodSnapshot(p.rodId,this.fishingBalance),selected=spec?null:selectFishingFish(FISH,()=>this.random(),{zone,rodId:rod.id,balance:this.fishingBalance,smallOnly,locked:this.bigFishLocked});
   spec=spec||selected?.fish;if(!spec)return null;
   const plan=rollFishingOutcome(spec,rod,()=>this.random());
-  const cycle={id:++this.nextFishingCycleId,ownerId:id,playerId:id,spec,at,startedAt:at,balanceSnapshot:this.fishingBalance,rodSnapshot:rod,zoneSnapshot:zone,probabilitySnapshot:freezeDeep({...plan.odds,group:selected?.group||rarityKey(spec),zoneWeights:{...this.fishingBalance.zones[zone]},fishWeight:spec.weight,groupProbability:selected?.groupProbability??null,speciesProbability:selected?.speciesProbability??null,selection: selected?'weighted':'explicit-spec',smallOnly:!!context.smallOnly,bigFishFiltered:this.bigFishLocked}),failureAt:plan.failureAt,duration:plan.duration,resolveAt:plan.resolveAt,phase:'bite',elapsed:0,awarded:false,resolved:false,completed:false,cancelled:false,newlyUnlocked:[]};
+  const cycle={id:++this.nextFishingCycleId,ownerId:id,playerId:id,spec,at,startedAt:at,balanceSnapshot:this.fishingBalance,rodSnapshot:rod,zoneSnapshot:zone,probabilitySnapshot:freezeDeep({...plan.odds,group:selected?.group||rarityKey(spec),zoneWeights:{...this.fishingBalance.zones[zone]},fishWeight:spec.weight,groupProbability:selected?.groupProbability??null,speciesProbability:selected?.speciesProbability??null,selection: selected?'weighted':'explicit-spec',smallOnly,extraCast:!!context.extraCast,bigFishFiltered:this.bigFishLocked}),failureAt:plan.failureAt,duration:plan.duration,resolveAt:plan.resolveAt,phase:'bite',elapsed:0,awarded:false,resolved:false,completed:false,cancelled:false,newlyUnlocked:[]};
   Object.defineProperty(cycle,'outcome',{value:plan.outcome,enumerable:true});
   this.activeFishingCycles.set(id,cycle);p.fishingStats.totalAttempts++;
   if(isBigFish(spec)){this.bigFishOwnerId=id;this.bigFishCycleId=cycle.id;}

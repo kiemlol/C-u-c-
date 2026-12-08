@@ -107,3 +107,11 @@ node tests/fishing-v2-video.cjs
 node tests/browser-regression-runner.cjs
 node tests/fishing-v2-performance.cjs
 ```
+
+## Camera Feedback V4 and species controls
+
+AUTO overview now keeps moving at 1.3 world units/second and retains due random wide visits every 8–14 active overview seconds, even if adaptive framing has not settled. Wide visits preserve physical camera range/FOV. Realtime updates use bounded fixed-step catch-up so low rendering FPS no longer discards almost all camera/game time.
+
+Ordinary common small/medium fish always succeed. Large or rare bites can fail; the same selected bite shot follows their failure/recovery, without a separate failure-triggered zoom. Room settings → Fishing Balance adds per-area large-fish multipliers, full-pool eligibility for existing extra casts, and 24 per-species weights/area multipliers with actual percentage previews, ranks and rarity indices. Upper-waterfall defaults now have a stronger advantage. The room still admits at most one large-fish cycle.
+
+See [CAMERA_FEEDBACK_V4_REPORT.md](CAMERA_FEEDBACK_V4_REPORT.md) for root causes, migration, measured probabilities, transition checks and evidence. Earlier V2 probability tables describe the prior defaults.

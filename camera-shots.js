@@ -22,7 +22,7 @@ export function createCinematicCamera({H,director,actors,rigs,game,rx,projectLab
   for(const actor of actors.values())if(actor.pos.z>=z0&&actor.pos.z<=z1)body(actor);
   if(z0<-15&&z1>-29&&center<-10){point(-8,6.3,-23);point(8,6.3,-23);}
  }
- function layout(){overviewDistanceLock=null;overviewRoam.schedule();const r=H.renderer.domElement.getBoundingClientRect(),board=document.querySelector('.leaderboard').getBoundingClientRect(),cinema=document.body.classList.contains('cinema');Object.assign(viewport,{width:H.frame.w,height:H.frame.h,left:r.left,top:r.top,cssWidth:r.width,cssHeight:r.height});Object.assign(safe,CAMERA_CONFIG.safe);
+ function layout(){overviewDistanceLock=null;const r=H.renderer.domElement.getBoundingClientRect(),board=document.querySelector('.leaderboard').getBoundingClientRect(),cinema=document.body.classList.contains('cinema');Object.assign(viewport,{width:H.frame.w,height:H.frame.h,left:r.left,top:r.top,cssWidth:r.width,cssHeight:r.height});Object.assign(safe,CAMERA_CONFIG.safe);
  if(!cinema&&board.width)safe.right=Math.max(safe.right,1-(board.left-r.left-12)/r.width);safe.right=Math.min(.55,safe.right);layoutDirty=false;lastCinema=cinema;}
  window.addEventListener('resize',()=>layoutDirty=true);
  function manual(){director.setMode('MANUAL');lastInput=lastTime;goal.x=motion.x.value;goal.y=motion.y.value;goal.z=motion.z.value;goal.yaw=motion.yaw.value;goal.pitch=motion.pitch.value;goal.distance=motion.distance.value;}
@@ -52,12 +52,13 @@ export function createCinematicCamera({H,director,actors,rigs,game,rx,projectLab
     overviewPath.update(0,lo,hi,game.players.length,false);
     if(lastPopulation!==game.players.length){overviewDistanceLock=null;lastPopulation=game.players.length;}
     const forced=returning&&director.mode==='AUTO'&&director.overviewMove&&director.overviewMove.serial!==lastReturnRequest;
-    if(returning)overviewPath.resumeNear(motion.z.value,true);
-    const settled=Math.abs(motion.distance.value-goal.distance)<.5&&Math.abs(motion.distance.velocity)<.5&&Math.abs(motion.fov.value-profile.fov)<.15&&Math.abs(motion.z.value-overviewPath.center)<3;
-    const visit=overviewRoam.tick(dt,actors,{allowed:director.mode==='AUTO'&&(!!forced||settled),force:!!forced,fromId:forced?director.overviewMove.fromId:null,fromZ:motion.z.value,low:overviewPath.low,high:overviewPath.high});
+    if(returning){overviewPath.resumeNear(motion.z.value,true);overviewRoam.inFlight=false;}
+    if(overviewRoam.inFlight&&Math.abs(spec.lookAt.z-overviewRoam.current.z)<2){overviewRoam.inFlight=false;overviewPath.arrivalHold=overviewRoam.config.arrivalHold;overviewRoam.current.arrivedAt=overviewRoam.elapsed;}
+    const settled=!overviewRoam.inFlight;
+    const visit=overviewRoam.tick(dt,actors,{allowed:director.mode==='AUTO',ready:settled,force:!!forced,fromId:forced?director.overviewMove.fromId:null,fromZ:motion.z.value,low:overviewPath.low,high:overviewPath.high});
     if(forced)lastReturnRequest=director.overviewMove.serial;
-    if(visit){if(!returning&&overviewDistanceLock===null){overviewDistanceLock=motion.distance.value;wideView.begin(spec.position,spec.lookAt,motion);}overviewPath.relocate(visit.z,overviewRoam.config.arrivalHold);}
-    overviewPath.update(dt,lo,hi,game.players.length,true);overviewHalf=overviewPath.length/2;
+    if(visit){if(!returning&&overviewDistanceLock===null){overviewDistanceLock=motion.distance.value;wideView.begin(spec.position,spec.lookAt,motion);}overviewPath.relocate(visit.z,0);}
+    overviewPath.update(dt,lo,hi,game.players.length,!overviewRoam.inFlight);overviewHalf=overviewPath.length/2;
     overviewPoints(overviewPath.center,overviewHalf);
 
     goal.yaw=Math.sin(t*.035)*.045;
@@ -69,7 +70,7 @@ export function createCinematicCamera({H,director,actors,rigs,game,rx,projectLab
    let fitted=fitDistance(points,target,right,up,back,vertical,aspect,safe);
    if(isOverview&&overviewDistanceLock!==null){
     // Pan at the existing wide scale. Shorten the river window, never zoom into a player.
-    while(fitted>overviewDistanceLock&&overviewHalf>10){overviewHalf=Math.max(10,overviewHalf*.85);overviewPoints(overviewPath.center,overviewHalf);fishBox.makeEmpty();for(const p of points)fishBox.expandByPoint(p);fishBox.getCenter(target);goal.y=target.y;target.set(goal.x,goal.y,goal.z);fitted=fitDistance(points,target,right,up,back,vertical,aspect,safe);}
+    while(fitted>overviewDistanceLock&&overviewHalf>5){overviewHalf=Math.max(5,overviewHalf*.85);overviewPoints(overviewPath.center,overviewHalf);fishBox.makeEmpty();for(const p of points)fishBox.expandByPoint(p);fishBox.getCenter(target);goal.y=target.y;target.set(goal.x,goal.y,goal.z);fitted=fitDistance(points,target,right,up,back,vertical,aspect,safe);}
     // A changed viewport/population can require more room; safety wins over a stale lens lock.
     if(fitted>overviewDistanceLock+.01)overviewDistanceLock=null;
    }

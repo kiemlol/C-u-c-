@@ -1,3 +1,4 @@
+import {RealtimeClock} from './realtime-clock.js';
 // papercraft / templates / popup-3d / harness.js
 // The FIXED harness of a pop-up world seen from inside: renderer, camera, paper, the printed-ground sheet, placement of
 // pieces on hinges (popup), light and moods, the macro lens, the flat-stack choreography, input, walking over the walk
@@ -884,9 +885,10 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
       H.cameraController(0, 0, camCtx);
       camera.updateMatrixWorld();
     }
-    let last = performance.now(), auto = true;
-    renderer.setAnimationLoop((now) => { if (!auto) return; step(Math.min(0.05, Math.max(0, (now - last) / 1000))); last = now; render(); }); // dt clamped to [0, 50 ms]
+    let last = performance.now(), auto = true;const realtimeClock=new RealtimeClock();
+    renderer.setAnimationLoop((now) => { if (!auto) return; realtimeClock.advance((now-last)/1000,step); last = now; render(); }); // bounded fixed-step catch-up instead of slow motion below 20 FPS
     function restart() { // a full reset: hinges flat, the hero back at his start, the camera on its first view
+      realtimeClock.reset(); last = performance.now();
       time = 0; flapEvents.length = 0; for (const h of hinges) h.reset(0);
       for (const c of H.cues) c.done = false;
       if (moodMixed) { mixMood(MOOD0); moodMixed = false; }   // a film that changed the light starts again in its first light
@@ -960,8 +962,8 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     };
     // capture hook: restart() folds everything flat and replays from t = 0, so step(0.8) is a true mid-rise frame;
     // step(sec) advances a fixed clock (stops the real-time loop) and renders
-    window.__papercraft = { step(sec, fps = 60) { auto = false; const n = Math.max(1, Math.round(sec * fps)); for (let i = 0; i < n; i++) step(sec / n); render(); return time; }, restart,
-      resume() { last = performance.now(); auto = true; }, toggle: () => setOpen(!up), setOpen, post, scene, camera, pieces: hinges.length, walk, view, target, heroPos,
+    window.__papercraft = { step(sec, fps = 60) { auto = false;realtimeClock.reset(); const n = Math.max(1, Math.round(sec * fps)); for (let i = 0; i < n; i++) step(sec / n); render(); return time; }, restart,
+      resume() { last = performance.now();realtimeClock.reset(); auto = true; }, toggle: () => setOpen(!up), setOpen, post, scene, camera, pieces: hinges.length, walk, view, target, heroPos,
       get time() { return time; },
       get flapEvents() { return flapEvents; },
       /** Offline audio render for capture.py --audio: synthesises recorded paper flaps + optional H.setMusicRenderer() score into base64 16-bit WAVs. */

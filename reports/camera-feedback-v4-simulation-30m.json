@@ -1,0 +1,963 @@
+{
+  "simulatedSeconds": 1800,
+  "players": 60,
+  "totalAttempts": 2153,
+  "outcomes": {
+    "SUCCESS": 2012,
+    "MISSED": 77,
+    "LINE_BREAK": 64
+  },
+  "bigFishAppeared": 67,
+  "nonCommonAppeared": 736,
+  "mythicAppeared": 9,
+  "byRod": {
+    "bamboo": {
+      "attempts": 1110,
+      "successes": 1030,
+      "missed": 47,
+      "broken": 33,
+      "xp": 96125
+    },
+    "jade": {
+      "attempts": 931,
+      "successes": 882,
+      "missed": 25,
+      "broken": 24,
+      "xp": 91505
+    },
+    "cloud-dragon": {
+      "attempts": 85,
+      "successes": 74,
+      "missed": 5,
+      "broken": 6,
+      "xp": 23865
+    },
+    "divine-dragon": {
+      "attempts": 27,
+      "successes": 26,
+      "missed": 0,
+      "broken": 1,
+      "xp": 4455
+    }
+  },
+  "byZone": {
+    "LOWER_RIVER": {
+      "attempts": 1973,
+      "successes": 1854,
+      "xp": 173425,
+      "successRate": 0.9396857577293461
+    },
+    "UPPER_WATERFALL": {
+      "attempts": 180,
+      "successes": 158,
+      "xp": 42525,
+      "successRate": 0.8777777777777778
+    }
+  },
+  "maxConcurrentBigFish": 1,
+  "unlockTimes": {
+    "jade": [
+      {
+        "playerId": 59,
+        "seconds": 82.78333333333333
+      },
+      {
+        "playerId": 21,
+        "seconds": 338.05
+      },
+      {
+        "playerId": 31,
+        "seconds": 349.3333333333333
+      },
+      {
+        "playerId": 0,
+        "seconds": 505.23333333333335
+      },
+      {
+        "playerId": 48,
+        "seconds": 527.8833333333333
+      },
+      {
+        "playerId": 12,
+        "seconds": 592.4166666666666
+      },
+      {
+        "playerId": 52,
+        "seconds": 616.0833333333334
+      },
+      {
+        "playerId": 27,
+        "seconds": 691.2
+      },
+      {
+        "playerId": 53,
+        "seconds": 730.5833333333334
+      },
+      {
+        "playerId": 15,
+        "seconds": 765.4333333333333
+      },
+      {
+        "playerId": 1,
+        "seconds": 799.3
+      },
+      {
+        "playerId": 26,
+        "seconds": 802.2166666666667
+      },
+      {
+        "playerId": 18,
+        "seconds": 807.6
+      },
+      {
+        "playerId": 25,
+        "seconds": 815.6666666666666
+      },
+      {
+        "playerId": 35,
+        "seconds": 839.8833333333333
+      },
+      {
+        "playerId": 50,
+        "seconds": 864.6833333333333
+      },
+      {
+        "playerId": 11,
+        "seconds": 866.5
+      },
+      {
+        "playerId": 34,
+        "seconds": 874.8166666666666
+      },
+      {
+        "playerId": 19,
+        "seconds": 875.7166666666667
+      },
+      {
+        "playerId": 10,
+        "seconds": 905.5666666666666
+      },
+      {
+        "playerId": 14,
+        "seconds": 913.2166666666667
+      },
+      {
+        "playerId": 55,
+        "seconds": 916.5
+      },
+      {
+        "playerId": 43,
+        "seconds": 917.65
+      },
+      {
+        "playerId": 5,
+        "seconds": 918.5833333333334
+      },
+      {
+        "playerId": 13,
+        "seconds": 920.5666666666666
+      },
+      {
+        "playerId": 9,
+        "seconds": 922.4833333333333
+      },
+      {
+        "playerId": 2,
+        "seconds": 927.7166666666667
+      },
+      {
+        "playerId": 33,
+        "seconds": 931.9666666666667
+      },
+      {
+        "playerId": 45,
+        "seconds": 935.05
+      },
+      {
+        "playerId": 37,
+        "seconds": 948.2166666666667
+      },
+      {
+        "playerId": 22,
+        "seconds": 966.3166666666666
+      },
+      {
+        "playerId": 36,
+        "seconds": 976.2166666666667
+      },
+      {
+        "playerId": 3,
+        "seconds": 985.5
+      },
+      {
+        "playerId": 44,
+        "seconds": 997.15
+      },
+      {
+        "playerId": 54,
+        "seconds": 999.9333333333333
+      },
+      {
+        "playerId": 7,
+        "seconds": 1011.2166666666667
+      },
+      {
+        "playerId": 56,
+        "seconds": 1024.2
+      },
+      {
+        "playerId": 20,
+        "seconds": 1025.2
+      },
+      {
+        "playerId": 28,
+        "seconds": 1040.4166666666667
+      },
+      {
+        "playerId": 41,
+        "seconds": 1046.2
+      },
+      {
+        "playerId": 24,
+        "seconds": 1051.2
+      },
+      {
+        "playerId": 49,
+        "seconds": 1066.4333333333334
+      },
+      {
+        "playerId": 47,
+        "seconds": 1082.55
+      },
+      {
+        "playerId": 6,
+        "seconds": 1087.4333333333334
+      },
+      {
+        "playerId": 40,
+        "seconds": 1108.2333333333333
+      },
+      {
+        "playerId": 58,
+        "seconds": 1113.95
+      },
+      {
+        "playerId": 4,
+        "seconds": 1116.2
+      },
+      {
+        "playerId": 29,
+        "seconds": 1137.2
+      },
+      {
+        "playerId": 32,
+        "seconds": 1151.2
+      },
+      {
+        "playerId": 57,
+        "seconds": 1182.2666666666667
+      },
+      {
+        "playerId": 39,
+        "seconds": 1185.4666666666667
+      },
+      {
+        "playerId": 30,
+        "seconds": 1190.65
+      },
+      {
+        "playerId": 17,
+        "seconds": 1228.6666666666667
+      },
+      {
+        "playerId": 38,
+        "seconds": 1229.6833333333334
+      },
+      {
+        "playerId": 16,
+        "seconds": 1235.2
+      },
+      {
+        "playerId": 46,
+        "seconds": 1260.1333333333332
+      },
+      {
+        "playerId": 8,
+        "seconds": 1294.6166666666666
+      },
+      {
+        "playerId": 23,
+        "seconds": 1319.6166666666666
+      },
+      {
+        "playerId": 51,
+        "seconds": 1348.05
+      },
+      {
+        "playerId": 42,
+        "seconds": 1352.15
+      }
+    ],
+    "cloud-dragon": [
+      {
+        "playerId": 59,
+        "seconds": 367.35
+      },
+      {
+        "playerId": 21,
+        "seconds": 1110.0166666666667
+      },
+      {
+        "playerId": 0,
+        "seconds": 1576.25
+      }
+    ],
+    "divine-dragon": [
+      {
+        "playerId": 59,
+        "seconds": 1388.4833333333333
+      }
+    ]
+  },
+  "cancelled": 0,
+  "camera": {
+    "overviewSeconds": 544.1666666665004,
+    "smallShots": 78,
+    "rareShots": 60,
+    "bigShots": 67,
+    "transitions": 295,
+    "subjects": 57,
+    "overviewPercent": 30.231481481472244,
+    "transitionsPerMinute": 9.833333333333334
+  },
+  "bigFishCaught": 42,
+  "nonCommonCaught": 595,
+  "rates": {
+    "SUCCESS": 0.9345099860659545,
+    "MISSED": 0.035764050162563864,
+    "LINE_BREAK": 0.029725963771481654
+  },
+  "unlockSummary": {
+    "jade": {
+      "players": 60,
+      "averageMinutes": 15.75448611111111,
+      "earliestMinutes": 1.3797222222222223
+    },
+    "cloud-dragon": {
+      "players": 3,
+      "averageMinutes": 16.964537037037037,
+      "earliestMinutes": 6.1225000000000005
+    },
+    "divine-dragon": {
+      "players": 1,
+      "averageMinutes": 23.14138888888889,
+      "earliestMinutes": 23.14138888888889
+    }
+  },
+  "playersProgress": [
+    {
+      "id": 59,
+      "score": 25645,
+      "XP": 25645,
+      "rod": "divine-dragon",
+      "upper": true,
+      "attempts": 116,
+      "successes": 102,
+      "xpPerMinute": 854.8333333333334
+    },
+    {
+      "id": 0,
+      "score": 11810,
+      "XP": 9960,
+      "rod": "cloud-dragon",
+      "upper": true,
+      "attempts": 35,
+      "successes": 32,
+      "xpPerMinute": 332
+    },
+    {
+      "id": 21,
+      "score": 11170,
+      "XP": 11170,
+      "rod": "cloud-dragon",
+      "upper": true,
+      "attempts": 35,
+      "successes": 32,
+      "xpPerMinute": 372.3333333333333
+    },
+    {
+      "id": 48,
+      "score": 5070,
+      "XP": 5070,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 34,
+      "xpPerMinute": 169
+    },
+    {
+      "id": 1,
+      "score": 4630,
+      "XP": 3010,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 32,
+      "xpPerMinute": 100.33333333333333
+    },
+    {
+      "id": 36,
+      "score": 4535,
+      "XP": 4535,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 33,
+      "xpPerMinute": 151.16666666666666
+    },
+    {
+      "id": 31,
+      "score": 4150,
+      "XP": 4150,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 35,
+      "xpPerMinute": 138.33333333333334
+    },
+    {
+      "id": 2,
+      "score": 3985,
+      "XP": 2645,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 31,
+      "xpPerMinute": 88.16666666666667
+    },
+    {
+      "id": 3,
+      "score": 3930,
+      "XP": 3010,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 33,
+      "xpPerMinute": 100.33333333333333
+    },
+    {
+      "id": 5,
+      "score": 3800,
+      "XP": 3150,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 33,
+      "xpPerMinute": 105
+    },
+    {
+      "id": 56,
+      "score": 3760,
+      "XP": 3760,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 34,
+      "xpPerMinute": 125.33333333333333
+    },
+    {
+      "id": 12,
+      "score": 3710,
+      "XP": 3710,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 31,
+      "xpPerMinute": 123.66666666666667
+    },
+    {
+      "id": 53,
+      "score": 3585,
+      "XP": 3585,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 33,
+      "xpPerMinute": 119.5
+    },
+    {
+      "id": 11,
+      "score": 3555,
+      "XP": 3405,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 34,
+      "xpPerMinute": 113.5
+    },
+    {
+      "id": 9,
+      "score": 3540,
+      "XP": 3250,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 32,
+      "xpPerMinute": 108.33333333333333
+    },
+    {
+      "id": 13,
+      "score": 3330,
+      "XP": 3330,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 31,
+      "xpPerMinute": 111
+    },
+    {
+      "id": 35,
+      "score": 3280,
+      "XP": 3280,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 33,
+      "xpPerMinute": 109.33333333333333
+    },
+    {
+      "id": 25,
+      "score": 3235,
+      "XP": 3235,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 29,
+      "xpPerMinute": 107.83333333333333
+    },
+    {
+      "id": 6,
+      "score": 3225,
+      "XP": 2685,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 32,
+      "xpPerMinute": 89.5
+    },
+    {
+      "id": 27,
+      "score": 3200,
+      "XP": 3200,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 32,
+      "xpPerMinute": 106.66666666666667
+    },
+    {
+      "id": 52,
+      "score": 3175,
+      "XP": 3175,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 35,
+      "xpPerMinute": 105.83333333333333
+    },
+    {
+      "id": 18,
+      "score": 3170,
+      "XP": 3170,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 34,
+      "xpPerMinute": 105.66666666666667
+    },
+    {
+      "id": 39,
+      "score": 3130,
+      "XP": 3130,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 28,
+      "xpPerMinute": 104.33333333333333
+    },
+    {
+      "id": 14,
+      "score": 3120,
+      "XP": 3120,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 32,
+      "xpPerMinute": 104
+    },
+    {
+      "id": 4,
+      "score": 3110,
+      "XP": 2330,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 33,
+      "xpPerMinute": 77.66666666666667
+    },
+    {
+      "id": 44,
+      "score": 3100,
+      "XP": 3100,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 34,
+      "xpPerMinute": 103.33333333333333
+    },
+    {
+      "id": 41,
+      "score": 3075,
+      "XP": 3075,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 33,
+      "xpPerMinute": 102.5
+    },
+    {
+      "id": 19,
+      "score": 3045,
+      "XP": 3045,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 31,
+      "xpPerMinute": 101.5
+    },
+    {
+      "id": 37,
+      "score": 3025,
+      "XP": 3025,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 34,
+      "xpPerMinute": 100.83333333333333
+    },
+    {
+      "id": 24,
+      "score": 3015,
+      "XP": 3015,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 33,
+      "xpPerMinute": 100.5
+    },
+    {
+      "id": 7,
+      "score": 2995,
+      "XP": 2535,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 33,
+      "xpPerMinute": 84.5
+    },
+    {
+      "id": 26,
+      "score": 2995,
+      "XP": 2995,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 33,
+      "xpPerMinute": 99.83333333333333
+    },
+    {
+      "id": 33,
+      "score": 2990,
+      "XP": 2990,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 33,
+      "xpPerMinute": 99.66666666666667
+    },
+    {
+      "id": 34,
+      "score": 2985,
+      "XP": 2985,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 34,
+      "xpPerMinute": 99.5
+    },
+    {
+      "id": 43,
+      "score": 2950,
+      "XP": 2950,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 32,
+      "xpPerMinute": 98.33333333333333
+    },
+    {
+      "id": 55,
+      "score": 2940,
+      "XP": 2940,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 33,
+      "xpPerMinute": 98
+    },
+    {
+      "id": 22,
+      "score": 2890,
+      "XP": 2890,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 32,
+      "xpPerMinute": 96.33333333333333
+    },
+    {
+      "id": 58,
+      "score": 2890,
+      "XP": 2890,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 33,
+      "xpPerMinute": 96.33333333333333
+    },
+    {
+      "id": 32,
+      "score": 2870,
+      "XP": 2870,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 33,
+      "xpPerMinute": 95.66666666666667
+    },
+    {
+      "id": 47,
+      "score": 2835,
+      "XP": 2835,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 35,
+      "xpPerMinute": 94.5
+    },
+    {
+      "id": 40,
+      "score": 2830,
+      "XP": 2830,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 34,
+      "xpPerMinute": 94.33333333333333
+    },
+    {
+      "id": 29,
+      "score": 2800,
+      "XP": 2800,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 33,
+      "xpPerMinute": 93.33333333333333
+    },
+    {
+      "id": 10,
+      "score": 2780,
+      "XP": 2570,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 33,
+      "xpPerMinute": 85.66666666666667
+    },
+    {
+      "id": 15,
+      "score": 2780,
+      "XP": 2780,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 33,
+      "xpPerMinute": 92.66666666666667
+    },
+    {
+      "id": 54,
+      "score": 2755,
+      "XP": 2755,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 31,
+      "xpPerMinute": 91.83333333333333
+    },
+    {
+      "id": 20,
+      "score": 2745,
+      "XP": 2745,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 31,
+      "xpPerMinute": 91.5
+    },
+    {
+      "id": 45,
+      "score": 2725,
+      "XP": 2725,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 33,
+      "xpPerMinute": 90.83333333333333
+    },
+    {
+      "id": 8,
+      "score": 2695,
+      "XP": 2315,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 28,
+      "xpPerMinute": 77.16666666666667
+    },
+    {
+      "id": 50,
+      "score": 2690,
+      "XP": 2690,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 31,
+      "xpPerMinute": 89.66666666666667
+    },
+    {
+      "id": 28,
+      "score": 2595,
+      "XP": 2595,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 31,
+      "xpPerMinute": 86.5
+    },
+    {
+      "id": 42,
+      "score": 2590,
+      "XP": 2590,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 34,
+      "xpPerMinute": 86.33333333333333
+    },
+    {
+      "id": 17,
+      "score": 2565,
+      "XP": 2565,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 33,
+      "xpPerMinute": 85.5
+    },
+    {
+      "id": 49,
+      "score": 2520,
+      "XP": 2520,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 33,
+      "xpPerMinute": 84
+    },
+    {
+      "id": 30,
+      "score": 2495,
+      "XP": 2495,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 33,
+      "xpPerMinute": 83.16666666666667
+    },
+    {
+      "id": 57,
+      "score": 2425,
+      "XP": 2425,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 30,
+      "xpPerMinute": 80.83333333333333
+    },
+    {
+      "id": 51,
+      "score": 2380,
+      "XP": 2380,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 30,
+      "xpPerMinute": 79.33333333333333
+    },
+    {
+      "id": 23,
+      "score": 2355,
+      "XP": 2355,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 30,
+      "xpPerMinute": 78.5
+    },
+    {
+      "id": 38,
+      "score": 2340,
+      "XP": 2340,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 33,
+      "xpPerMinute": 78
+    },
+    {
+      "id": 46,
+      "score": 2315,
+      "XP": 2315,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 35,
+      "successes": 32,
+      "xpPerMinute": 77.16666666666667
+    },
+    {
+      "id": 16,
+      "score": 2310,
+      "XP": 2310,
+      "rod": "jade",
+      "upper": false,
+      "attempts": 34,
+      "successes": 30,
+      "xpPerMinute": 77
+    }
+  ],
+  "averageXPPerPlayerPerMinute": 119.97222222222221,
+  "xpMedian": 2985,
+  "xpMin": 2310,
+  "xpMax": 25645
+}

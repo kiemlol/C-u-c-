@@ -1,0 +1,16 @@
+[
+  {
+    "upper": false,
+    "attempts": 100000,
+    "big": 845,
+    "rare": 28169,
+    "full": 10052
+  },
+  {
+    "upper": true,
+    "attempts": 100000,
+    "big": 18442,
+    "rare": 59628,
+    "full": 64863
+  }
+]

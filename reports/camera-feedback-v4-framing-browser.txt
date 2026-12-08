@@ -1,0 +1,1 @@
+Passed mobile cinema: centered overview, both banks visible on left/right closeups, repeated guest joining, correct camera events, no page errors.

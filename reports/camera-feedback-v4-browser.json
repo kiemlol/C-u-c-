@@ -1,0 +1,57 @@
+[
+  {
+    "count": 12,
+    "visits": 6,
+    "pathTravel": 89.03248592332491,
+    "ids": [
+      0,
+      8,
+      2,
+      6,
+      5,
+      3
+    ],
+    "metrics": {
+      "outside": 0,
+      "occluded": false,
+      "overviewSeconds": 86.99999999999635,
+      "overviewDistanceIntegral": 8100.239800825047,
+      "overviewLookAtTravel": 216.885173170514,
+      "overviewCameraZTravel": 231.61114101077087
+    },
+    "live": {
+      "wallSeconds": 20,
+      "simulatedSeconds": 19.69999999999888,
+      "newVisits": 2
+    },
+    "errors": [],
+    "sampleCount": 3805,
+    "maxRangeDrift": 1.4210854715202004e-14,
+    "viewedZSpan": 31.67759505237496
+  },
+  {
+    "count": 60,
+    "visits": 6,
+    "pathTravel": 94.00635504821481,
+    "ids": [
+      0,
+      29,
+      19,
+      4,
+      44,
+      34
+    ],
+    "metrics": {
+      "outside": 0,
+      "occluded": false,
+      "overviewSeconds": 86.99999999999635,
+      "overviewDistanceIntegral": 9946.668053044137,
+      "overviewLookAtTravel": 470.89915369089806,
+      "overviewCameraZTravel": 484.6797041957684
+    },
+    "errors": [],
+    "sampleCount": 3805,
+    "maxRangeDrift": 1.4210854715202004e-14,
+    "viewedZSpan": 154.01856969824814
+  }
+]

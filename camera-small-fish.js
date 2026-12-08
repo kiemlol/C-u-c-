@@ -1,4 +1,4 @@
-import {isBigFish} from './fishing-rules.js';
+import {isFeaturedFish} from './fishing-rules.js';
 export const CAMERA_CADENCE={SMALL_FISH_INTERVAL_MIN:12,SMALL_FISH_INTERVAL_MAX:20,SMALL_FISH_MAX_DURATION:8,OVERVIEW_MIN_DURATION:8,OVERVIEW_HOLD_JITTER:4,FISH_CHAIN_CHANCE:.45,BIG_FISH_CHAIN_CHANCE:.3,FISH_CHAIN_MAX:2,IDLE_TOUR_ENABLED:false,IDLE_TOUR_INTERVAL_MIN:20,IDLE_TOUR_INTERVAL_MAX:30,IDLE_TOUR_DURATION_MIN:6,IDLE_TOUR_DURATION_MAX:8,SMALL_FISH_PENDING_LIMIT:24,SMALL_FISH_RETRY_WINDOW:6};
 export class SmallFishScheduler{
  constructor(config){this.config=config;this.seed=0x736f6e67;this.lastId=null;this.appearances=new Map();this.retryUntil=null;this.schedule(0);}
@@ -13,7 +13,7 @@ export class SmallFishScheduler{
   if(this.retryUntil===null)this.retryUntil=t+this.config.SMALL_FISH_RETRY_WINDOW;if(t>=this.retryUntil){this.lastMissAt=t;this.schedule(t);}else this.nextAt=t+.5;return null;
  }
  pick(t,ctx,players,excludeId=null){
-  const candidates=[];for(const p of players){if(p.id===excludeId)continue;const r=ctx?.rigs.get(p.id),a=ctx?.actors.get(p.id);if(r?.cycle&&t>=r.cycle.at&&t-r.cycle.at<=2.2&&!isBigFish(r.cycle.spec)&&a&&!a.route.length&&(r.phase==='bite'||r.phase==='fight'))candidates.push(r);}
+  const candidates=[];for(const p of players){if(p.id===excludeId)continue;const r=ctx?.rigs.get(p.id),a=ctx?.actors.get(p.id);if(r?.cycle&&t>=r.cycle.at&&t-r.cycle.at<=2.2&&!isFeaturedFish(r.cycle.spec)&&r.cycle.outcome!=='MISSED'&&a&&!a.route.length&&(r.phase==='bite'||r.phase==='fight'))candidates.push(r);}
   if(!candidates.length)return null;
   const other=candidates.filter(r=>r.a.p.id!==this.lastId),available=other.length?other:candidates;
   const least=Math.min(...available.map(r=>this.appearances.get(r.a.p.id)||0));

@@ -1,4 +1,4 @@
-// Extra small catches keep the whole bank alive without multiplying big-fish rolls.
+// Extra casts keep the bank alive; gameplay decides their area-specific full-pool eligibility.
 // Scheduling uses its own stream; fish species still use the gameplay weighted RNG.
 export const BOT_FISHING_CONFIG={fullInterval:7,smallRoundSeconds:24,smallIntervalMin:1,smallIntervalMax:3,retry:.5};
 export class BotFishingScheduler{

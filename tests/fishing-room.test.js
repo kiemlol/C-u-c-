@@ -14,7 +14,7 @@ const one=new FishingGame(successSave()),two=new FishingGame(successSave()),dire
 // Small/rare-small events cannot directly enter the priority queue.
 const d=new CameraDirector({SMALL_FISH_INTERVAL_MIN:30,SMALL_FISH_INTERVAL_MAX:30,IDLE_TOUR_INTERVAL_MIN:1000,IDLE_TOUR_INTERVAL_MAX:1000}),players=[{id:0},{id:1}],actors=new Map(players.map(p=>[p.id,{p,route:[],pos:{y:0},target:{y:0}}])),rigs=new Map(),ctx={actors,rigs};
 for(let i=0;i<100;i++)assert.equal(d.request(i%2,'fish',i*.1),false);assert.equal(d.queue.length,0);
-function cycles(t){for(const p of players){const a=actors.get(p.id);rigs.set(p.id,{a,phase:'bite',cycle:{at:t,id:t+p.id,spec:rareSmall}});}}
+function cycles(t){for(const p of players){const a=actors.get(p.id);rigs.set(p.id,{a,phase:'bite',cycle:{at:t,id:t+p.id,spec:small}});}}
 cycles(30);for(let t=0;t<30;t++)assert.equal(d.tick(t,players,ctx),null);const picked=d.tick(30,players,ctx);assert.equal(picked.kind,'fish');assert.equal(d.queue.length,0);const first=picked.id;for(const r of rigs.values())r.phase='recast';assert.equal(d.tick(38,players,ctx),null);for(let t=39;t<46;t++)assert.equal(d.tick(t,players,ctx),null);cycles(60);assert.notEqual(d.tick(60,players,ctx).id,first);
 rigs.get(0).cycle={id:300,at:60,spec:big};rigs.get(0).phase='bite';d.request(0,'big-fish',60,{cycleId:300,cycleAt:60});assert.equal(d.shot.kind,'big-fish');d.request(1,'gift',61,{points:500});assert.equal(d.tick(61,players,ctx).id,0);rigs.get(0).phase='recast';assert.equal(d.tick(68,players,ctx).kind,'big-fish');
 console.log('Passed single big-fish ownership, synchronous admission, weighted filtering, release/reset/orphans, RNG independence, small-fish cadence, overview hold and big priority.');

@@ -1,0 +1,16 @@
+{
+  "seconds": 8,
+  "fps": 8,
+  "frames": 64,
+  "fov": [
+    28
+  ],
+  "heldRange": 109.00196987873895,
+  "maxRangeDrift": 0.0,
+  "zStart": 10.585341915660788,
+  "zEnd": -2.1429660384580984,
+  "activeVisit": 0,
+  "shots": [
+    "None"
+  ]
+}
