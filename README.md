@@ -66,3 +66,5 @@ Overview aims at the river centerline, with zero yaw. Cinema closeups aim slight
 The “Thêm người thử” button is available with the HUD visible and in cinema mode. Each click adds a separate zero-point guest through the same join-event path, walks them to an empty seat, and directs a joining shot without replacing your own player. It resumes automatic camera and immediately retargets the test visitor unless a big-fish shot is active. The existing 24-seat room limit applies and reports a message when full.
 
 `tests/framing.test.js` checks composition across banks and HUD modes. `node tests/framing-browser.cjs` checks portrait cinema overview, both-bank visibility on left and right closeups, repeated guest additions, camera targets, and player identity.
+
+The overview-first scheduling and room-wide single-big-fish rules are documented in [ROOM_CADENCE_REPORT.md](ROOM_CADENCE_REPORT.md), including the reproducible 600-second/24-player simulation and exact camera timing configuration. Camera profiles, framing and motion remain unchanged.

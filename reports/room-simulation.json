@@ -1,0 +1,16 @@
+{
+  "simulatedSeconds": 600,
+  "players": 24,
+  "overviewSeconds": 467.58,
+  "smallFishShots": 7,
+  "bigFishShots": 9,
+  "tourShots": 0,
+  "sceneChanges": 35,
+  "maxConcurrentBigFish": 1,
+  "totalCatches": 79,
+  "bigCycles": 9,
+  "smallCycles": 71,
+  "failedAttempts": 5,
+  "overviewPercent": 77.93,
+  "sceneChangesPerMinute": 3.5
+}
