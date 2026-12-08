@@ -68,3 +68,7 @@ The “Thêm người thử” button is available with the HUD visible and in c
 `tests/framing.test.js` checks composition across banks and HUD modes. `node tests/framing-browser.cjs` checks portrait cinema overview, both-bank visibility on left and right closeups, repeated guest additions, camera targets, and player identity.
 
 The overview-first scheduling and room-wide single-big-fish rules are documented in [ROOM_CADENCE_REPORT.md](ROOM_CADENCE_REPORT.md), including the reproducible 600-second/24-player simulation and exact camera timing configuration. Camera profiles, framing and motion remain unchanged.
+
+## Camera V3 and 60-player map
+
+The current overview visits a local river window instead of fitting the entire room. Its river progress pauses for events and resumes afterward. Small-fish opportunities occur every 12–20 seconds and ordinary tours every 20–30 seconds, with at least eight seconds of overview before either. Capacity is now 60, with extended downstream seating and scenery. See [CAMERA_V3_REPORT.md](CAMERA_V3_REPORT.md) for architecture, configuration, baseline comparisons, test details and measured limitations; older update sections above describe historical versions.

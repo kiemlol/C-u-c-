@@ -1,3 +1,4 @@
+import {ROOM_CAPACITY} from './world-config.js';
 import {isBigFish} from './fishing-rules.js';
 const original=[{name:'Cá diếc',icon:'🐟',points:45,rarity:'Phổ biến',color:'#9cbb9e'},{name:'Cá chép',icon:'🐠',points:80,rarity:'Phổ biến',color:'#d6a265'},{name:'Cá rô',icon:'🐟',points:60,rarity:'Phổ biến',color:'#93afa9'},{name:'Cá hồi',icon:'🐠',points:140,rarity:'Hiếm',color:'#d19b91'},{name:'Cá koi',icon:'🐡',points:220,rarity:'Quý hiếm',color:'#caad68'},{name:'Cá rồng',icon:'🐉',points:400,rarity:'Huyền thoại',color:'#b2a3c2'}];
 export const FISH=original.map((f,i)=>({...f,size:[0.7, 1.05, 0.8, 1.3, 1.2, 2][i],weight:[22,19,18,12,8,3][i]})).concat([
@@ -13,7 +14,7 @@ export class FishingGame{
  constructor(saved){this.players=saved?.players?.length?saved.players:initial.map(([name,score,color],id)=>({id,name,score,color,catches:[]}));this.nextId=Math.max(...this.players.map(p=>p.id))+1;this.me=saved?.me??null;this.threshold=saved?.threshold??1000;this.slots=saved?.slots??3;this.seed=824;this.paused=saved?.paused??false;this.activeFishingCycles=new Map();this.nextFishingCycleId=0;this.bigFishOwnerId=null;this.bigFishCycleId=null;this.recalculate();}
  random(){this.seed=(this.seed*1664525+1013904223)>>>0;return this.seed/4294967296;}
  recalculate(){this.players.sort((a,b)=>b.score-a.score||a.id-b.id);this.players.forEach((p,i)=>{p.rank=i+1;p.upper=i<this.slots&&p.score>=this.threshold;});}
- addPlayer(name){name=String(name).trim();if(!name||name.length>18)throw Error('Tên người chơi phải có 1–18 ký tự.');if(this.players.length>=24)throw Error('Bến đã đủ 24 người.');const p={id:this.nextId++,name,score:0,color:'#6e9986',catches:[]};this.players.push(p);this.recalculate();return p;}
+ addPlayer(name){name=String(name).trim();if(!name||name.length>18)throw Error('Tên người chơi phải có 1–18 ký tự.');if(this.players.length>=ROOM_CAPACITY)throw Error('Bến đã đủ '+ROOM_CAPACITY+' người.');const p={id:this.nextId++,name,score:0,color:'#6e9986',catches:[]};this.players.push(p);this.recalculate();return p;}
  join(name){name=name.trim();if(!name)throw Error('Nhập tên của bạn để chọn chỗ câu nhé.');if(this.me!==null)return this.players.find(p=>p.id===this.me);const p=this.addPlayer(name);this.me=p.id;return p;}
  points(id,amount){const p=this.players.find(p=>p.id===id);if(!p)throw Error('Không tìm thấy người chơi.');p.score=Math.max(0,p.score+amount);this.recalculate();return p;}
  get bigFishLocked(){return this.bigFishOwnerId!==null;}

@@ -1,0 +1,54 @@
+[
+  {
+    "count": 1,
+    "baselineDistance": 88.26152007822539,
+    "localDistance": 86.67656320884775,
+    "reductionPercent": 1.795750705372967,
+    "window": 20,
+    "viewedZTravel": 9.26533124917294,
+    "cameraZTravel": 22.78952417402109,
+    "errors": []
+  },
+  {
+    "count": 6,
+    "baselineDistance": 97.65154741070593,
+    "localDistance": 78.27976283403844,
+    "reductionPercent": 19.837662679520108,
+    "window": 28.8,
+    "viewedZTravel": 22.512266427180283,
+    "cameraZTravel": 35.56577305248948,
+    "outside": 0,
+    "errors": []
+  },
+  {
+    "count": 12,
+    "baselineDistance": 129.1135658539986,
+    "localDistance": 91.26653179067644,
+    "reductionPercent": 29.312980253461152,
+    "window": 31.6,
+    "viewedZTravel": 29.02224145494029,
+    "cameraZTravel": 32.42782768238028,
+    "errors": []
+  },
+  {
+    "count": 24,
+    "baselineDistance": 185.00000000000117,
+    "localDistance": 135.12923852125,
+    "reductionPercent": 26.957168366892358,
+    "window": 35.2,
+    "viewedZTravel": 45.81557365790817,
+    "cameraZTravel": 86.84086721225614,
+    "errors": []
+  },
+  {
+    "count": 60,
+    "baselineDistance": 185.00000000000117,
+    "localDistance": 142.83896055680404,
+    "reductionPercent": 22.789751050376683,
+    "window": 40,
+    "viewedZTravel": 54.00000260892931,
+    "cameraZTravel": 69.08592766891269,
+    "outside": 0,
+    "errors": []
+  }
+]

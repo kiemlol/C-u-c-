@@ -22,6 +22,7 @@ import * as P2 from 'papercraft/lib/paperkit-2d.js';
 import {makeCard} from 'papercraft/lib/paperkit-3d.js';
 import {createHarness} from './harness.js';
 import {FishingGame,FISH} from './game.js';
+import {ROOM_CAPACITY,RIVER_END,GROUND_END} from './world-config.js';
 import {isBigFish} from './fishing-rules.js';
 import {createRiverLife} from './river-life.js';
 import {createAnglerModel} from './angler.js';
@@ -29,7 +30,7 @@ import {CameraDirector} from './camera-director.js';
 import {createCinematicCamera,CAMERA_CONFIG} from './camera-shots.js';
 const director=new CameraDirector();
 const C={ground:'#e0e5c9',moss:'#718e69',pine:'#3e6d61',willow:'#96ab77',water:'#71b5ad',deep:'#3e8988',foam:'#f2edd6',pink:'#d79e9b',gold:'#d0ab65',ink:'#3b5143',rock:'#9cae9c',wood:'#aa8b63'};
-const H=createHarness({ground:C.ground,stock:'#faf8ef',view:{pitch:48,dist:108,target:[0,2,-16]},bounds:{x0:-90,x1:90,z0:-90,z1:155},light:{key:'#fff0d1',keyIntensity:2.8,keyDir:[-.9,1,.6],fill:'#e6ebd9',fillIntensity:.9,sky:'#edf0df',ground:'#889b78',skyIntensity:.6,leak:'#708b58',shadowExtent:70,mapSize:2048},lens:{haze:'#b9c7b0',hazeAmount:.08,maxBlur:12,focusBand:.43,ramp:.32,exposure:.89,contrast:1.08,tint:[1.01,1,.98],saturation:.90,greenDesat:.08},play:false,roam:true});
+const H=createHarness({ground:C.ground,stock:'#faf8ef',view:{pitch:48,dist:108,target:[0,2,-16]},bounds:{x0:-90,x1:90,z0:-90,z1:GROUND_END},light:{key:'#fff0d1',keyIntensity:2.8,keyDir:[-.9,1,.6],fill:'#e6ebd9',fillIntensity:.9,sky:'#edf0df',ground:'#889b78',skyIntensity:.6,leak:'#708b58',shadowExtent:70,mapSize:2048},lens:{haze:'#b9c7b0',hazeAmount:.08,maxBlur:12,focusBand:.43,ramp:.32,exposure:.89,contrast:1.08,tint:[1.01,1,.98],saturation:.90,greenDesat:.08},play:false,roam:true});
 const rnd=P2.rng(219),between=(a,b)=>a+rnd()*(b-a),rect=(w,h)=>[[-w/2,0],[w/2,0],[w/2,h],[-w/2,h]];
 const ellipse=(x,y,rx,ry,n=24)=>Array.from({length:n},(_,i)=>[x+Math.cos(i/n*6.283)*rx,y+Math.sin(i/n*6.283)*ry]);
 function base(color){return P=>{P.gradient(P2.shade(color,.1),P2.shade(color,-.12));P.felt(.6);};}
@@ -38,7 +39,7 @@ function tree(seed=1){const r=P2.rng(seed),w=between(4,6),h=between(7,10),col=[C
 function bush(seed,flowers=false){const r=P2.rng(seed),w=between(2,3.8),h=between(.8,1.6),pts=P2.shape.mound(r,{w,h,lobes:5,depth:.2});return [pts,P=>{base(C.moss)(P);P.layer(pts.map(([x,y])=>[x*.85,y*.8]),'#9db386');P.layer(g=>{for(let i=0;i<8;i++){const x=(r()-.5)*w*.7,y=.3+r()*h*.55;leaf(g,x,y,.14,.45,r()*2-1,'#4c7961');}});if(flowers)P.layer(g=>{for(let i=0;i<7;i++){let x=(r()-.5)*w*.75,y=.45+r()*h*.5;g.fillStyle=i%2?C.pink:C.foam;for(let j=0;j<5;j++){g.beginPath();g.arc(x+Math.cos(j*1.257)*.13,y+Math.sin(j*1.257)*.13,.13,0,7);g.fill();}g.fillStyle=C.gold;g.beginPath();g.arc(x,y,.08,0,7);g.fill();}});P.rim();}];}
 function rock(seed){let w=between(2,4),h=between(1,2.5);const pts=[[-w/2,0],[w/2,0],[w*.46,h*.45],[w*.2,h],[-w*.25,h*.86],[-w*.48,h*.35]];return [pts,P=>{base(C.rock)(P);P.layer([[-w/2,0],[-w*.25,h*.86],[w*.2,h],[0,h*.25]],'#bec8b0');P.layer([[0,h*.25],[w*.2,h],[w*.46,h*.45],[w/2,0]],'#82998b');P.rim();}];}
 const rx=z=>Math.sin(z*.13)*2.3+Math.sin(z*.28+.5)*.8+1.4;
-H.printGround(({g,X,Z,ppu,washes,torn,band,rnd})=>{washes(['#cbd6ac','#d8dec0','#d4dfbc']);torn(band(rx,z=>5.2+Math.sin(z*.17)*.5),C.foam);torn(band(rx,z=>4.75+Math.sin(z*.17)*.5),C.water);torn(band(rx,z=>2.9+Math.sin(z*.12)*.4),'#5ba29c');for(let i=0;i<480;i++){let z=-70+rnd()*150,x=rx(z)+(rnd()-.5)*7;g.strokeStyle=i%3?'#dbebd3':'#458f89';g.lineWidth=.07*ppu;g.beginPath();g.ellipse(X(x),Z(z),(.25+rnd()*.55)*ppu,.07*ppu,0,0,Math.PI);g.stroke();}for(let i=0;i<2000;i++){let x=(rnd()-.5)*110,z=(rnd()-.5)*110;if(Math.abs(x-rx(z))<5.4)continue;g.fillStyle=i%4?'#9eb18a':'#f1e6bf';g.beginPath();g.ellipse(X(x),Z(z),.12*ppu,.04*ppu,rnd()*3,0,7);g.fill();}},{ppu:13});
+H.printGround(({g,X,Z,ppu,washes,torn,band,rnd})=>{washes(['#cbd6ac','#d8dec0','#d4dfbc']);torn(band(rx,z=>5.2+Math.sin(z*.17)*.5),C.foam);torn(band(rx,z=>4.75+Math.sin(z*.17)*.5),C.water);torn(band(rx,z=>2.9+Math.sin(z*.12)*.4),'#5ba29c');for(let i=0;i<1200;i++){let z=-70+rnd()*310,x=rx(z)+(rnd()-.5)*7;g.strokeStyle=i%3?'#dbebd3':'#458f89';g.lineWidth=.07*ppu;g.beginPath();g.ellipse(X(x),Z(z),(.25+rnd()*.55)*ppu,.07*ppu,0,0,Math.PI);g.stroke();}for(let i=0;i<4000;i++){let x=(rnd()-.5)*110,z=-55+rnd()*300;if(Math.abs(x-rx(z))<5.4)continue;g.fillStyle=i%4?'#9eb18a':'#f1e6bf';g.beginPath();g.ellipse(X(x),Z(z),.12*ppu,.04*ppu,rnd()*3,0,7);g.fill();}},{ppu:13});
 const popup=(asset,o={})=>H.popup(...asset,{sway:.012,res:.7,...o});
 if(H.flags.TEST){popup(tree(31),{x:2,z:-7});popup(bush(43,true),{x:-2,z:-4});popup(rock(51),{x:5,z:-4});}else{
 // Five distant mountain sails, designed as folded teal facets with ivory snow caps.
@@ -57,6 +58,10 @@ for(let i=0;i<40;i++){let z=-9+i*2.1,s=i%2?1:-1;popup(bush(i+60,true),{x:rx(z)+s
 // Little cattail cards, river stones and leaves at the water's edge.
 for(let i=0;i<50;i++){let z=-11+i*1.9,s=i%2?1:-1,x=rx(z)+s*4.7;popup([P2.shape.mound(P2.rng(i),{w:1.3,h:1.5,lobes:5,depth:.6}),P=>{base('#6a987b')(P);P.layer(g=>{for(let j=0;j<4;j++)leaf(g,(j-1.5)*.24,.6,.12,1.1,(j-1.5)*.2,j%2?'#b6c894':'#4e7e67');});P.rim();}],{x,z,sway:.025});if(i%3===0)popup(rock(i+6),{x:x+s,z:z+.7,scale:.45});}
 for(let i=0;i<20;i++){let z=2+i*3.8,x=rx(z)+(i%2?3:-3);const pad=makeCard(ellipse(0,0,.6,.48),{paper:H.paper,pxPerUnit:32,paint:P=>{base('#6f9f7e')(P);P.layer(ellipse(-.1,.1,.36,.27),'#a3bb89');P.rim();}});pad.rotation.x=-Math.PI/2;pad.position.set(x,.09,z);H.scene.add(pad);}
+
+const extension=[];for(let k=0;k<6;k++){const t=tree(240+k),b=bush(320+k,true),r=rock(380+k);extension.push([t,H.printed(...t,{cross:true}),b,H.printed(...b),r,H.printed(...r)]);}
+for(let j=0;j<21;j++)for(const s of [-1,1]){const z=94+j*6.5,x=rx(z)+s*(14+(j%3)*1.4),v=extension[j%6];popup(v[0],{x,z,yaw:0,cross:true,materials:v[1],scale:.9+(j%3)*.08});popup(v[2],{x:rx(z)+s*9,z:z+1,yaw:0,materials:v[3]});popup(v[4],{x:rx(z)+s*11,z:z+2,yaw:0,materials:v[5],scale:.65});}
+
 for(let s of [-1,1])for(let j=0;j<3;j++){popup(tree(105+j+s),{x:s*(8+j),z:-24-j*2,scale:.52,cross:true,base:6.2}).group.position.y=6.25;popup(bush(170+j,true),{x:s*7,z:-23-j*2,scale:.7}).group.position.y=6.25;}
 }
 const labels=document.querySelector('#world-labels');function label(text,cl){let el=document.createElement('div');el.className=cl;el.innerHTML=text;labels.appendChild(el);return el;}const upLabel=label('<b>♛ BẾN TRÊN THÁC</b><small>Chỗ ngồi dành cho Top 3</small>','world-label upper');const lowLabel=label('<b>❧ BẾN BÌNH YÊN</b><small>Mỗi câu chuyện bắt đầu từ đây</small>','world-label lower');
@@ -108,7 +113,7 @@ guestButton.onclick=()=>{try{
  const name='Khách '+String(++guestSequence).padStart(2,'0');
  const id=window.songMo.event({type:'join',name});
  if(director.auto){if(director.shot?.kind!=='big-fish')director.overview(time);director.request(id,'join',time);}
- feed(name+' vừa tham gia bến câu','Người chơi mô phỏng · Camera đang đón người mới');toast('Đã thêm '+name+' · '+game.players.length+'/24 chỗ');
+ feed(name+' vừa tham gia bến câu','Người chơi mô phỏng · Camera đang đón người mới');toast('Đã thêm '+name+' · '+game.players.length+'/'+ROOM_CAPACITY+' chỗ');
  }catch(e){toast(e.message);}};
 window.songMo.director=director;window.songMo.actors=actors;window.songMo.now=()=>time;
 

@@ -1,0 +1,24 @@
+{
+  "metrics": {
+    "seconds": 599.999999999783,
+    "overviewSeconds": 305.4166666665525,
+    "tourShots": 19,
+    "smallFishShots": 10,
+    "bigFishShots": 9,
+    "changes": 77,
+    "maxBig": 1,
+    "longestOverview": 15.483333333319251,
+    "actorSwitches": 40,
+    "overviewPercent": 50.90277777777716,
+    "camera": {
+      "outside": 0,
+      "occluded": false,
+      "overviewSeconds": 305.76666666671724,
+      "overviewDistanceIntegral": 40239.134798977524,
+      "overviewLookAtTravel": 771.1005851752042,
+      "overviewCameraZTravel": 2520.137263317901
+    },
+    "pathTravel": 247.65476546935673
+  },
+  "errors": []
+}
