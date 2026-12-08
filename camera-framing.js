@@ -8,3 +8,11 @@ export function cameraFraming({riverX,actorX=null,portrait=false,cinema=false,wi
  const x=cinema?riverX+bank*.8:portrait?actorX-bank*2.5:riverX+bank*1.3;
  return {x,screenCenter:center,distance:cinema?58:portrait?64:68};
 }
+
+// Points are world-space extrema (body, name, rod, hook and actual fish Box3 corners).
+export function fitDistance(points,target,right,up,back,fov,aspect,safe,min=26){
+ const ty=Math.tan(fov*Math.PI/360),tx=ty*aspect,hw=(1-safe.left-safe.right)/2,hh=(1-safe.top-safe.bottom)/2;let distance=min;
+ for(let i=0;i<points.length;i++){const p=points[i],x=p.x-target.x,y=p.y-target.y,z=p.z-target.z,depth=x*back.x+y*back.y+z*back.z;
+ distance=Math.max(distance,depth+Math.abs(x*right.x+y*right.y+z*right.z)/(tx*hw*2),depth+Math.abs(x*up.x+y*up.y+z*up.z)/(ty*hh*2));}
+ return distance*1.12;
+}
