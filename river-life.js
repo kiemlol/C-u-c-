@@ -34,7 +34,7 @@ export function createRiverLife({H,card,ellipse,rect,rx,game}){
 
  function busy(a){return !!rigs.get(a.p.id)?.cycle;}
  function updateActor(a,t,onResolve){const r=getRig(a);if(r.cycle&&game.activeFishingCycles.get(a.p.id)!==r.cycle){r.cycle=null;if(r.fish)r.fish.visible=false;}const cycle=r.cycle,age=cycle?t-cycle.at:-1,pose=fishingPose(age,a.p.id*.3,cycle);r.phase=pose.phase;r.pose=pose;
-  const rodId=cycle?.rodSnapshot.id||a.p.rodId;if(a.rodMount&&a.rodMount.current.id!==rodId)a.setRod(rodId,t);
+  const skinId=cycle?.skinSnapshot||a.p.skinId||'classic';if(a.skinId!==skinId)a.setSkin(skinId,t);const rodId=cycle?.rodSnapshot.id||a.p.rodId,rodSkinId=cycle?.rodSkinSnapshot||a.p.rodSkinId||'classic';if(a.rodMount&&(a.rodMount.current.id!==rodId||a.rodMount.current.skinId!==rodSkinId))a.setRod(rodId,t,rodSkinId);a.rodMount.current.animateFX?.(t,pose.phase);
   const visible=!a.moving;a.poseRod(pose,t);
   a.rodMount?.current.setFlex(pose.rodFlex??(pose.phase==='fight'?Math.sin(age*7)*.025+.03:pose.phase==='line_break'?Math.sin(age*35)*.06:0));
   a.rodPivot.visible=true;a.line.visible=visible&&pose.lineIntact!==false;a.float.visible=visible&&pose.floatVisible!==false;r.hook.visible=visible&&pose.hookVisible!==false;

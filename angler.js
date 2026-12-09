@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {rodFactoryFor} from './rod-assets.js';
+import {decorateReaper,animateReaper} from './reaper-assets.js';
 /* PAPER SPEC — standing 2D chibi puppets, not crossed-volume people.
    Reference: big expressive head, planted feet, both hands on a diagonal pole.
    Original river outfits/hair (no copied anime characters): teal, ochre, coral,
@@ -12,6 +13,7 @@ const outfits=[['#377f78','#e1ce9e','#344a51','#354247'],['#c38b3e','#f1d694','#
 const states=['idle','bite','fight','hoist','display','blink','regret'];
 function templateFor(variant,card,ellipse,rect){
  if(!templates.has(card))templates.set(card,new Map());const cache=templates.get(card);if(cache.has(variant))return cache.get(variant);
+ if(variant==='blood-reaper'){const puppet=decorateReaper(templateFor(3,card,ellipse,rect).clone(true),{card,ellipse,rect,states});cache.set(variant,puppet);return puppet;}
  const [cloth,accent,pants,hair]=outfits[variant],puppet=new THREE.Group();puppet.name='paper-puppet';
  function sheet(parent,name,pts,color,z=0,paint){const node=card(pts,color,paint|| (P=>{P.gradient(color,color);P.felt(.07);P.rim();}),{thickness:.045,pxPerUnit:100,edgeWidth:.028});node.name=name;node.position.z=z;parent.add(node);return node;}
  const chest=new THREE.Group();chest.name='chest';chest.position.y=1;puppet.add(chest);
@@ -47,22 +49,25 @@ function templateFor(variant,card,ellipse,rect){
  cache.set(variant,puppet);return puppet;
 }
 export function createAnglerModel({p,card,ellipse,rect}){
- const group=new THREE.Group(),body=new THREE.Group(),puppet=templateFor(Math.abs(p.id)%6,card,ellipse,rect).clone(true);body.rotation.order='YXZ';body.add(puppet);group.add(body);group.userData.visualStyle='standing-paper-2d';
- const chest=puppet.getObjectByName('chest'),head=puppet.getObjectByName('head'),arms=['arm-left','arm-right'].map(n=>puppet.getObjectByName(n)),hands=['hand-left','hand-right'].map(n=>puppet.getObjectByName(n)),legs=['leg-left','leg-right'].map(n=>puppet.getObjectByName(n)),elbows=arms.map(a=>a.getObjectByName('elbow')),knees=legs.map(l=>l.getObjectByName('knee')),feet=legs.map(l=>l.getObjectByName('foot')),expressions=Object.fromEntries(states.map(n=>[n,head.getObjectByName('face-'+n)]));
- const rodPivot=new THREE.Group();rodPivot.name='rod-grip';chest.add(rodPivot);const rodFactory=rodFactoryFor(card,ellipse,rect),rodMount={current:rodFactory(p.rodId||'bamboo')};rodPivot.add(rodMount.current.group);
+ const group=new THREE.Group(),body=new THREE.Group();let skinId=p.skinId==='blood-reaper'?'blood-reaper':'classic',puppet=templateFor(skinId==='classic'?Math.abs(p.id)%6:skinId,card,ellipse,rect).clone(true);body.rotation.order='YXZ';body.add(puppet);group.add(body);group.userData.visualStyle='standing-paper-2d';
+ let chest=puppet.getObjectByName('chest'),head=puppet.getObjectByName('head'),arms=['arm-left','arm-right'].map(n=>puppet.getObjectByName(n)),hands=['hand-left','hand-right'].map(n=>puppet.getObjectByName(n)),legs=['leg-left','leg-right'].map(n=>puppet.getObjectByName(n)),elbows=arms.map(a=>a.getObjectByName('elbow')),knees=legs.map(l=>l.getObjectByName('knee')),feet=legs.map(l=>l.getObjectByName('foot')),expressions=Object.fromEntries(states.map(n=>[n,head.getObjectByName('face-'+n)]));
+ const rodPivot=new THREE.Group();rodPivot.name='rod-grip';chest.add(rodPivot);const rodFactory=rodFactoryFor(card,ellipse,rect),rodMount={current:rodFactory(p.rodId||'bamboo',p.rodSkinId||'classic')};rodPivot.add(rodMount.current.group);
  const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:'#e5dfbf'}));group.add(line);const float=card(ellipse(0,0,.11,.17),'#c6816d');group.add(float);
  const upgrade=new THREE.Group();upgrade.name='rod-upgrade';upgrade.visible=false;group.add(upgrade);let upgradeAt=-99,upgradeChips=null,walking=false;
  function showUpgrade(){if(!upgradeTemplates.has(card))upgradeTemplates.set(card,['#9bb99b','#d2b46e'].map(color=>card([[-.07,0],[0,.12],[.07,0],[0,-.12]],color)));upgradeChips ||= Array.from({length:6},(_,i)=>upgradeTemplates.get(card)[i%2].clone());upgrade.add(...upgradeChips);}
- function setRod(id,t=-99){if(rodMount.current.id===id)return false;rodPivot.remove(rodMount.current.group);rodMount.current=rodFactory(id);rodPivot.add(rodMount.current.group);upgradeAt=t;return true;}
+ function setRod(id,t=-99,rodSkinId=p.rodSkinId||'classic'){if(rodMount.current.id===id&&rodMount.current.skinId===rodSkinId)return false;rodPivot.remove(rodMount.current.group);rodMount.current=rodFactory(id,rodSkinId);rodPivot.add(rodMount.current.group);upgradeAt=t;return true;}
+ function setSkin(id,t=0){id=id==='blood-reaper'?id:'classic';if(id===skinId)return false;body.remove(puppet);puppet=templateFor(id==='classic'?Math.abs(p.id)%6:id,card,ellipse,rect).clone(true);body.add(puppet);skinId=id;chest=puppet.getObjectByName('chest');head=puppet.getObjectByName('head');arms=['arm-left','arm-right'].map(n=>puppet.getObjectByName(n));hands=['hand-left','hand-right'].map(n=>puppet.getObjectByName(n));legs=['leg-left','leg-right'].map(n=>puppet.getObjectByName(n));elbows=arms.map(a=>a.getObjectByName('elbow'));knees=legs.map(l=>l.getObjectByName('knee'));feet=legs.map(l=>l.getObjectByName('foot'));expressions=Object.fromEntries(states.map(n=>[n,head.getObjectByName('face-'+n)]));chest.add(rodPivot);Object.assign(this,{skinId,labelHeight:skinId==='blood-reaper'?4.6:4.1,visualRadius:skinId==='blood-reaper'?1.5:1,puppet,chest,head,arms,hands,legs,feet});animate(t,'idle',walking,group.rotation.y);return true;}
  function armTo(index,x,y){const arm=arms[index],dx=x-arm.position.x,dy=y-arm.position.y,L=.55,d2=Math.min((2*L-.00001)**2,Math.max(.00001,dx*dx+dy*dy)),bend=Math.acos(Math.max(-1,Math.min(1,(d2-2*L*L)/(2*L*L))))*(index?-1:1);arm.rotation.z=Math.atan2(dx,-dy)-Math.atan2(L*Math.sin(bend),L+L*Math.cos(bend));elbows[index].rotation.z=bend;}
  function poseRod(pose,t){const strain=pose.phase==='fight'?Math.sin(t*9)*.025:pose.phase==='line_break'?Math.sin(t*28)*.05:0;
   const big=pose.bigTug&&!walking,load=big?Math.min(1,Math.abs(pose.tugEffort||0)+(pose.brace||0)):0;
   if(big){const lean=pose.lean||0,bend=.30*load,drop=.97*(1-Math.cos(bend));chest.rotation.z=lean;chest.position.y=1-drop;head.rotation.z=-lean*.35+Math.sin(t*8)*.012*load;
    for(let i=0;i<2;i++){legs[i].position.set((i?.23:-.23)+.11*Math.sin(bend),.97*Math.cos(bend),-.01);legs[i].rotation.z=bend;knees[i].rotation.z=-2*bend;feet[i].rotation.z=bend;}
   }
-  const angle=walking?-.24+Math.sin(t*9+p.id)*.035:big?pose.rodAngle-chest.rotation.z:-.85+pose.pull*.59+strain;
+  const scythe=rodMount.current.skinId==='blood-scythe';
+  const restBlend=scythe&&big?(pose.phase==='bite'?1-Math.min(1,pose.pull/.1):pose.phase==='recast'?1-Math.min(1,pose.pull/1.05):pose.phase==='recovery'?1-Math.min(1,pose.pull/.88):0):0;
+  const angle=walking?-.24+Math.sin(t*9+p.id)*.035:big?pose.rodAngle+.71*restBlend-chest.rotation.z:scythe?-.14+pose.pull*.05-chest.rotation.z:-.85+pose.pull*.59+strain;
   const lift=Math.max(0,Math.min(1,(pose.pull-.8)/.25)),clearance=.12*lift*lift*(3-2*lift);
-  const x=big?.32-.045*Math.max(0,pose.tugEffort||0)+clearance:.32,y=big?.57+.35*pose.pull:.57;
+  const x=big?.32-.045*Math.max(0,pose.tugEffort||0)+clearance+.18*restBlend:scythe?.50:.32,y=big?.57+.35*pose.pull:.57;
   rodPivot.position.set(x,y,.23);rodPivot.rotation.set(0,0,angle);armTo(1,x,y);if(!walking)armTo(0,x-Math.sin(angle)*.25,y+Math.cos(angle)*.25);else{arms[0].rotation.z=Math.sin(t*9+p.id)*.3;elbows[0].rotation.z=.15;}
   group.userData.tugLean=big?pose.lean:0;group.userData.tugEffort=big?pose.tugEffort:0;
  }
@@ -75,7 +80,8 @@ export function createAnglerModel({p,card,ellipse,rect}){
   legs.forEach((l,i)=>{l.position.set(i?.23:-.23,.97,-.01);feet[i].rotation.z=0;l.rotation.set(0,0,moving?stride*.31*(i?1:-1):effort?(i?-.07:.07):0);knees[i].rotation.z=moving?Math.max(0,Math.sin(t*9+p.id+(i?Math.PI:0)))*.35*(i?1:-1):0;});
   animationPose.phase=phase;animationPose.pull=happy||phase==='hoist'?1.05:effort?.28:0;poseRod(animationPose,t);
   const age=t-upgradeAt,show=age>=0&&age<1.2;if(show&&!upgrade.visible)showUpgrade();if(!show&&upgrade.visible)upgrade.clear();upgrade.visible=show;if(show)for(let i=0;i<upgrade.children.length;i++){const chip=upgrade.children[i],a=i*Math.PI/3;chip.position.set(.6+Math.cos(a)*(.25+age*.5),2.3+age*.8+Math.sin(a)*.35,.7);chip.rotation.z=a+age*2;chip.scale.setScalar(1-age/1.2);}
+  if(skinId==='blood-reaper')animateReaper(puppet,t,moving,phase);
   group.userData.expression=expression;group.userData.animation=moving?'walk':phase;group.userData.stance='standing';
  }
- animate(0,'idle',false,0);return {group,body,puppet,chest,head,arms,hands,legs,feet,rodPivot,rodMount,setRod,line,float,animate,poseRod};
+ animate(0,'idle',false,0);return {group,body,skinId,labelHeight:skinId==='blood-reaper'?4.6:4.1,visualRadius:skinId==='blood-reaper'?1.5:1,setSkin,puppet,chest,head,arms,hands,legs,feet,rodPivot,rodMount,setRod,line,float,animate,poseRod};
 }

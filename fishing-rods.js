@@ -1,4 +1,5 @@
 import {isBigFish} from './fishing-rules.js';
+import {normalizeAppearance} from './appearance.js';
 // One equipment catalogue: displayed stats describe the tables, never extra multipliers.
 export const ROD_IDS=['bamboo','jade','cloud-dragon','divine-dragon'];
 const missed=(common,rare,legend)=>({common,uncommon:rare,rare,legendary:legend,ancient:legend,mythic:legend});
@@ -12,6 +13,7 @@ export const RODS=[
 export const rodById=id=>RODS.find(r=>r.id===id)||RODS[0];
 const counters=['totalAttempts','successfulCatches','missedCatches','brokenLines','bigFishCaught','rareFishCaught'];
 export function migrateFishingPlayer(player,catalog,balance){
+ normalizeAppearance(player);
  const valid=(Array.isArray(player.catches)?player.catches:[]).filter(i=>Number.isInteger(i)&&catalog[i]);player.catches=valid;
  const legacy=!Number.isFinite(player.fishingXP)||player.fishingXP<0;
  player.fishingXP=legacy?valid.reduce((n,i)=>n+catalog[i].points,0):Math.floor(player.fishingXP);

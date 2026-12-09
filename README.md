@@ -125,3 +125,7 @@ See [PUPPET_2D_REPORT.md](PUPPET_2D_REPORT.md) for architecture, screenshots, vi
 ## Linked big-fish tug animation
 
 Large-fish fights now share one deterministic motion track: fish running outward pulls the angler forward; reeling brings the fish closer while the angler leans back, raises the pole and braces bent knees with planted feet. Two-hand IK, rod flex and line tension use the same pose. Hoist/showcase/recast remain continuous and return to the original idle angle. See [BIG_FISH_TUG_REPORT.md](BIG_FISH_TUG_REPORT.md) for timing, parameters and browser evidence.
+
+## Huyết Ảnh appearance set
+
+Equipment now includes the optional silver-haired, red-eyed hooded **Huyết Ảnh** and skull/crescent **Liêm Huyết Nguyệt** with deterministic red lightning. Select a player or add a demo from **Trang bị → Bộ Huyết Ảnh**. The scythe uses the equipped rod tier's existing stats; cosmetics persist and wait until a cycle ends before changing. See [REAPER_SET_REPORT.md](REAPER_SET_REPORT.md) for implementation, images and validation.

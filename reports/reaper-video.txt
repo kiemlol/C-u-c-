@@ -1,0 +1,1 @@
+Captured 10 seconds fixed-step at 8fps; idle lightning then large-fish poses through recast; no browser errors.
