@@ -1,0 +1,4 @@
+Passed 1080 showcase bamboo
+Passed 1080 showcase jade
+Passed 1080 showcase cloud-dragon
+Passed 1080 showcase divine-dragon

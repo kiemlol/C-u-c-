@@ -33,15 +33,15 @@ export function createRiverLife({H,card,ellipse,rect,rx,game}){
  }
 
  function busy(a){return !!rigs.get(a.p.id)?.cycle;}
- function updateActor(a,t,onResolve){const r=getRig(a);if(r.cycle&&game.activeFishingCycles.get(a.p.id)!==r.cycle){r.cycle=null;if(r.fish)r.fish.visible=false;}const cycle=r.cycle,age=cycle?t-cycle.at:-1,pose=fishingPose(age,a.p.id*.3,cycle);r.phase=pose.phase;
+ function updateActor(a,t,onResolve){const r=getRig(a);if(r.cycle&&game.activeFishingCycles.get(a.p.id)!==r.cycle){r.cycle=null;if(r.fish)r.fish.visible=false;}const cycle=r.cycle,age=cycle?t-cycle.at:-1,pose=fishingPose(age,a.p.id*.3,cycle);r.phase=pose.phase;r.pose=pose;
   const rodId=cycle?.rodSnapshot.id||a.p.rodId;if(a.rodMount&&a.rodMount.current.id!==rodId)a.setRod(rodId,t);
   const visible=!a.moving;a.poseRod(pose,t);
-  a.rodMount?.current.setFlex(pose.phase==='fight'?Math.sin(age*7)*.025+.03:pose.phase==='line_break'?Math.sin(age*35)*.06:0);
+  a.rodMount?.current.setFlex(pose.rodFlex??(pose.phase==='fight'?Math.sin(age*7)*.025+.03:pose.phase==='line_break'?Math.sin(age*35)*.06:0));
   a.rodPivot.visible=true;a.line.visible=visible&&pose.lineIntact!==false;a.float.visible=visible&&pose.floatVisible!==false;r.hook.visible=visible&&pose.hookVisible!==false;
   a.float.position.set(pose.x,pose.y,pose.z);r.hook.position.copy(a.float.position);r.hookPos.copy(a.float.position);
   // The mounted model supplies a real tip anchor, including its current bend.
   a.group.updateMatrixWorld(true);a.rodMount.current.tip.getWorldPosition(r.tip);a.group.worldToLocal(r.tip);
-  const attr=a.line.geometry.attributes.position;for(let j=0;j<13;j++){let u=j/12;attr.setXYZ(j,r.tip.x+(pose.x-r.tip.x)*u,r.tip.y+(pose.y-r.tip.y)*u-Math.sin(u*Math.PI)*(cycle?.07:.28),r.tip.z+(pose.z-r.tip.z)*u);}attr.needsUpdate=true;a.line.geometry.computeBoundingSphere();
+  const attr=a.line.geometry.attributes.position;for(let j=0;j<13;j++){let u=j/12;attr.setXYZ(j,r.tip.x+(pose.x-r.tip.x)*u,r.tip.y+(pose.y-r.tip.y)*u-Math.sin(u*Math.PI)*(pose.lineSag??(cycle?.07:.28)),r.tip.z+(pose.z-r.tip.z)*u);}attr.needsUpdate=true;a.line.geometry.computeBoundingSphere();
   r.brokenLine.visible=visible&&pose.lineIntact===false;if(r.brokenLine.visible){const snapped=r.brokenLine.geometry.attributes.position,u=age-cycle.failureAt,k=Math.min(1,u/.24),length=.08+.42*(1-k);for(let j=0;j<13;j++){const v=j/12;snapped.setXYZ(j,r.tip.x+(pose.x-r.tip.x)*length*v+Math.sin(u*18)*.08*v,r.tip.y+(pose.y-r.tip.y)*length*v-.25*Math.sin(v*Math.PI),r.tip.z+(pose.z-r.tip.z)*length*v);}snapped.needsUpdate=true;r.brokenLine.geometry.computeBoundingSphere();}
   if(r.fish){r.fish.visible=visible&&pose.fish;if(pose.detached){r.fish.position.set(pose.escapeX,pose.escapeY-.2,pose.escapeZ);if(pose.escapeY<-.15)r.fish.visible=false;}else{r.fish.position.copy(a.float.position);r.fish.position.y-=.2;}r.fish.scale.x=Math.abs(r.fish.scale.x)*(Math.sin(a.group.rotation.y)>=0?-1:1);r.fish.rotation.set(-.26,-a.group.rotation.y,pose.phase==='display'?.04+pose.roll*.18:pose.roll*.25);animateFishPuppet(r.fish,t,pose.detached?'escape':pose.phase,a.p.id*.37);}
   if(cycle){if(pose.phase==='fight'&&Math.sin(age*4.55)>.98&&(!r.lastSplash||t-r.lastSplash>.5)){const p=a.group.localToWorld(a.float.position.clone().setY(.06));ripple(p.x,a.pos.y+.08,p.z);r.lastSplash=t;}if(pose.detached&&!cycle.splashed){const p=a.group.localToWorld(r.hookPos.clone().setY(.06));ripple(p.x,a.pos.y+.08,p.z,1.1);cycle.splashed=true;}const result=game.updateFishing(a.p.id,cycle.id,t);if(result?.justResolved)onResolve?.(a.p.id,cycle);}

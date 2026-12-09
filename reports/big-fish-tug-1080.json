@@ -1,0 +1,73 @@
+{
+  "report": [
+    {
+      "rod": "bamboo",
+      "fight": {
+        "lean": 0.2870482181454749,
+        "effort": 0.9898214418809479,
+        "gap": 6.016918782997862e-8,
+        "rod": "bamboo"
+      },
+      "showcase": {
+        "phase": "FISH_SHOWCASE",
+        "outside": 0,
+        "render": [
+          1080,
+          1920
+        ]
+      }
+    },
+    {
+      "rod": "jade",
+      "fight": {
+        "lean": 0.28704821814548726,
+        "effort": 0.9898214418809905,
+        "gap": 1.0034456653365539e-7,
+        "rod": "jade"
+      },
+      "showcase": {
+        "phase": "FISH_SHOWCASE",
+        "outside": 0,
+        "render": [
+          1080,
+          1920
+        ]
+      }
+    },
+    {
+      "rod": "cloud-dragon",
+      "fight": {
+        "lean": 0.28704821814548726,
+        "effort": 0.9898214418809905,
+        "gap": 2.0789795116521233e-7,
+        "rod": "cloud-dragon"
+      },
+      "showcase": {
+        "phase": "FISH_SHOWCASE",
+        "outside": 0,
+        "render": [
+          1080,
+          1920
+        ]
+      }
+    },
+    {
+      "rod": "divine-dragon",
+      "fight": {
+        "lean": 0.28704821814548726,
+        "effort": 0.9898214418809905,
+        "gap": 1.878268839059369e-7,
+        "rod": "divine-dragon"
+      },
+      "showcase": {
+        "phase": "FISH_SHOWCASE",
+        "outside": 0,
+        "render": [
+          1080,
+          1920
+        ]
+      }
+    }
+  ],
+  "errors": []
+}

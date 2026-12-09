@@ -1,3 +1,5 @@
+import {isBigFish} from './fishing-rules.js';
+import {bigFishMotion,bigFishFailureMotion} from './fishing-tug.js';
 // Continuous, deterministic poses. Hook is also the fish's mouth attachment point.
 export const CYCLE_SECONDS=9;
 const smooth=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x);};
@@ -12,16 +14,17 @@ function successPose(age,seed=0){
 }
 
 // Failure plans are fixed at admission. These poses consume no random numbers.
+function plannedSuccessPose(age,seed,cycle){const p=successPose(age,seed);return isBigFish(cycle?.spec)?bigFishMotion(age,seed,p):p;}
 export function fishingPose(age,seed=0,cycle=null){
- if(!cycle||cycle.outcome==='SUCCESS')return successPose(age,seed);
+ if(!cycle||cycle.outcome==='SUCCESS')return plannedSuccessPose(age,seed,cycle);
  const idle=successPose(-1,seed),end=cycle.duration;
  if(age<0||age>=end)return idle;
- if(age<cycle.failureAt)return successPose(age,seed);
+ if(age<cycle.failureAt)return plannedSuccessPose(age,seed,cycle);
  if(cycle.outcome==='MISSED'){
-  if(age<1.55){const k=smooth((age-cycle.failureAt)/.75);return {...idle,phase:'missed',y:-.1+1.55*k,z:3.35-.6*k,pull:.18+.7*k,fish:false};}
-  const k=smooth((age-1.55)/(end-1.55));return {...idle,phase:'recovery',y:1.45-1.32*k,z:2.75+.6*k,pull:.88*(1-k),fish:false};
+  if(age<1.55){const k=smooth((age-cycle.failureAt)/.75),p={...idle,phase:'missed',y:-.1+1.55*k,z:3.35-.6*k,pull:.18+.7*k,fish:false};return isBigFish(cycle.spec)?bigFishFailureMotion(age,cycle,p,plannedSuccessPose(cycle.failureAt,seed,cycle)):p;}
+  const k=smooth((age-1.55)/(end-1.55));const p={...idle,phase:'recovery',y:1.45-1.32*k,z:2.75+.6*k,pull:.88*(1-k),fish:false};return isBigFish(cycle.spec)?bigFishFailureMotion(age,cycle,p,plannedSuccessPose(cycle.failureAt,seed,cycle)):p;
  }
- const u=age-cycle.failureAt,start=successPose(cycle.failureAt,seed),escape=Math.min(1,u/1.05),k=smooth(escape),recover=smooth((u-1.05)/1.15);
- return {...idle,phase:u<.24?'line_break':u<1.05?'escape':'recovery',pull:u<.24?start.pull*(1-smooth(u/.24)):.12*(1-recover),fish:u<1.05,detached:true,lineIntact:u>=1.2,hookVisible:u>=1.05,floatVisible:u>=1.05,escapeX:start.x+(Math.sin(seed)>=0?1:-1)*2.3*k,escapeY:start.y+.7*Math.sin(escape*Math.PI)-(start.y+.9)*k,escapeZ:start.z+2.1*k,roll:start.roll-.5*k};
+ const u=age-cycle.failureAt,start=plannedSuccessPose(cycle.failureAt,seed,cycle),escape=Math.min(1,u/1.05),k=smooth(escape),recover=smooth((u-1.05)/1.15);
+ const p={...idle,phase:u<.24?'line_break':u<1.05?'escape':'recovery',pull:u<.24?start.pull*(1-smooth(u/.24)):.12*(1-recover),fish:u<1.05,detached:true,lineIntact:u>=1.2,hookVisible:u>=1.05,floatVisible:u>=1.05,escapeX:start.x+(Math.sin(seed)>=0?1:-1)*2.3*k,escapeY:start.y+.7*Math.sin(escape*Math.PI)-(start.y+.9)*k,escapeZ:start.z+2.1*k,roll:start.roll-.5*k};return isBigFish(cycle.spec)?bigFishFailureMotion(age,cycle,p,start):p;
 }
 export const fishingCyclePhase=(cycle,age)=>fishingPose(age,cycle.ownerId*.3,cycle).phase;

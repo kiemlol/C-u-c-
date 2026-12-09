@@ -121,3 +121,7 @@ See [CAMERA_FEEDBACK_V4_REPORT.md](CAMERA_FEEDBACK_V4_REPORT.md) for root causes
 Anglers now use six original standing cut-paper designs with expressive faces, planar hip/knee/elbow animation and two-hand rod IK. All four rods are flat layered paper models with their real tip anchors. All 24 fish now have named head, lower jaw, body, rear body, tail and individual fin joints; caught and ambient fish use the same deterministic puppet animation. Fish face out into the river on either bank so large tails/fins leave the angler's face visible.
 
 See [PUPPET_2D_REPORT.md](PUPPET_2D_REPORT.md) for architecture, screenshots, video and validation. Camera scheduling/profiles, gameplay odds, scores/XP, saved progress and the room-wide big-fish lock are unchanged. `node tests/puppet-2d-browser.cjs` captures the asset gallery and live scene on ports 3003 (source studio) and 3002 (production dist).
+
+## Linked big-fish tug animation
+
+Large-fish fights now share one deterministic motion track: fish running outward pulls the angler forward; reeling brings the fish closer while the angler leans back, raises the pole and braces bent knees with planted feet. Two-hand IK, rod flex and line tension use the same pose. Hoist/showcase/recast remain continuous and return to the original idle angle. See [BIG_FISH_TUG_REPORT.md](BIG_FISH_TUG_REPORT.md) for timing, parameters and browser evidence.

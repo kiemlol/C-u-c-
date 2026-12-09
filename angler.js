@@ -42,32 +42,40 @@ function templateFor(variant,card,ellipse,rect){
   const elbow=new THREE.Group();elbow.name='elbow';elbow.position.set(0,-.55,side<0?.1:0);arm.add(elbow);sheet(elbow,'forearm',[[-.105,.04],[.105,.04],[.11,-.48],[-.1,-.48]],'#ddb086',.02);
   const hand=new THREE.Group();hand.name=side<0?'hand-left':'hand-right';hand.position.set(0,-.55,.03);elbow.add(hand);sheet(hand,'palm',ellipse(0,0,.15,.165),'#e7bd91',.01,P=>{P.gradient('#e7bd91','#c99977');P.layer([[-.08,-.07],[.08,-.07],[.09,-.025],[-.07,-.025]],'#bd8b6a');P.rim();});
   const leg=new THREE.Group();leg.name=side<0?'leg-left':'leg-right';leg.position.set(side*.23,.97,-.01);puppet.add(leg);sheet(leg,'trouser-thigh',[[-.21,.02],[.2,.02],[.17,-.44],[-.17,-.44]],pants,0,P=>{P.gradient(pants,'#3d4b52');P.layer([[-.15,0],[-.06,0],[-.04,-.41],[-.12,-.41]],accent);P.rim();});
-  const knee=new THREE.Group();knee.name='knee';knee.position.set(0,-.43,.015);leg.add(knee);sheet(knee,'trouser-shin',[[-.17,.03],[.17,.03],[.16,-.43],[-.15,-.43]],pants,0);sheet(knee,'boot',[[-.2,-.54],[.25,-.54],[.28,-.42],[.15,-.32],[-.15,-.32]],'#6a5143',.045,P=>{P.gradient('#7b604a','#4b4741');P.layer([[-.19,-.49],[.25,-.49],[.25,-.54],[-.2,-.54]],'#bd9e73');P.rim();});
+  const knee=new THREE.Group();knee.name='knee';knee.position.set(0,-.43,.015);leg.add(knee);sheet(knee,'trouser-shin',[[-.17,.03],[.17,.03],[.16,-.43],[-.15,-.43]],pants,0);const foot=new THREE.Group();foot.name='foot';foot.position.set(0,-.54,.045);knee.add(foot);sheet(foot,'boot',[[-.2,0],[.25,0],[.28,.12],[.15,.22],[-.15,.22]],'#6a5143',0,P=>{P.gradient('#7b604a','#4b4741');P.layer([[-.19,.05],[.25,.05],[.25,0],[-.2,0]],'#bd9e73');P.rim();});
  }
  cache.set(variant,puppet);return puppet;
 }
 export function createAnglerModel({p,card,ellipse,rect}){
  const group=new THREE.Group(),body=new THREE.Group(),puppet=templateFor(Math.abs(p.id)%6,card,ellipse,rect).clone(true);body.rotation.order='YXZ';body.add(puppet);group.add(body);group.userData.visualStyle='standing-paper-2d';
- const chest=puppet.getObjectByName('chest'),head=puppet.getObjectByName('head'),arms=['arm-left','arm-right'].map(n=>puppet.getObjectByName(n)),hands=['hand-left','hand-right'].map(n=>puppet.getObjectByName(n)),legs=['leg-left','leg-right'].map(n=>puppet.getObjectByName(n)),elbows=arms.map(a=>a.getObjectByName('elbow')),knees=legs.map(l=>l.getObjectByName('knee')),expressions=Object.fromEntries(states.map(n=>[n,head.getObjectByName('face-'+n)]));
+ const chest=puppet.getObjectByName('chest'),head=puppet.getObjectByName('head'),arms=['arm-left','arm-right'].map(n=>puppet.getObjectByName(n)),hands=['hand-left','hand-right'].map(n=>puppet.getObjectByName(n)),legs=['leg-left','leg-right'].map(n=>puppet.getObjectByName(n)),elbows=arms.map(a=>a.getObjectByName('elbow')),knees=legs.map(l=>l.getObjectByName('knee')),feet=legs.map(l=>l.getObjectByName('foot')),expressions=Object.fromEntries(states.map(n=>[n,head.getObjectByName('face-'+n)]));
  const rodPivot=new THREE.Group();rodPivot.name='rod-grip';chest.add(rodPivot);const rodFactory=rodFactoryFor(card,ellipse,rect),rodMount={current:rodFactory(p.rodId||'bamboo')};rodPivot.add(rodMount.current.group);
  const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:'#e5dfbf'}));group.add(line);const float=card(ellipse(0,0,.11,.17),'#c6816d');group.add(float);
  const upgrade=new THREE.Group();upgrade.name='rod-upgrade';upgrade.visible=false;group.add(upgrade);let upgradeAt=-99,upgradeChips=null,walking=false;
  function showUpgrade(){if(!upgradeTemplates.has(card))upgradeTemplates.set(card,['#9bb99b','#d2b46e'].map(color=>card([[-.07,0],[0,.12],[.07,0],[0,-.12]],color)));upgradeChips ||= Array.from({length:6},(_,i)=>upgradeTemplates.get(card)[i%2].clone());upgrade.add(...upgradeChips);}
  function setRod(id,t=-99){if(rodMount.current.id===id)return false;rodPivot.remove(rodMount.current.group);rodMount.current=rodFactory(id);rodPivot.add(rodMount.current.group);upgradeAt=t;return true;}
  function armTo(index,x,y){const arm=arms[index],dx=x-arm.position.x,dy=y-arm.position.y,L=.55,d2=Math.min((2*L-.00001)**2,Math.max(.00001,dx*dx+dy*dy)),bend=Math.acos(Math.max(-1,Math.min(1,(d2-2*L*L)/(2*L*L))))*(index?-1:1);arm.rotation.z=Math.atan2(dx,-dy)-Math.atan2(L*Math.sin(bend),L+L*Math.cos(bend));elbows[index].rotation.z=bend;}
- function poseRod(pose,t){const strain=pose.phase==='fight'?Math.sin(t*9)*.025:pose.phase==='line_break'?Math.sin(t*28)*.05:0;const angle=walking?-.24+Math.sin(t*9+p.id)*.035:-.85+pose.pull*.59+strain;
-  rodPivot.position.set(.32,.57,.23);rodPivot.rotation.set(0,0,angle);armTo(1,.32,.57);if(!walking)armTo(0,.32-Math.sin(angle)*.25,.57+Math.cos(angle)*.25);else{arms[0].rotation.z=Math.sin(t*9+p.id)*.3;elbows[0].rotation.z=.15;}
+ function poseRod(pose,t){const strain=pose.phase==='fight'?Math.sin(t*9)*.025:pose.phase==='line_break'?Math.sin(t*28)*.05:0;
+  const big=pose.bigTug&&!walking,load=big?Math.min(1,Math.abs(pose.tugEffort||0)+(pose.brace||0)):0;
+  if(big){const lean=pose.lean||0,bend=.30*load,drop=.97*(1-Math.cos(bend));chest.rotation.z=lean;chest.position.y=1-drop;head.rotation.z=-lean*.35+Math.sin(t*8)*.012*load;
+   for(let i=0;i<2;i++){legs[i].position.set((i?.23:-.23)+.11*Math.sin(bend),.97*Math.cos(bend),-.01);legs[i].rotation.z=bend;knees[i].rotation.z=-2*bend;feet[i].rotation.z=bend;}
+  }
+  const angle=walking?-.24+Math.sin(t*9+p.id)*.035:big?pose.rodAngle-chest.rotation.z:-.85+pose.pull*.59+strain;
+  const lift=Math.max(0,Math.min(1,(pose.pull-.8)/.25)),clearance=.12*lift*lift*(3-2*lift);
+  const x=big?.32-.045*Math.max(0,pose.tugEffort||0)+clearance:.32,y=big?.57+.35*pose.pull:.57;
+  rodPivot.position.set(x,y,.23);rodPivot.rotation.set(0,0,angle);armTo(1,x,y);if(!walking)armTo(0,x-Math.sin(angle)*.25,y+Math.cos(angle)*.25);else{arms[0].rotation.z=Math.sin(t*9+p.id)*.3;elbows[0].rotation.z=.15;}
+  group.userData.tugLean=big?pose.lean:0;group.userData.tugEffort=big?pose.tugEffort:0;
  }
  const animationPose={phase:'idle',pull:0};
  function animate(t,phase,moving,yaw){walking=moving;const stride=Math.sin(t*9+p.id),effort=phase==='fight'||phase==='hoist',happy=phase==='display',failed=phase==='missed'||phase==='line_break',sad=phase==='escape'||phase==='recovery',expression=moving?'idle':failed?'bite':sad?'regret':phase==='bite'?'bite':effort?phase:happy?'display':Math.sin(t*1.6+p.id)>.992?'blink':'idle';
   for(const state of states)expressions[state].visible=state===expression;
   body.rotation.set(-.32,-yaw,0,'YXZ');puppet.scale.x=Math.sin(yaw)>=0?1:-1;head.rotation.z=phase==='bite'||failed?-.11:happy?Math.sin(t*8)*.05:effort?-.06+Math.sin(t*8)*.025:sad?.09:Math.sin(t*.8+p.id)*.015;
   chest.rotation.z=moving?stride*.025:effort?-.065+Math.sin(t*8)*.018:happy?Math.sin(t*7)*.018:Math.sin(t*.8+p.id)*.009;
-  body.position.y=moving?Math.abs(stride)*.035:0;
-  legs.forEach((l,i)=>{l.rotation.set(0,0,moving?stride*.31*(i?1:-1):effort?(i?-.07:.07):0);knees[i].rotation.z=moving?Math.max(0,Math.sin(t*9+p.id+(i?Math.PI:0)))*.35*(i?1:-1):0;});
+  body.position.y=moving?Math.abs(stride)*.035:0;chest.position.y=1;
+  legs.forEach((l,i)=>{l.position.set(i?.23:-.23,.97,-.01);feet[i].rotation.z=0;l.rotation.set(0,0,moving?stride*.31*(i?1:-1):effort?(i?-.07:.07):0);knees[i].rotation.z=moving?Math.max(0,Math.sin(t*9+p.id+(i?Math.PI:0)))*.35*(i?1:-1):0;});
   animationPose.phase=phase;animationPose.pull=happy||phase==='hoist'?1.05:effort?.28:0;poseRod(animationPose,t);
   const age=t-upgradeAt,show=age>=0&&age<1.2;if(show&&!upgrade.visible)showUpgrade();if(!show&&upgrade.visible)upgrade.clear();upgrade.visible=show;if(show)for(let i=0;i<upgrade.children.length;i++){const chip=upgrade.children[i],a=i*Math.PI/3;chip.position.set(.6+Math.cos(a)*(.25+age*.5),2.3+age*.8+Math.sin(a)*.35,.7);chip.rotation.z=a+age*2;chip.scale.setScalar(1-age/1.2);}
   group.userData.expression=expression;group.userData.animation=moving?'walk':phase;group.userData.stance='standing';
  }
- animate(0,'idle',false,0);return {group,body,puppet,chest,head,arms,hands,legs,rodPivot,rodMount,setRod,line,float,animate,poseRod};
+ animate(0,'idle',false,0);return {group,body,puppet,chest,head,arms,hands,legs,feet,rodPivot,rodMount,setRod,line,float,animate,poseRod};
 }
