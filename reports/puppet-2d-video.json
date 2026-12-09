@@ -1,0 +1,31 @@
+{
+  "seconds": 9,
+  "frames": 72,
+  "captureFPS": 8,
+  "phases": [
+    "bite",
+    "display",
+    "fight",
+    "hoist",
+    "idle",
+    "recast"
+  ],
+  "expressions": [
+    "bite",
+    "display",
+    "fight",
+    "hoist",
+    "idle"
+  ],
+  "maxTipGap": 2.2630245078106324e-07,
+  "maxGripGap": 1.88411095042053e-15,
+  "tailRadians": [
+    -0.4799892498452269,
+    0.47995739526912845
+  ],
+  "jawRadians": [
+    -0.3899312701241765,
+    -0.03
+  ],
+  "allStanding": true
+}

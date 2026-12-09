@@ -4,6 +4,7 @@ import {FISH} from './game.js';
 import {RIVER_END} from './world-config.js';
 import {isBigFish} from './fishing-rules.js';
 import {createFishAssetFactory} from './fish-assets.js';
+import {animateFishPuppet} from './fish-puppet.js';
 // Cut outlines point their mouth at the origin; the fish can wriggle without detaching from the hook.
 export function createRiverLife({H,card,ellipse,rect,rx,game}){
  const rigs=new Map(),currents=[],falls=[],wild=[],ripples=[];
@@ -34,20 +35,20 @@ export function createRiverLife({H,card,ellipse,rect,rx,game}){
  function busy(a){return !!rigs.get(a.p.id)?.cycle;}
  function updateActor(a,t,onResolve){const r=getRig(a);if(r.cycle&&game.activeFishingCycles.get(a.p.id)!==r.cycle){r.cycle=null;if(r.fish)r.fish.visible=false;}const cycle=r.cycle,age=cycle?t-cycle.at:-1,pose=fishingPose(age,a.p.id*.3,cycle);r.phase=pose.phase;
   const rodId=cycle?.rodSnapshot.id||a.p.rodId;if(a.rodMount&&a.rodMount.current.id!==rodId)a.setRod(rodId,t);
-  const visible=!a.moving;a.rodPivot.rotation.x=-pose.pull;a.rodPivot.rotation.z=cycle&&(pose.phase==='fight'||pose.phase==='line_break')?Math.sin(age*(pose.phase==='line_break'?35:7))*(pose.phase==='line_break'?.12:.09):0;
+  const visible=!a.moving;a.poseRod(pose,t);
   a.rodMount?.current.setFlex(pose.phase==='fight'?Math.sin(age*7)*.025+.03:pose.phase==='line_break'?Math.sin(age*35)*.06:0);
-  a.rodPivot.visible=visible;a.line.visible=visible&&pose.lineIntact!==false;a.float.visible=visible&&pose.floatVisible!==false;r.hook.visible=visible&&pose.hookVisible!==false;
+  a.rodPivot.visible=true;a.line.visible=visible&&pose.lineIntact!==false;a.float.visible=visible&&pose.floatVisible!==false;r.hook.visible=visible&&pose.hookVisible!==false;
   a.float.position.set(pose.x,pose.y,pose.z);r.hook.position.copy(a.float.position);r.hookPos.copy(a.float.position);
   // The mounted model supplies a real tip anchor, including its current bend.
   a.group.updateMatrixWorld(true);a.rodMount.current.tip.getWorldPosition(r.tip);a.group.worldToLocal(r.tip);
   const attr=a.line.geometry.attributes.position;for(let j=0;j<13;j++){let u=j/12;attr.setXYZ(j,r.tip.x+(pose.x-r.tip.x)*u,r.tip.y+(pose.y-r.tip.y)*u-Math.sin(u*Math.PI)*(cycle?.07:.28),r.tip.z+(pose.z-r.tip.z)*u);}attr.needsUpdate=true;a.line.geometry.computeBoundingSphere();
   r.brokenLine.visible=visible&&pose.lineIntact===false;if(r.brokenLine.visible){const snapped=r.brokenLine.geometry.attributes.position,u=age-cycle.failureAt,k=Math.min(1,u/.24),length=.08+.42*(1-k);for(let j=0;j<13;j++){const v=j/12;snapped.setXYZ(j,r.tip.x+(pose.x-r.tip.x)*length*v+Math.sin(u*18)*.08*v,r.tip.y+(pose.y-r.tip.y)*length*v-.25*Math.sin(v*Math.PI),r.tip.z+(pose.z-r.tip.z)*length*v);}snapped.needsUpdate=true;r.brokenLine.geometry.computeBoundingSphere();}
-  if(r.fish){r.fish.visible=visible&&pose.fish;if(pose.detached){r.fish.position.set(pose.escapeX,pose.escapeY-.2,pose.escapeZ);if(pose.escapeY<-.15)r.fish.visible=false;}else{r.fish.position.copy(a.float.position);r.fish.position.y-=.2;}r.fish.rotation.set(0,-a.group.rotation.y,pose.phase==='display'?.12+pose.roll*.5:pose.roll);r.fish.children[0].rotation.y=Math.sin(t*22)*.15;const tail=r.fish.children[0].children[3];if(tail?.isGroup)tail.rotation.y=Math.sin(t*28)*.5;if(r.fish.userData.rareModel){r.fish.children[0].children[1].rotation.y=Math.sin(t*10)*.055;r.fish.children[0].children[2].rotation.x=Math.sin(t*12)*.045;}}
+  if(r.fish){r.fish.visible=visible&&pose.fish;if(pose.detached){r.fish.position.set(pose.escapeX,pose.escapeY-.2,pose.escapeZ);if(pose.escapeY<-.15)r.fish.visible=false;}else{r.fish.position.copy(a.float.position);r.fish.position.y-=.2;}r.fish.scale.x=Math.abs(r.fish.scale.x)*(Math.sin(a.group.rotation.y)>=0?-1:1);r.fish.rotation.set(-.26,-a.group.rotation.y,pose.phase==='display'?.04+pose.roll*.18:pose.roll*.25);animateFishPuppet(r.fish,t,pose.detached?'escape':pose.phase,a.p.id*.37);}
   if(cycle){if(pose.phase==='fight'&&Math.sin(age*4.55)>.98&&(!r.lastSplash||t-r.lastSplash>.5)){const p=a.group.localToWorld(a.float.position.clone().setY(.06));ripple(p.x,a.pos.y+.08,p.z);r.lastSplash=t;}if(pose.detached&&!cycle.splashed){const p=a.group.localToWorld(r.hookPos.clone().setY(.06));ripple(p.x,a.pos.y+.08,p.z,1.1);cycle.splashed=true;}const result=game.updateFishing(a.p.id,cycle.id,t);if(result?.justResolved)onResolve?.(a.p.id,cycle);}
  }
  function update(t,dt){game.sweepFishing();for(const [id,cycle] of game.activeFishingCycles)if(rigs.get(id)?.cycle!==cycle)game.endFishing(id,cycle.id);for(const [id,r] of rigs)if(r.cycle&&(!r.a.group.parent||!game.players.some(p=>p.id===id)||game.activeFishingCycles.get(id)!==r.cycle))cancel(id);for(const c of currents){const u=(c.phase+t*(c.upper?.04:2.75/(RIVER_END+13)))%1,z=c.upper?-28+u*12:-13+u*(RIVER_END+13);const x=c.upper?c.lane*.85:rx(z)+c.lane;c.node.position.set(x,c.upper?6.27:.11,z);c.node.rotation.z=Math.sin(t+c.phase*20)*.12;}
  for(const d of falls)d.node.position.set(d.x,.1+(1-(d.phase+t*.6)%1)*5.8,-15.05);if(Math.floor(t*5)!==Math.floor((t-dt)*5))ripple(Math.sin(t*12)*2.4,.12,-13.6,.65);
- for(const w of wild){const u=(t+w.offset)%21,visible=u<2.1;w.node.visible=visible;if(!visible)continue;const k=u/2.1,z0=w.upper?-25: -9+(w.offset*3.5%(RIVER_END-15)),x0=w.upper?-1:rx(z0)-1;w.node.position.set(x0+k*2.4,(w.upper?6.28:.14)+Math.sin(k*Math.PI)*(1.3+w.spec.size*.35),z0+k*.65);w.node.rotation.set(0,0,Math.atan2(Math.cos(k*Math.PI)*2.5,2.4));w.node.children[0].rotation.y=Math.sin(t*19)*.22;if(k>.92&&!w.splashed){ripple(x0+2.4,w.upper?6.29:.13,z0+.65,1.3);w.splashed=true;}if(k<.1)w.splashed=false;}
+ for(const w of wild){const u=(t+w.offset)%21,visible=u<2.1;w.node.visible=visible;if(!visible)continue;const k=u/2.1,z0=w.upper?-25: -9+(w.offset*3.5%(RIVER_END-15)),x0=w.upper?-1:rx(z0)-1;w.node.position.set(x0+k*2.4,(w.upper?6.28:.14)+Math.sin(k*Math.PI)*(1.3+w.spec.size*.35),z0+k*.65);w.node.rotation.set(0,0,Math.atan2(Math.cos(k*Math.PI)*2.5,2.4));animateFishPuppet(w.node,t,'swim',w.offset);if(k>.92&&!w.splashed){ripple(x0+2.4,w.upper?6.29:.13,z0+.65,1.3);w.splashed=true;}if(k<.1)w.splashed=false;}
  for(const r of ripples)if(r.on){r.age+=dt;const k=r.age/1.1;r.node.visible=k<1;r.node.scale.setScalar((1+k*3)*r.strength);r.node.material.opacity=(1-k)*.6;if(k>=1)r.on=false;}}
  return {start,cancel,reset,busy,updateActor,update,rigs,fishAsset};
 }

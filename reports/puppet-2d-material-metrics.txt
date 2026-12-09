@@ -1,0 +1,35 @@
+== standing-left.png  540x960 (measured at 900x1600)
+   note: upscaled x1.67; tooth and sharpness read low on small images
+   metric          value     gate                     status note
+   lumaP5          0.431     0.03 .. 0.3              WARN   above 0.3: no darks: the frame looks washed out; deepen contact shadows, add dark accents
+   lumaP50         0.682     0.3 .. 0.75              PASS
+   lumaP95         0.871     0.55 .. 0.92             PASS
+   lumaMean        0.687     -                        info
+   clipPct         0.08      <= 1                     PASS
+   satMean         0.295     0.12 .. 0.8              PASS
+   chromaMean      24.3      -                        info
+   chromaP95       32.4      25 .. 76                 PASS
+   greenPct        1.85      <= 15                    PASS
+   shadowHex       #618562   -                        info
+   shadowWarmth    -0.002    >= 0.06                  WARN   below 0.06: shadows neutral grey or black: give them the colour of the world (warm umber on warm ground; lilac-blue snow or teal water shadows may WARN here: judge those by eye)
+   highlightHex    #E0DEBF   -                        info
+   highlightWarmth 0.051     >= -0.03                 PASS
+   warmthLR        -0.039    -0.1 .. 0.4              PASS
+   lumaLR          0.99      -                        info
+   cornerCentre    1.13      0.5 .. 1.2               PASS
+   focusCentre     0.57      0.25 .. 0.75             PASS
+   focusHeight     1.59      >= 0.35                  PASS
+   sharpTop        2.50      -                        info
+   sharpBottom     1.00      -                        info
+   tiltShift       2.50      -                        info
+   peakBlur        1.20      <= 1.5                   PASS
+   dofSpread       2.77      >= 1.8                   PASS
+   toothRms        0.0131    0.01 .. 0.025            PASS
+   flatPct         75.1      <= 70                    WARN   above 70: too much bare flat colour: print pattern inside every piece, add pieces (quiet ground between clusters is right; this flags pieces and ground with no print at all)
+   printDetail     0.039     >= 0.06                  WARN   below 0.06: the pieces print too little: more, smaller motifs in every print, a dark third value
+   localContrast   0.050     >= 0.072                 WARN   below 0.072: prints and shadows too flat: a dark third value in every print, deeper contact shadows
+   barePct         76.5      <= 58                    WARN   above 58: the sharp band is too empty: groups of 4-8 different pieces, low fillers between them; open ground on paths, water, clearings
+   blur per band, top->bottom (px at 900 wide): 3.8 2.5 1.6 1.2 1.2 1.2 1.3 1.4 1.6 1.2
+   edge energy per band, top->bottom (% of max): 65 65 92 89 99 96 90 78 74 100
+   palette: #6AAD8E 39%  #D7D5B2 33%  #B6C099 10%  #A89F6D 6%  #697C4F 4%  #F2F1E3 3%  #745D39 2%  #333B27 2%
+   => 14 PASS, 6 WARN (lumaP5, shadowWarmth, flatPct, printDetail, localContrast, barePct). Gates are starting points, not proof: look at the image.

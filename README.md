@@ -115,3 +115,9 @@ AUTO overview now keeps moving at 1.3 world units/second and retains due random 
 Ordinary common small/medium fish always succeed. Large or rare bites can fail; the same selected bite shot follows their failure/recovery, without a separate failure-triggered zoom. Room settings → Fishing Balance adds per-area large-fish multipliers, full-pool eligibility for existing extra casts, and 24 per-species weights/area multipliers with actual percentage previews, ranks and rarity indices. Upper-waterfall defaults now have a stronger advantage. The room still admits at most one large-fish cycle.
 
 See [CAMERA_FEEDBACK_V4_REPORT.md](CAMERA_FEEDBACK_V4_REPORT.md) for root causes, migration, measured probabilities, transition checks and evidence. Earlier V2 probability tables describe the prior defaults.
+
+## Standing 2D paper puppets
+
+Anglers now use six original standing cut-paper designs with expressive faces, planar hip/knee/elbow animation and two-hand rod IK. All four rods are flat layered paper models with their real tip anchors. All 24 fish now have named head, lower jaw, body, rear body, tail and individual fin joints; caught and ambient fish use the same deterministic puppet animation. Fish face out into the river on either bank so large tails/fins leave the angler's face visible.
+
+See [PUPPET_2D_REPORT.md](PUPPET_2D_REPORT.md) for architecture, screenshots, video and validation. Camera scheduling/profiles, gameplay odds, scores/XP, saved progress and the room-wide big-fish lock are unchanged. `node tests/puppet-2d-browser.cjs` captures the asset gallery and live scene on ports 3003 (source studio) and 3002 (production dist).

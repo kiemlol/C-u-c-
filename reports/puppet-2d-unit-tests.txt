@@ -1,0 +1,47 @@
+
+> song-mo@1.0.0 test
+> node tests/puppet-2d.test.js && node tests/camera-feedback-v4.test.js && node tests/fishing-balance.test.js && node tests/fishing-rods.test.js && node tests/fishing-lifecycle.test.js && node tests/game.test.js && node tests/rare-fish.test.js && node tests/motion.test.js && node tests/director.test.js && node tests/framing.test.js && node tests/cinematic.test.js && node tests/fishing-room.test.js && node tests/camera-variety.test.js && node tests/camera-feedback.test.js && node tests/overview-v3.test.js && node tests/room-simulation.js
+
+Passed 6 standing 2D puppets, both banks, four rods/two-hand IK, planted feet, readable faces, walking, all 24 segmented fish, independent jaw/fins/tail, fixed mouth anchor and shared immutable geometry.
+Passed V4 fixed real-time clock, moving overview, pending random visits, no late failure acquisition, integrated rare/big failure focus, ordinary-fish success, species rates and upper-river normal-cast advantage.
+Passed 800,000 full rolls, zone/luck distributions, nonempty lock filtering, independent size/rarity, conditional failures and balance validation.
+Passed XP thresholds, multi-unlock, deferred/manual equip, owned rods, gifts, persistence, idempotent catch-history migration, four valid distinct paper rod models and real tip anchors.
+Passed lazy shared upgrade particles and idle scene cleanup.
+Passed success/missed/broken small/big/mythic lifecycles, exact-once resolution, live tip attachment, escape/recovery, lock safety, actual seat snapshots, no reward bypass, large dt, cancellation/restart and camera RNG independence.
+Passed identical outcomes, RNG, awards and XP at 20 versus 144 FPS.
+Passed: join, points, catching, promotion, demotion, tie ordering, persistence, configurable slots.
+Passed 12 reference species, valid cut outlines, distinct anatomy, animated clone isolation, hook origin, normalized bounds, notebook art, legacy save IDs, weighted availability and global big-fish lock.
+Passed cycle phases, 2s display, continuous hook motion, directional pulls, jumping/diving and deferred scoring.
+Passed camera priority, overview floor, recurring nonrepeat tours and lock mode.
+Passed symmetric river framing, bank-aware closeups, HUD space and full-width cinema.
+Passed live lifecycle, expired fish, showcase protection, gift coalescing, manual ownership, FPS independence, angle wrapping and adaptive bounds.
+Passed single big-fish ownership, synchronous admission, weighted filtering, release/reset/orphans, RNG independence, small-fish cadence, overview hold and big priority.
+Passed wide-region randomness, paused/manual ownership, held lens and spring continuity, direct fish chains, protected showcase, chain cap and gameplay RNG independence.
+Passed physical no-zoom range and continuous look-at handoff.
+Passed random small-fish coverage across 12 players, no empty Auto tours, weighted extra-small catches and fair bot scheduling.
+Passed local path speed/turn/pause/resume, pending opportunities, retained tour deadline and 60-player admission.
+Passed path FPS independence and bounded pending selection without stale-cycle playback.
+{
+  "simulatedSeconds": 600,
+  "players": 24,
+  "overviewSeconds": 306.07,
+  "smallFishShots": 37,
+  "bigFishShots": 5,
+  "tourShots": 0,
+  "sceneChanges": 74,
+  "maxConcurrentBigFish": 1,
+  "totalCatches": 685,
+  "bigCycles": 5,
+  "smallCycles": 689,
+  "failedAttempts": 0,
+  "longestOverviewSeconds": 16,
+  "actorSwitches": 43,
+  "selfSmallFishShots": 2,
+  "directFishChains": 13,
+  "regionalOverviewReturns": 29,
+  "overviewPercent": 51.01,
+  "sceneChangesPerMinute": 7.4,
+  "smallFishShotsPerMinute": 3.7,
+  "actorSwitchesPerMinute": 4.3,
+  "distinctSmallFishSubjects": 23
+}

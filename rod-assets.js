@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {RODS,rodById} from './fishing-rods.js';
-/* PAPER SPEC: 0.065 matte stock; bamboo unchanged. Jade reinforced silver collars,
+/* PAPER SPEC: Frontal 2D matte sheets; bamboo print/length retained. Jade reinforced silver collars,
    cloud-blue laminated wave plates, oxblood/charcoal dragon relief with muted gold.
    Shaft length 3.00–3.04, grip <= .32 wide; layered ink and cut lips, no emission.
    Two bending paper joints and a true named tip anchor; geometry/materials shared.
@@ -12,7 +12,7 @@ const factories=new WeakMap();
 export function rodFactoryFor(card,ellipse,rect){if(!factories.has(card))factories.set(card,createRodAssetFactory({card,ellipse,rect}));return factories.get(card);}
 export function createRodAssetFactory({card,ellipse,rect}){
  const templates=new Map();
- function build(def){const group=new THREE.Group();group.name='rod-'+def.id;group.rotation.x=.86;group.userData.rodId=def.id;const a=def.art;
+ function build(def){const group=new THREE.Group();group.name='rod-'+def.id;group.userData.visualStyle='paper-2d';group.userData.rodId=def.id;const a=def.art;
   if(def.id==='bamboo'){const sheet=card([[-.045,0],[.045,0],[.065,3],[-.025,3]],a.body),original=sheet.geometry;sheet.geometry=flexibleSheet(original);original.dispose();group.add(sheet);const tip=new THREE.Object3D();tip.name='rodTip';tip.position.set(...a.tip);group.add(tip);return group;}
   function sheet(parent,pts,color,z=0,paint){const node=card(pts,color,paint|| (P=>{P.gradient(color,a.ink);P.felt(.16);P.rim();}),{pxPerUnit:90,edgeWidth:.025});node.position.z=z;parent.add(node);return node;}
   const grip=def.level===2?'#536a5e':def.level===3?'#445669':'#394145';
