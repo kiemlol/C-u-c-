@@ -1,6 +1,7 @@
 const { spawn } = require("node:child_process"),
   fs = require("fs");
 const allFiles = [
+  "paper-terrain-browser.cjs",
   "paper-water-browser.cjs",
   "garden-feedback-browser.cjs",
   "upper-dock-browser.cjs",

@@ -30,6 +30,7 @@ import {ROOM_CAPACITY,RIVER_END,GROUND_END,UPPER,riverX} from './world-config.js
 import {SeatManager} from './seat-manager.js';
 import {buildUpperRiver} from './upper-river.js';
 import {buildLegacyRiverBanks} from './legacy-river-banks.js';
+import {createPaperTerrain} from './paper-terrain.js';
 import {isBigFish,isFeaturedFish} from './fishing-rules.js';
 import {createRiverLife} from './river-life.js';
 import {createAnglerModel} from './angler.js';
@@ -101,6 +102,7 @@ const life=[];for(let i=0;i<12;i++){let petal=card(ellipse(0,0,.17,.28),i%3?C.pi
 function fishIllustration(f){const rare=rareFishIllustration(f);if(rare)return rare;return `<svg viewBox="0 0 150 90" width="110" height="70" role="img" aria-label="${f.name}"><path d="M108 44 Q80 12 43 35 L12 16 18 45 12 74 43 55 Q80 78 108 44Z" fill="${f.color}" stroke="#53665b" stroke-width="2"/><path d="M65 29 76 10 88 29M65 59 75 79 87 61" fill="#c6a369" stroke="#8c855e"/><path d="M38 45 Q69 70 102 47 Q72 60 38 45" fill="#ddcea3"/><g fill="#d9be7d"><path d="m48 40 7-4 7 4-7 5Zm17-1 7-4 7 4-7 5Zm-9 12 7-4 7 4-7 5Z"/></g><circle cx="94" cy="39" r="6" fill="#e5c77b"/><circle cx="96" cy="39" r="3" fill="#31464b"/></svg>`;}
 game.fishingContextProvider=id=>{const a=actors.get(id);return a?{position:a.pos,moving:!seating.ready(id),exists:!!a.group.parent}:null;};
 const riverLife=createRiverLife({H,card,ellipse,rect,rx,game});
+createPaperTerrain({H});
 window.songMo.seating=seating;window.songMo.upperEnvironment=H.scene.getObjectByName('upper-river');window.songMo.riverLife=riverLife;window.songMo.fishCatalog=FISH;
 const botFishing=new BotFishingScheduler(),botContext={actors,busy:a=>riverLife.busy(a)||!seating.ready(a.p.id)},botCatch=(id,extraCast)=>catchFish(id,{extraCast,silent:true});
 window.songMo.botFishing=botFishing;H.onRestart(()=>{seating.reset(0);lastPromotionCamera=-99;botFishing.reset();lastCatch=-99;lastFailureNotice=-99;});

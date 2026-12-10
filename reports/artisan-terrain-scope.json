@@ -1,0 +1,85 @@
+{
+  "baseline": "c85c6ce3db929caa8894de6bbbbdefd966086bec",
+  "checks": [
+    {
+      "file": "paper-water.js",
+      "unchanged": true,
+      "sha256": "72990606d4ee0644068c21477453b3a8a36b5f2ac695b89b10ffcb48c87f158e"
+    },
+    {
+      "file": "river-life.js",
+      "unchanged": true,
+      "sha256": "ec2c082a5375677909105d26e1b1d7acca3a7657d3870e4d2548ad0dfb158332"
+    },
+    {
+      "file": "fishing-cycle.js",
+      "unchanged": true,
+      "sha256": "b91cd574e5f538a71f07a91c6e7ddf2afff4ba1319a2100226965066a89bcaf9"
+    },
+    {
+      "file": "game.js",
+      "unchanged": true,
+      "sha256": "f6b565c5f9e9eee67dc76e62d8aed79b67411c99b07b7954d44fafebfd7dbdb6"
+    },
+    {
+      "file": "world-config.js",
+      "unchanged": true,
+      "sha256": "271ccff5ffc37db894bb71d6dcb96f3e5a7a9e74fd07155dfa7e38a8771601a1"
+    },
+    {
+      "file": "seat-manager.js",
+      "unchanged": true,
+      "sha256": "8bb24a77af997c5773f3c2516b25ffdb2a611b9c91134dacde3f9984f8307302"
+    },
+    {
+      "file": "camera-director.js",
+      "unchanged": true,
+      "sha256": "60eb818b7dcb8942217e1e944f421c3f636fdeadecb10d2dd32c3c9fc5c1b67f"
+    },
+    {
+      "file": "camera-shots.js",
+      "unchanged": true,
+      "sha256": "6f49a5b1a38b5b32f766ddf47f9529ff67f8d20e18c23f5b8283343bbe559d11"
+    },
+    {
+      "file": "camera-motion.js",
+      "unchanged": true,
+      "sha256": "8202ac103bf224c7ce2f352b9ab1802b2e24a3cfcd65aab24a18bfbffc559f37"
+    },
+    {
+      "file": "camera-framing.js",
+      "unchanged": true,
+      "sha256": "a5b0f50a1b88e2fa10de8ee1f25eefa85977aca7f26db6794e63e364b92ec118"
+    },
+    {
+      "file": "camera-small-fish.js",
+      "unchanged": true,
+      "sha256": "6e292d19771ff7cb2f63ffbd3831c3e996e81f67195a53e8d4e451796974d401"
+    },
+    {
+      "file": "legacy-river-banks.js",
+      "unchanged": true,
+      "sha256": "16bfdd8c56eb3dd7969cb456b33bec62294aea00278aaf644d76c844a83ffba8"
+    },
+    {
+      "file": "river-gardens.js",
+      "unchanged": true,
+      "sha256": "4e30a2c2948563365efd04eb93c13503ec45ac0fd5944e075a50a858d6297df6"
+    },
+    {
+      "file": "harness.js",
+      "unchanged": true,
+      "sha256": "8751845e29a0e7f488de2af2f19416c0438c1cdc86f0d27e7c8e2c4dafb6ed51"
+    },
+    {
+      "file": "angler.js",
+      "unchanged": true,
+      "sha256": "f081c47b98e5099b3b2412086e4f8d2ca746df94c15ac00fe828ce036630e1dd"
+    },
+    {
+      "file": "fish-assets.js",
+      "unchanged": true,
+      "sha256": "fec9ca7fe41d2e53c43d4ab9871fafb374c24879e11390288be8ae826c58b6cc"
+    }
+  ]
+}

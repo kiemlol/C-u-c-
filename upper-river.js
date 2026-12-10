@@ -115,23 +115,28 @@ export function buildUpperRiver({
         for (const s of [-1, 1]) {
           P.layer(
             [
-              [s * 9, -h],
+              [s * 9.2, -h],
               [s * 14.7, -h],
-              [s * 14.7, h],
-              [s * 9, h],
+              [s * 14.4, -h * .42],
+              [s * 15, h * .16],
+              [s * 14.5, h],
+              [s * 9.4, h],
+              [s * 8.8, h * .31],
+              [s * 9.5, -h * .33],
             ],
-            "#d8d7b4",
+            "#acbf9b",
           );
           for (let j = 0; j < 16; j++) {
             const yy = -h + 0.3 + j * 0.82;
             P.layer(
               [
-                [s * 9.3, yy],
-                [s * 14.3, yy + 0.05],
-                [s * 14.2, yy + 0.11],
-                [s * 9.4, yy + 0.08],
+                [s * (9.7 + .25 * Math.sin(j)), yy],
+                [s * (10.5 + .4 * Math.sin(j * 2)), yy + .18],
+                [s * (11.2 + .2 * Math.cos(j)), yy + .07],
+                [s * (10.6 + .4 * Math.cos(j)), yy + .29],
+                [s * (9.8 + .3 * Math.sin(j)), yy + .21],
               ],
-              "#b6bd98",
+              j % 3 ? "#9fb38f" : "#c3cfad",
             );
           }
         }

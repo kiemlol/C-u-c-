@@ -1,0 +1,33 @@
+{
+  "regression": [
+    {
+      "file": "paper-terrain-browser.cjs",
+      "exitCode": 0,
+      "seconds": 223.909
+    },
+    {
+      "file": "paper-water-browser.cjs",
+      "exitCode": 0,
+      "seconds": 311.593
+    },
+    {
+      "file": "river-browser.cjs",
+      "exitCode": 0,
+      "seconds": 120.869
+    }
+  ],
+  "finalTerrainAfterInlayRefinement": {
+    "exitCode": 0,
+    "log": "artisan-terrain-final-browser.log",
+    "stats": {
+      "stable": true,
+      "players": 60,
+      "upper": 8,
+      "meshes": 6,
+      "materials": 1,
+      "vertices": 220186,
+      "sheets": 454,
+      "errors": []
+    }
+  }
+}
