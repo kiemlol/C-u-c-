@@ -1,0 +1,11 @@
+{
+  "baselineCommit": "3aa71ac29c0958b9e732eef14c98e4a8e435f62e",
+  "onlyCliffFunctionChanged": true,
+  "outsideFunctionSha256": "48046410528771c62a63dbad97aeb3746c7c6154a666c4defbb7da39810a6780",
+  "libraryUnchanged": true,
+  "nonCliffMeshesVerified": 861,
+  "nonCliffGeometryMaterialPoseIdentical": true,
+  "camerasIdentical": true,
+  "noPageErrors": true,
+  "finiteGeometry": true
+}

@@ -1,0 +1,68 @@
+{
+  "controlsWithoutCliffGeometryAndShadows": {
+    "overview": {
+      "changedPixels": 0,
+      "totalPixels": 2073600,
+      "maxChannelDifference": 0
+    },
+    "falls": {
+      "changedPixels": 0,
+      "totalPixels": 2073600,
+      "maxChannelDifference": 0
+    }
+  },
+  "cliffEnvelopeMatchesStage0WithinWorldUnits": 2e-05,
+  "renderCost": [
+    {
+      "metric": "sheets",
+      "stage0": 4489,
+      "targeted": 4519,
+      "change": 30,
+      "percent": 0.6683002895967904
+    },
+    {
+      "metric": "meshes",
+      "stage0": 897,
+      "targeted": 927,
+      "change": 30,
+      "percent": 3.3444816053511683
+    },
+    {
+      "metric": "geometries",
+      "stage0": 897,
+      "targeted": 927,
+      "change": 30,
+      "percent": 3.3444816053511683
+    },
+    {
+      "metric": "usedMaterials",
+      "stage0": 257,
+      "targeted": 262,
+      "change": 5,
+      "percent": 1.9455252918287869
+    },
+    {
+      "metric": "drawCalls",
+      "stage0": 3300,
+      "targeted": 3420,
+      "change": 120,
+      "percent": 3.6363636363636376
+    },
+    {
+      "metric": "triangles",
+      "stage0": 2299416,
+      "targeted": 2304360,
+      "change": 4944,
+      "percent": 0.21501111586594845
+    },
+    {
+      "metric": "cliffMeshes",
+      "stage0": 36,
+      "targeted": 66,
+      "change": 30,
+      "percent": 83.33333333333333
+    }
+  ],
+  "fpsMeasured": false,
+  "note": "No global batching/optimization. Direct cliff and shadow changes are expected; no-cliff controls isolate the rest of the scene."
+}
