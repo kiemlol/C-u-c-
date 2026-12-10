@@ -1,43 +1,15 @@
 import assert from "node:assert/strict";
-import { lowerGardenLayout, upperGardenLayout } from "../river-gardens.js";
+import { upperGardenLayout } from "../river-gardens.js";
 import { LOWER_HOLD_OFFSET, UPPER, riverX } from "../world-config.js";
 import { OverviewRoam, OVERVIEW_ROAM_CONFIG } from "../camera-overview-roam.js";
 import { FishingGame } from "../game.js";
 import { CAMERA_CADENCE } from "../camera-small-fish.js";
 import { SeatManager } from "../seat-manager.js";
 
-const lower = lowerGardenLayout(),
-  upper = upperGardenLayout();
-assert.equal(lower.filter((i) => i.kind === "tree").length, 72);
+const upper = upperGardenLayout();
 assert.equal(upper.filter((i) => i.kind === "tree").length, 2);
 assert.ok(upper.filter((i) => i.kind === "stone").length >= 8);
-for (const t of lower.filter((i) => i.kind === "tree")) {
-  assert.ok(Math.abs(Math.abs(t.x - riverX(t.z)) - 17.6) < 1e-8);
-  const side = Math.sign(t.x - riverX(t.z));
-  // Conservative whole-crown rectangles, including the curved downstream walk.
-  for (let z = t.z - 4; z < t.z + 4; z += 0.1)
-    for (const lane of [UPPER.upLane, UPPER.downLane]) {
-      const x = riverX(z) + side * lane,
-        dx = Math.max(0, Math.abs(x - t.x) - t.width / 2),
-        dz = Math.max(0, Math.abs(z - t.z) - t.width / 2);
-      assert.ok(
-        Math.hypot(dx, dz) > 0.8,
-        "tree crowns must clear the walking body",
-      );
-    }
-  // Side entries/holding points lie in the 3.2-unit gaps between tree rows.
-  for (const z of [t.z - 3.2, t.z + 3.2])
-    for (
-      let offset = UPPER.downLane;
-      offset <= LOWER_HOLD_OFFSET;
-      offset += 0.1
-    ) {
-      const x = riverX(z) + side * offset,
-        dx = Math.max(0, Math.abs(x - t.x) - t.width / 2),
-        dz = Math.max(0, Math.abs(z - t.z) - t.width / 2);
-      assert.ok(Math.hypot(dx, dz) > 1);
-    }
-}
+// Lower scenery now follows the literal legacy manifest, without clear-lane rules.
 const actors = new Map(
   Array.from({ length: 60 }, (_, id) => [
     id,
@@ -121,10 +93,10 @@ console.log(
       OVERVIEW_ROAM_CONFIG.intervalMin,
       OVERVIEW_ROAM_CONFIG.intervalMax,
     ],
-    lowerTrees: 72,
+    lowerTrees: 90,
     upperTrees: 2,
   }),
 );
 console.log(
-  "Passed close gardens/route gaps, more frequent wide-only visits, pending/manual ownership, FPS and gameplay RNG independence; other shot cadence unchanged.",
+  "Passed upper garden, retained route API and more frequent wide-only visits, pending/manual ownership, FPS and gameplay RNG independence; other shot cadence unchanged.",
 );

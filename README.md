@@ -2,7 +2,7 @@
 
 A playable browser fishing game, in Vietnamese, built with Three.js and the [Papercraft skill](https://github.com/xikhar/papercraft). Procedural assets; no generated or third-party image assets.
 
-Current landscape feedback update: close leafy banks are restored, the eight upper anglers stand on planted soil instead of timber pads, and wide-only random visits occur every 4–6 overview seconds. Other camera shots and fishing balance keep their existing cadence. See [GARDEN_CAMERA_FEEDBACK_REPORT.md](GARDEN_CAMERA_FEEDBACK_REPORT.md).
+Current landscape: the lower banks use the original pre-expansion scatter and full-size assets from a659dba, without reserved clear strips, width caps or seat-row alignment. The eight upper anglers still stand on planted soil, and wide-only visits remain every 4–6 overview seconds. See [LEGACY_BANK_RESTORE_REPORT.md](LEGACY_BANK_RESTORE_REPORT.md).
 
 ## Run
 

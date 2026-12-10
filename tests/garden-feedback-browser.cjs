@@ -79,7 +79,7 @@ const { chromium } = require("@playwright/test"),
   );
   assert.equal(
     environment.gardens.filter((i) => i.y < 1 && i.kind === "tree").length,
-    72,
+    90,
   );
   assert.equal(
     environment.gardens.filter((i) => i.y > 2 && i.kind === "tree").length,

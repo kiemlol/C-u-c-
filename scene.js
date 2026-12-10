@@ -29,7 +29,7 @@ import {FishingGame,FISH} from './game.js';
 import {ROOM_CAPACITY,RIVER_END,GROUND_END,UPPER,riverX} from './world-config.js';
 import {SeatManager} from './seat-manager.js';
 import {buildUpperRiver} from './upper-river.js';
-import {buildLowerGardens} from './river-gardens.js';
+import {buildLegacyRiverBanks} from './legacy-river-banks.js';
 import {isBigFish,isFeaturedFish} from './fishing-rules.js';
 import {createRiverLife} from './river-life.js';
 import {createAnglerModel} from './angler.js';
@@ -42,9 +42,9 @@ const rnd=P2.rng(219),between=(a,b)=>a+rnd()*(b-a),rect=(w,h)=>[[-w/2,0],[w/2,0]
 const ellipse=(x,y,rx,ry,n=24)=>Array.from({length:n},(_,i)=>[x+Math.cos(i/n*6.283)*rx,y+Math.sin(i/n*6.283)*ry]);
 function base(color){return P=>{P.gradient(P2.shade(color,.1),P2.shade(color,-.12));P.felt(.6);};}
 function leaf(g,x,y,w,h,a,col){g.save();g.translate(x,y);g.rotate(a);g.fillStyle=col;g.beginPath();g.moveTo(0,-h/2);g.bezierCurveTo(w,-h*.15,w,h*.3,0,h/2);g.bezierCurveTo(-w,h*.1,-w,-h*.2,0,-h/2);g.fill();g.restore();}
-function tree(seed=1){const r=P2.rng(seed),w=between(4,6),h=between(7,10),col=[C.pine,C.moss,C.willow][seed%3],pts=[[-.38,0],[.38,0],[.4,2],...Array.from({length:40},(_,i)=>{let a=-Math.PI/2+i/39*Math.PI*2;let f=1+.09*Math.sin(a*7+seed);return [Math.cos(a)*w/2*f, h*.62+Math.sin(a)*h*.38*f];}),[-.4,2]];return [pts,P=>{base(col)(P);P.layer(g=>{g.fillStyle=C.wood;g.beginPath();g.moveTo(-.3,0);g.lineTo(.3,0);g.lineTo(.16,h*.79);g.lineTo(-.12,h*.79);g.fill();for(let i=0;i<6;i++){let y=2+i*h*.075;g.lineWidth=.19;g.strokeStyle=C.wood;g.beginPath();g.moveTo(0,y);g.lineTo((i%2?1:-1)*w*.3,y+h*.18);g.stroke();}});P.layer(g=>{for(let i=0;i<20;i++){let a=r()*6.283,rad=Math.sqrt(r());leaf(g,Math.cos(a)*w*.39*rad,h*.63+Math.sin(a)*h*.29*rad,.32,.9,r()*2-1,i%4===0?'#ebd69c':i%2?'#b6c692':'#598574');}});P.rim();}];}
-function bush(seed,flowers=false){const r=P2.rng(seed),w=between(2,3.8),h=between(.8,1.6),pts=P2.shape.mound(r,{w,h,lobes:5,depth:.2});return [pts,P=>{base(C.moss)(P);P.layer(pts.map(([x,y])=>[x*.85,y*.8]),'#9db386');P.layer(g=>{for(let i=0;i<8;i++){const x=(r()-.5)*w*.7,y=.3+r()*h*.55;leaf(g,x,y,.14,.45,r()*2-1,'#4c7961');}});if(flowers)P.layer(g=>{for(let i=0;i<7;i++){let x=(r()-.5)*w*.75,y=.45+r()*h*.5;g.fillStyle=i%2?C.pink:C.foam;for(let j=0;j<5;j++){g.beginPath();g.arc(x+Math.cos(j*1.257)*.13,y+Math.sin(j*1.257)*.13,.13,0,7);g.fill();}g.fillStyle=C.gold;g.beginPath();g.arc(x,y,.08,0,7);g.fill();}});P.rim();}];}
-function rock(seed){let w=between(2,4),h=between(1,2.5);const pts=[[-w/2,0],[w/2,0],[w*.46,h*.45],[w*.2,h],[-w*.25,h*.86],[-w*.48,h*.35]];return [pts,P=>{base(C.rock)(P);P.layer([[-w/2,0],[-w*.25,h*.86],[w*.2,h],[0,h*.25]],'#bec8b0');P.layer([[0,h*.25],[w*.2,h],[w*.46,h*.45],[w/2,0]],'#82998b');P.rim();}];}
+function tree(seed=1,sample=between){const r=P2.rng(seed),w=sample(4,6),h=sample(7,10),col=[C.pine,C.moss,C.willow][seed%3],pts=[[-.38,0],[.38,0],[.4,2],...Array.from({length:40},(_,i)=>{let a=-Math.PI/2+i/39*Math.PI*2;let f=1+.09*Math.sin(a*7+seed);return [Math.cos(a)*w/2*f, h*.62+Math.sin(a)*h*.38*f];}),[-.4,2]];return [pts,P=>{base(col)(P);P.layer(g=>{g.fillStyle=C.wood;g.beginPath();g.moveTo(-.3,0);g.lineTo(.3,0);g.lineTo(.16,h*.79);g.lineTo(-.12,h*.79);g.fill();for(let i=0;i<6;i++){let y=2+i*h*.075;g.lineWidth=.19;g.strokeStyle=C.wood;g.beginPath();g.moveTo(0,y);g.lineTo((i%2?1:-1)*w*.3,y+h*.18);g.stroke();}});P.layer(g=>{for(let i=0;i<20;i++){let a=r()*6.283,rad=Math.sqrt(r());leaf(g,Math.cos(a)*w*.39*rad,h*.63+Math.sin(a)*h*.29*rad,.32,.9,r()*2-1,i%4===0?'#ebd69c':i%2?'#b6c692':'#598574');}});P.rim();}];}
+function bush(seed,flowers=false,sample=between){const r=P2.rng(seed),w=sample(2,3.8),h=sample(.8,1.6),pts=P2.shape.mound(r,{w,h,lobes:5,depth:.2});return [pts,P=>{base(C.moss)(P);P.layer(pts.map(([x,y])=>[x*.85,y*.8]),'#9db386');P.layer(g=>{for(let i=0;i<8;i++){const x=(r()-.5)*w*.7,y=.3+r()*h*.55;leaf(g,x,y,.14,.45,r()*2-1,'#4c7961');}});if(flowers)P.layer(g=>{for(let i=0;i<7;i++){let x=(r()-.5)*w*.75,y=.45+r()*h*.5;g.fillStyle=i%2?C.pink:C.foam;for(let j=0;j<5;j++){g.beginPath();g.arc(x+Math.cos(j*1.257)*.13,y+Math.sin(j*1.257)*.13,.13,0,7);g.fill();}g.fillStyle=C.gold;g.beginPath();g.arc(x,y,.08,0,7);g.fill();}});P.rim();}];}
+function rock(seed,sample=between){let w=sample(2,4),h=sample(1,2.5);const pts=[[-w/2,0],[w/2,0],[w*.46,h*.45],[w*.2,h],[-w*.25,h*.86],[-w*.48,h*.35]];return [pts,P=>{base(C.rock)(P);P.layer([[-w/2,0],[-w*.25,h*.86],[w*.2,h],[0,h*.25]],'#bec8b0');P.layer([[0,h*.25],[w*.2,h],[w*.46,h*.45],[w/2,0]],'#82998b');P.rim();}];}
 const rx=riverX;
 H.printGround(({g,X,Z,ppu,washes,torn,band,rnd})=>{washes(['#cbd6ac','#d8dec0','#d4dfbc']);torn(band(rx,z=>5.2+Math.sin(z*.17)*.5),C.foam);torn(band(rx,z=>4.75+Math.sin(z*.17)*.5),C.water);torn(band(rx,z=>2.9+Math.sin(z*.12)*.4),'#5ba29c');for(let i=0;i<1200;i++){let z=-70+rnd()*310,x=rx(z)+(rnd()-.5)*7;g.strokeStyle=i%3?'#dbebd3':'#458f89';g.lineWidth=.07*ppu;g.beginPath();g.ellipse(X(x),Z(z),(.25+rnd()*.55)*ppu,.07*ppu,0,0,Math.PI);g.stroke();}for(let i=0;i<4000;i++){let x=(rnd()-.5)*110,z=-55+rnd()*300;if(Math.abs(x-rx(z))<5.4)continue;g.fillStyle=i%4?'#9eb18a':'#f1e6bf';g.beginPath();g.ellipse(X(x),Z(z),.12*ppu,.04*ppu,rnd()*3,0,7);g.fill();}},{ppu:13});
 const popup=(asset,o={})=>H.popup(...asset,{sway:.012,res:.7,...o});
@@ -57,12 +57,8 @@ for(const side of [-1,1])for(let i=0;i<2;i++){const x=side*(5.6+i*1.6);let pts=[
 // Waterfall: layered matte paper ribbons, no reflective water shader.
 for(let i=0;i<7;i++){let w=.8,x=-2.5+i*.78;popup([rect(w,6.25),P=>{base(i%2?'#b5d7c5':'#8fc8bc')(P);P.layer(rect(w*.26,5.9).map(([x,y])=>[x-.1,y+.15]),C.foam);P.rim();}],{x,z:-15.4+(i%2)*.14,sway:0,yaw:0});}
 for(let i=0;i<9;i++)popup([P2.shape.mound(P2.rng(i+40),{w:1.8,h:.65,lobes:4,depth:.2}),P=>{base('#dfebd2')(P);P.layer(ellipse(0,.28,.62,.16),'#c0deca');P.rim();}],{x:-3+i*.8,z:-13.8+Math.sin(i)*.35,sway:.015});
-// Close planted banks, with a clear rear circulation lane and waiting strip.
-buildLowerGardens({H,popup,tree,bush,rock});
-// Little cattail cards, river stones and leaves at the water's edge.
-for(let i=0;i<50;i++){let z=-11+i*1.9,s=i%2?1:-1,x=rx(z)+s*4.7;popup([P2.shape.mound(P2.rng(i),{w:1.3,h:1.5,lobes:5,depth:.6}),P=>{base('#6a987b')(P);P.layer(g=>{for(let j=0;j<4;j++)leaf(g,(j-1.5)*.24,.6,.12,1.1,(j-1.5)*.2,j%2?'#b6c894':'#4e7e67');});P.rim();}],{x,z,sway:.025});if(i%3===0)popup(rock(i+6),{x:x+s,z:z+.7,scale:.45});}
-for(let i=0;i<20;i++){let z=2+i*3.8,x=rx(z)+(i%2?3:-3);const pad=makeCard(ellipse(0,0,.6,.48),{paper:H.paper,pxPerUnit:32,paint:P=>{base('#6f9f7e')(P);P.layer(ellipse(-.1,.1,.36,.27),'#a3bb89');P.rim();}});pad.rotation.x=-Math.PI/2;pad.position.set(x,.09,z);H.scene.add(pad);}
-
+// Original pre-expansion bank scatter, without reserved vegetation-free lanes.
+buildLegacyRiverBanks({H,C,base,rect,ellipse,popup,tree,bush,rock,rx,makeCard});
 
 }
 const labels=document.querySelector('#world-labels');function label(text,cl){let el=document.createElement('div');el.className=cl;el.innerHTML=text;labels.appendChild(el);return el;}const upLabel=label('<b>♛ BẾN TRÊN THÁC</b><small>Đang cập nhật chỗ câu</small>','world-label upper');const lowLabel=label('<b>❧ BẾN BÌNH YÊN</b><small>Mỗi câu chuyện bắt đầu từ đây</small>','world-label lower');

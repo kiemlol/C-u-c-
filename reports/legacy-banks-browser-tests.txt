@@ -1,0 +1,8 @@
+
+> song-mo@1.0.0 test:browser
+> node tests/browser-regression-runner.cjs
+
+Starting garden-feedback-browser.cjs
+Starting framing-browser.cjs
+{"file":"framing-browser.cjs","exitCode":0,"seconds":90.333}
+{"file":"garden-feedback-browser.cjs","exitCode":0,"seconds":206.151}

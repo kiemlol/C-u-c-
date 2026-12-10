@@ -1,53 +1,6 @@
-import { UPPER, riverX } from "./world-config.js";
+import { UPPER } from "./world-config.js";
 
-// PAPER SPEC: restore the close, leafy banks in the user's earlier game frame.
-// Existing moss/teal trees, cream/pink flowers and folded grey-green stones;
-// 4.2-unit crossed crowns behind the 10/13.5 walking lanes, no new lights.
-// Ground-height herbs are allowed underfoot; woody plants stay out of routes.
-export function lowerGardenLayout() {
-  const items = [];
-  for (let row = 0; row < 36; row++) {
-    const z = -8.6 + row * 6.4;
-    for (const side of [-1, 1]) {
-      items.push({
-        kind: "tree",
-        variant: (row + (side > 0 ? 3 : 0)) % 6,
-        x: riverX(z) + side * 17.6,
-        z,
-        width: 3.9 + (row % 3) * 0.15,
-        heightScale: 0.88 + (row % 3) * 0.045,
-      });
-      // Low planted pockets beside the angler, rather than beyond the forest.
-      const at = z + 4.5;
-      items.push({
-        kind: "flowers",
-        variant: (row + (side > 0 ? 2 : 0)) % 6,
-        x: riverX(at) + side * 7.6,
-        z: at,
-        width: 2,
-        heightScale: 0.85,
-      });
-      items.push({
-        kind: "stone",
-        variant: row % 6,
-        x: riverX(z + 3.8) + side * 8.1,
-        z: z + 3.8,
-        width: 1.35,
-        heightScale: 0.47,
-      });
-      items.push({
-        kind: "shrub",
-        variant: (row + 2) % 6,
-        x: riverX(z) + side * 18.1,
-        z: z + 0.2,
-        width: 1.3,
-        heightScale: 0.5,
-      });
-    }
-  }
-  return items;
-}
-
+// Upper garden dressing; the lower banks use the original scatter in legacy-river-banks.js.
 function widthOf(asset) {
   let lo = Infinity,
     hi = -Infinity;
@@ -96,13 +49,6 @@ export function createGardenStamp({ H, popup, tree, bush, rock }) {
     h.group.userData.garden = { ...item, y };
     return h.group;
   };
-}
-
-export function buildLowerGardens(api) {
-  const stamp = createGardenStamp(api),
-    nodes = [];
-  for (const item of lowerGardenLayout()) nodes.push(stamp(item));
-  return nodes;
 }
 
 export function upperGardenLayout() {
