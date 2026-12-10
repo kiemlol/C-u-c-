@@ -1,0 +1,181 @@
+{
+  "phase": "before",
+  "metrics": {
+    "sheets": 4489,
+    "materials": 257,
+    "drawCalls": 3300,
+    "triangles": 2299416,
+    "meshes": 897,
+    "geometries": 897,
+    "usedMaterials": 257,
+    "vertices": 2282930,
+    "geometryTriangles": 1173996,
+    "nonFinite": 0,
+    "runtime": {
+      "method": "20 RAF renders, 3 warmup frames; gl.finish after every render; static overview, no game actors. Frame intervals include browser GPU/compositor scheduling; render-call duration alone is not GPU frame time.",
+      "viewport": [
+        1080,
+        1920
+      ],
+      "deviceScaleFactor": 1,
+      "frames": 20,
+      "elapsedMs": 79517,
+      "observedFps": 0.25151854320459777,
+      "renderMedianMs": 9.900000000372529,
+      "renderP95Ms": 17.699999999254942,
+      "renderMeanMs": 10.415000000083818,
+      "renderSamplesMs": [
+        10.700000000186265,
+        17.699999999254942,
+        10.400000000372529,
+        12,
+        12.200000000186265,
+        13.900000000372529,
+        7.5,
+        9.900000000372529,
+        13.900000000372529,
+        9.599999999627471,
+        12,
+        8.5,
+        8.100000000558794,
+        8.299999999813735,
+        7.7999999998137355,
+        10.800000000745058,
+        9.600000000558794,
+        7.5,
+        8.599999999627471,
+        9.299999999813735
+      ],
+      "frameIntervalsMs": [
+        4032.800000000745,
+        4262.699999999255,
+        4126.100000000559,
+        3699,
+        3868.399999999441,
+        3732.600000000559,
+        3703.0999999996275,
+        3854.5,
+        4235.100000000559,
+        4182,
+        3982.7999999998137,
+        3987.0999999996275,
+        4055.5,
+        3759.2000000001863,
+        4046.0999999996275,
+        3874,
+        4016.4000000003725,
+        3837.7000000001863,
+        4161.799999999814
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "frameMedianMs": 3987.0999999996275,
+      "frameP95Ms": 4262.699999999255
+    }
+  },
+  "errors": [],
+  "views": {
+    "overview": {
+      "target": [
+        0,
+        8,
+        -5
+      ],
+      "distance": 94,
+      "pitch": 49,
+      "yaw": 0
+    },
+    "falls": {
+      "target": [
+        0,
+        8,
+        -10
+      ],
+      "distance": 46,
+      "pitch": 49,
+      "yaw": -9
+    },
+    "botanical": {
+      "target": [
+        -11,
+        6.5,
+        21
+      ],
+      "distance": 29,
+      "pitch": 49,
+      "yaw": 12
+    },
+    "craft": {
+      "target": [
+        7,
+        8,
+        -9
+      ],
+      "distance": 26,
+      "pitch": 49,
+      "yaw": -27
+    },
+    "game": {
+      "target": [
+        0,
+        3.5,
+        13
+      ],
+      "distance": 70,
+      "pitch": 48,
+      "yaw": 0
+    },
+    "mountains": {
+      "target": [
+        0,
+        13,
+        -30
+      ],
+      "distance": 69,
+      "pitch": 49,
+      "yaw": 12
+    },
+    "terrain": {
+      "target": [
+        -8,
+        4,
+        16
+      ],
+      "distance": 45,
+      "pitch": 49,
+      "yaw": 8
+    },
+    "lake": {
+      "target": [
+        0,
+        10,
+        -24
+      ],
+      "distance": 45,
+      "pitch": 49,
+      "yaw": -8
+    },
+    "overviewWide": {
+      "target": [
+        0,
+        8,
+        -5
+      ],
+      "distance": 156,
+      "pitch": 49,
+      "yaw": 0
+    },
+    "mountainStudy": {
+      "target": [
+        -23,
+        16,
+        -30
+      ],
+      "distance": 47,
+      "pitch": 43,
+      "yaw": 48
+    }
+  },
+  "lighting": "Stage 0 light settings unchanged",
+  "cameraConditions": "Identical camera records, viewport, DPR and renderer settings for matched pairs"
+}

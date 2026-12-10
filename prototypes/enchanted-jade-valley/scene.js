@@ -1,4 +1,4 @@
-/* STAGE 0 · Independent art prototype. No game imports, state, camera edits or assets.
+/* STAGE 0.1A · Independent art prototype. No game imports, state, camera edits or assets.
 BRIEF: Enchanted Jade Valley. Reference 3: clear jade/blue, S river, embracing hills,
 layered mountains and curled cloud strata. Reference 2: deliberate cut/fold/assembly.
 STOCK: clean dyed card, 0.035–0.12 unit lamination, diffuse, almost invisible tooth.
@@ -6,13 +6,15 @@ PALETTE: #0b4654 #176778 #247e86 #36a7a6 #74d6cc #b4e9dc;
 foliage #164f45 #367552 #78a36a #adc884; stock #f4f1df; accent #edaeac.
 LIGHT: neutral ivory key upper left; cool sky, forest shadow. No sepia grade.
 LENS: 28deg short side; 49deg pitch game match; macro crops in independent viewer.
-CONSTRUCTION: pleated profile mountain sheets, vertical curved cliff lamellae,
-contour-cut bank laminations, rolled waterfall strips, botanical folded leaves/petals.
+CONSTRUCTION: authored ridges with unequal bent paper flanks and rock wings,
+connected contour-band slopes and coves, rolled waterfall strips, botanical folded leaves/petals.
 No solid low-poly rocks, procedural noise overlay, external images or generated art.
 */
 import * as THREE from 'three';
 import { paperMaterial, paperTextures, PAPER_LIGHT } from './vendor/lib/paperkit-3d.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { buildOrganicLandforms } from './landforms.js';
+import { bakeStaticPaper } from './static-paper.js';
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#346d76');
@@ -32,15 +34,15 @@ scene.add(new THREE.HemisphereLight('#e2f4ec','#517b73',1.10));
 const fill=new THREE.DirectionalLight('#e3f2f1',.36);fill.position.set(30,28,38);scene.add(fill);
 const root=new THREE.Group();root.name='jade-valley-art-prototype';scene.add(root);
 const inks={deep:'#104c58',jade:'#177c79',river:'#54c8c3',pale:'#b9e9dc',ivory:'#f5f2df',peach:'#edb4b0'};
-const mats=new Map(),batches=new Map();let sheetCount=0;
+const mats=new Map(),batches=new Map();let sheetCount=0;let currentDomain='landforms';
 const stock=paperTextures(renderer,{color:'#ffffff',size:256,seed:74,fibres:.08,mottle:.009,normalStrength:.35,unitsPerTile:3});
 function mat(color){if(!mats.has(color))mats.set(color,paperMaterial({color,side:THREE.DoubleSide,normalMap:stock.normalMap,normalScale:.02}));return mats.get(color);}
 function dark(c,k=.72){return '#'+new THREE.Color(c).multiplyScalar(k).getHexString();}
 function bright(c,k=.16){return '#'+new THREE.Color(c).lerp(new THREE.Color('#f0f4de'),k).getHexString();}
-function mesh(geo,color,parent=root){const m=new THREE.Mesh(geo,mat(color));m.castShadow=m.receiveShadow=true;parent.add(m);return m;}
+function mesh(geo,color,parent=root){const m=new THREE.Mesh(geo,mat(color));m.castShadow=m.receiveShadow=true;parent.add(m);m.userData.domain=currentDomain;return m;}
 function addBatch(geo,color,matrix){if(matrix)geo.applyMatrix4(matrix);if(geo.index)geo=geo.toNonIndexed();
  geo.deleteAttribute('uv');geo.clearGroups();if(!batches.has(color))batches.set(color,[]);batches.get(color).push(geo);}
-function flush(){for(const [c,geos] of batches){const m=mesh(mergeGeometries(geos),c);m.name='botanical-paper-'+c;for(const g of geos)g.dispose();}batches.clear();}
+function flush(){for(const [c,geos] of batches){const m=mesh(mergeGeometries(geos),c);m.name='botanical-paper-'+c;m.userData.domain='vegetation';for(const g of geos)g.dispose();}batches.clear();}
 // A physical sheet sampled as a surface, with separate back and cut-edge faces.
 function sheet(fn,nu,nv,color,t=.055,parent=root,batch=false){
  const p=[],idx=[],uv=[],pos=[];
@@ -62,7 +64,7 @@ function sheet(fn,nu,nv,color,t=.055,parent=root,batch=false){
  sheetCount++;
  if(batch){addBatch(g,color);return;}
  g.clearGroups();g.addGroup(0,faces,0);g.addGroup(faces,idx.length-faces,1);
- const m=new THREE.Mesh(g,[mat(color),mat(dark(color,.70))]);m.castShadow=m.receiveShadow=true;parent.add(m);return m;
+ const m=new THREE.Mesh(g,[mat(color),mat(dark(color,.70))]);m.castShadow=m.receiveShadow=true;parent.add(m);m.userData.domain=currentDomain;return m;
 }
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const smooth=t=>t*t*(3-2*t),mix=THREE.MathUtils.lerp;
@@ -76,7 +78,7 @@ function ribbon(path,w,color,{thickness=.06,arch=0,edge=true}={}){
 function cutout(points,color,depth=.085,parent=root){
  const shape=new THREE.Shape(points.map(p=>new THREE.Vector2(...p)));
  const g=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:false,curveSegments:16});
- const m=new THREE.Mesh(g,[mat(color),mat(dark(color,.72))]);m.castShadow=m.receiveShadow=true;parent.add(m);sheetCount++;return m;
+ const m=new THREE.Mesh(g,[mat(color),mat(dark(color,.72))]);m.castShadow=m.receiveShadow=true;parent.add(m);m.userData.domain=currentDomain;sheetCount++;return m;
 }
 function horizontal(points,y,color,depth=.1){const m=cutout(points,color,depth);m.rotation.x=-Math.PI/2;m.position.y=y;return m;}
 function ellipsePoints(rx,rz,n=96,phase=0){return Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return [Math.cos(a)*rx*(1+.035*Math.sin(a*5+phase)),Math.sin(a)*rz];});}
@@ -86,14 +88,8 @@ function riverCurve(height,offset=0){
  return path;
 }
 const river=riverCurve(.42);
-// Continuous folded valley substrates join lake, cliffs and banks. Most of the
-// substrate is hidden by the cut contour layers; no disconnected display plinths.
-for(const side of [-1,1])sheet((u,v)=>{
- const z=-36+u*82,cx=z<-7?0:river.getPoint(1-Math.max(0,Math.min(1,(z+7)/51))).x,
-  inner=z<-12?11.5:5.5,xx=cx+side*(inner+v*(32-inner)),
-  relief=2.3+1.9*Math.sin(u*8+side)+1.1*Math.sin(u*17+v*3);
- return V(xx,.1+v*1.3+Math.sin(v*Math.PI)*relief,z);
-},160,14,side<0?'#52876d':'#437b69',.11);
+const landforms=buildOrganicLandforms({root,sheet,cutout});
+currentDomain='water';
 // Recessed jade water and a pale cut-paper shoreline. No flat land expanse.
 ribbon(river,u=>9.8+2*Math.sin(u*6), '#d5eee1',{thickness:.16});
 ribbon(riverCurve(.65),u=>8.8+1.7*Math.sin(u*6),'#24979e',{thickness:.09});
@@ -105,77 +101,13 @@ for(let line=0;line<3;line++){
  const path=new THREE.CatmullRomCurve3(Array.from({length:80},(_,i)=>{const u=i/79,p=river.getPoint(u),t=river.getTangent(u);p.y=.88;return p.addScaledVector(V(-t.z,0,t.x).normalize(),-2.7+line*.32+Math.sin(u*8)*.35);}));
  ribbon(path,.075+line*.025,['#cef0df','#8cdbcf','#e2f2df'][line],{thickness:.025,edge:false});
 }
-// Banks: each complete cut contour sits at its own height and follows the S.
-for(const side of [-1,1])for(let l=0;l<7;l++){
- const pts=[],n=110;
- for(let i=0;i<=n;i++){const u=i/n,p=river.getPoint(u),t=river.getTangent(u),nrm=V(-t.z,0,t.x).normalize();
-  const offset=side*(5.6+l*.65+.15*Math.sin(u*18+l));p.addScaledVector(nrm,offset);pts.push([p.x,-p.z]);}
- for(let i=n;i>=0;i--){const u=i/n,p=river.getPoint(u),t=river.getTangent(u),nrm=V(-t.z,0,t.x).normalize();
-  p.addScaledVector(nrm,side*(21.0+3.5*Math.sin(u*7+side)-l*.5));pts.push([p.x,-p.z]);}
- horizontal(pts,.6+l*.19,['#225c56','#36745e','#518c63','#6b9c69','#8eb675','#adc77d','#bcd48d'][l],.12);
-}
-// Folded meadow contours: irregular nested curved sheets with open gaps.
-function hill(x,z,rx,rz,h,palette,phase=0){
- // Asymmetric die-cut contour relief with an offset summit. The outline is a
- // leaf-shaped ridge with long shoulders, rather than concentric ellipse discs.
- for(let l=0;l<6;l++){
-  const k=l/6,scale=1-k*.83,pts=[];
-  for(let j=0;j<120;j++){
-   const a=j/120*Math.PI*2,shape=1+.14*Math.sin(a*3+phase)+.08*Math.cos(a*5-phase),
-    px=x+Math.cos(a)*rx*scale*shape+Math.sin(phase)*k*rx*.21,
-    pz=z+Math.sin(a)*rz*scale*(1+.1*Math.cos(a*2+phase))-k*rz*.28;
-   pts.push([px,-pz]);
-  }
-  horizontal(pts,1.65+h*k,palette[Math.min(palette.length-1,Math.floor(k*palette.length))],.10);
- }
-}
-hill(-16,20,8,13,3.2,['#2e7967','#508f68','#7fa56a','#a9c378']);
-hill(18,9,10,13,4.3,['#1d6b62','#397d67','#6c996b','#a3be7d'],1.5);
-hill(-18,-3,10,10,5.6,['#1f6b65','#477f6e','#6d9a7a','#9ebc88'],2.1);
-hill(17,33,9,9,2.9,['#39745d','#68985f','#a6be76','#c8d895'],.4);
-// High lake: an actual raised nest of scalloped paper shelves between the cliffs.
-for(let l=0;l<8;l++){
- const pts=ellipsePoints(13.8-l*.28,10.3-l*.18,100,l*.2).map(([x,z])=>[x*(1+.10*Math.sin(z*.45)),-z+23]);
- horizontal(pts,6.7+l*.27,['#285f69','#36757b','#588d89','#78aba1','#99c4ae','#bdd8ba','#d6e7c7','#e7efda'][l],.12);
-}
-for(let l=0;l<3;l++){
- const pts=ellipsePoints(11.3-l*.23,8.9-l*.17,100,.5).map(([x,z])=>[x*(1+.10*Math.sin(z*.45)),-z+22]);
- horizontal(pts,9.0+l*.035,['#cee9d3','#3eafb2','#20939e'][l],.055);
-}
+// Only the lake outline changes to fit the new shoreline; water/river/falls
+// construction and their static presentation otherwise remain Stage 0.
+horizontal(landforms.lakeOutline,9.08,'#20939e',.055);
 for(let k=0;k<3;k++){
  const p=curve(Array.from({length:35},(_,j)=>{const a=.14+j/34*Math.PI*(.78-k*.06);return [Math.cos(a)*(4.2+k*1.3),9.15+k*.015,-22+Math.sin(a)*(3+k*.9)];}));
  ribbon(p,.08+k*.025,'#9de0cf',{thickness:.026,edge:false});
 }
-// Paper pleats: a thin profile with scored planar ribs, never a closed mountain solid.
-function mountain({x,z,w,h,color,folds=11,lean=0}){
- const fn=(u,v)=>{const a=u*2-1;
-  const profile=Math.max(.015,Math.sin(Math.PI*u)**1.32)*(.92+.08*Math.sin(u*13));
-  const tri=1-Math.abs(((u*folds)%1)*2-1);
-  return V(x+a*w*.5*(1-v*.12)+lean*v,h*profile*v+1.6,z+tri*(.45+v*.9)-v*.7+(1-Math.abs(a))*v*2.6);};
- const m=sheet(fn,folds*8,10,color,.095);m.name='scored-mountain-sheet';
- // A second scalloped sheet is slotted over the pleated summit; the lower snow
- // contour makes the fold direction visible without a row of printed stripes.
- sheet((u,v)=>{const a=.17+u*.66,low=.70+.10*Math.sin(u*13+.7),p=fn(a,mix(low,1,v));p.z+=.10;return p;},64,6,bright(color,.46),.050);
-}
-const ranges=[
- [-24,-40,34,17,'#87bbb7',12],[-5,-47,35,22,'#a7d0c4',14],[19,-41,34,19,'#8bc0b9',12],
- [-20,-34,28,15,'#599eaa',11],[5,-38,27,18,'#73b5b5',13],[26,-31,28,16,'#4b939f',12],
- [-23,-24,23,13,'#216a7d',10],[18,-25,23,14,'#2c7f8e',11],[-11,-31,22,14,'#408b99',11]];
-for(const [x,z,w,h,color,folds] of ranges)mountain({x,z,w,h,color,folds});
-// Cliff lamellae: scored strips wrapped around the two shoulders of the waterfall.
-function cliff(cx,cz,side){
- for(let i=0;i<18;i++){
-  const a=i/17*Math.PI*.95-Math.PI*.48,
-   radius=4.1+Math.sin(i*.8)*.35,x=cx+Math.sin(a)*radius,z=cz+Math.cos(a)*2.2;
-  const height=9.5+3.9*Math.sin(i/17*Math.PI)+.5*Math.sin(i*1.7);
-  sheet((u,v)=>{const sway=.65*Math.sin(v*3.2+i*.2),fold=Math.abs(u-.5)*.24;
-   return V(x+(u-.5)*1.08+sway,1.3+v*height,z+Math.sin(v*Math.PI)*1.1+fold+side*(u-.5)*.2);},4,24,
-   ['#326675','#467e89','#62959c','#80b3af','#b0c9b8'][i%5],.10);
- }
-}
-cliff(-7,-9,-1);cliff(7.2,-9.5,1);
-hill(-9,-12,7.3,6.3,8,['#1e6868','#47837a','#7ba58d','#a6c59f'],.4);
-hill(10,-14,7.2,6.8,8.6,['#245f69','#4a827e','#80a99a','#b1cfb2'],1.6);
 // Rolled waterfall: a continuous bent sheet from lake lip to basin.
 const fallPath=curve([[0,9.24,-13.5],[0,9.24,-10.8],[0,8.85,-9.1],[0,7.6,-7.8],[0,4.1,-6.7],[0,1.1,-5.9],[0,.82,-3.9]]);
 for(let i=0;i<11;i++){
@@ -193,7 +125,8 @@ for(let i=0;i<11;i++)sheet((u,v)=>{const a=i*.62,x=Math.cos(a)*(1.3+(i%3)*.32),z
  return V(x+(u-.5)*.7,.89+Math.sin(u*Math.PI)*(.24+i%3*.07)+Math.sin(v*Math.PI)*.08,z+(v-.5)*.32);},14,5,i%3?'#ddf0dd':'#96dace',.04);
 // Root placement reads the actual prototype sheets; no detached plants over relief.
 root.updateMatrixWorld(true);
-const groundMeshes=root.children.filter(m=>m.isMesh),groundRay=new THREE.Raycaster();
+const groundMeshes=[];root.traverse(m=>{if(m.isMesh)groundMeshes.push(m);});const groundRay=new THREE.Raycaster();
+currentDomain='vegetation';
 function groundY(x,z,fallback=1.8){groundRay.set(V(x,60,z),V(0,-1,0));const hits=groundRay.intersectObjects(groundMeshes,false);return hits.length?hits[0].point.y+.025:fallback;}
 // A thin folded botanical leaf. The central score and cupped edges are geometric.
 function leafGeometry(length,width,color,transform,style=0){
@@ -282,6 +215,7 @@ for(let k=0;k<7;k++){
  for(let j=0;j<3;j++)leafAt(x,y,z,1.8+j*.24,.19,-.2+j*.19,j*1.2,-.5+j*.5,['#4d8a70','#7da97a','#adc88c'][j]);
  flower(x,y+1.7+(k%3)*.24,z,.24,3+k);
 }
+currentDomain='decor';
 // Clouds are nested rolled card bands with open undersides and visible ribs.
 function cloud(x,y,z,s=1){
  const outline=[[-5.4,0],[-5.3,.6],[-4.8,1.1],[-3.9,1.2],[-3.3,.9],[-3.2,1.7],[-2.6,2.3],[-1.6,2.5],[-.6,2.2],[-.3,1.7],[0,2.8],[.8,3.3],[1.9,3.35],[2.8,2.8],[3.2,1.5],[4.1,1.6],[5,.95],[5.4,0]];
@@ -311,6 +245,7 @@ for(let i=0;i<7;i++){
  for(const side of [-1,1])sheet((u,v)=>V(x+side*u*s*1.7,y+Math.sin(u*Math.PI)*s*.55+(v-.5)*s*.25,z+(v-.5)*s*.7+u*s*.3),8,2,'#f1f2df',.025);
 }
 flush();
+const batching=bakeStaticPaper(root);
 // No global sepia post-process. The neutral matte material and physical relief do the work.
 const camera=new THREE.PerspectiveCamera(48,1,.1,350);
 const views={
@@ -333,4 +268,5 @@ addEventListener('keydown',e=>{if(e.key.toLowerCase()==='h')document.body.classL
 addEventListener('resize',resize);
 if(new URLSearchParams(location.search).has('capture'))document.body.classList.add('capture');
 resize();setView(new URLSearchParams(location.search).get('view')||'overview');
-window.jadePrototype={ready:true,setView,render,scene,camera,renderer,views,stats:()=>({sheets:sheetCount,materials:mats.size,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles}),scope:'standalone-art-only'};
+function setDiagnostic(mode){root.traverse(o=>{if(!o.isMesh)return;o.visible=mode==='all'||(mode==='landforms'&&!['vegetation','decor'].includes(o.userData.domain))||(mode==='mountains-only'&&o.userData.artRegion==='hierarchical-mountain-assemblies');});render();}
+window.jadePrototype={ready:true,setView,setDiagnostic,render,scene,camera,renderer,views,batching,stats:()=>({sheets:sheetCount,materials:mats.size,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles}),scope:'standalone-art-only'};

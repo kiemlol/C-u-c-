@@ -1,0 +1,85 @@
+{
+  "baselineCommit": "3aa71ac29c0958b9e732eef14c98e4a8e435f62e",
+  "rows": [
+    {
+      "metric": "Th\u00e0nh ph\u1ea7n gi\u1ea5y (counter)",
+      "key": "sheets",
+      "before": 4489,
+      "after": 4477,
+      "changePercent": -0.2673201158387206
+    },
+    {
+      "metric": "Mesh",
+      "key": "meshes",
+      "before": 897,
+      "after": 411,
+      "changePercent": -54.18060200668897
+    },
+    {
+      "metric": "Geometry",
+      "key": "geometries",
+      "before": 897,
+      "after": 411,
+      "changePercent": -54.18060200668897
+    },
+    {
+      "metric": "Material \u0111ang d\u00f9ng",
+      "key": "usedMaterials",
+      "before": 257,
+      "after": 140,
+      "changePercent": -45.525291828793776
+    },
+    {
+      "metric": "Draw calls qua c\u00e1c pass",
+      "key": "drawCalls",
+      "before": 3300,
+      "after": 774,
+      "changePercent": -76.54545454545453
+    },
+    {
+      "metric": "Tam gi\u00e1c render qua c\u00e1c pass",
+      "key": "triangles",
+      "before": 2299416,
+      "after": 2228356,
+      "changePercent": -3.090349897539202
+    },
+    {
+      "metric": "Tam gi\u00e1c geometry",
+      "key": "geometryTriangles",
+      "before": 1173996,
+      "after": 1133696,
+      "changePercent": -3.4327203840558207
+    },
+    {
+      "metric": "\u0110\u1ec9nh trong buffer",
+      "key": "vertices",
+      "before": 2282930,
+      "after": 720634,
+      "changePercent": -68.43381093594635
+    },
+    {
+      "metric": "FPS quan s\u00e1t (SwiftShader)",
+      "key": "observedFps",
+      "before": 0.25151854320459777,
+      "after": 0.32150722587490155,
+      "changePercent": 27.826450399472733
+    },
+    {
+      "metric": "Frame interval median (ms)",
+      "key": "frameMedianMs",
+      "before": 3987.0999999996275,
+      "after": 3087.2999999998137,
+      "changePercent": -22.567781094025673
+    },
+    {
+      "metric": "Frame interval p95 (ms)",
+      "key": "frameP95Ms",
+      "before": 4262.699999999255,
+      "after": 3468.7999999998137,
+      "changePercent": -18.624346071728716
+    }
+  ],
+  "method": "RAF render loop, 3 warmup frames; gl.finish after every render; static overview, no game actors. Frame intervals include browser GPU/compositor scheduling; render-call duration alone is not GPU frame time.",
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "limitations": "Static prototype at 1080x1920, DPR1; software renderer; no 60-player gameplay; not a real-device benchmark."
+}
