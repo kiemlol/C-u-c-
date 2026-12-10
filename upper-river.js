@@ -138,14 +138,15 @@ export function buildUpperRiver({
         for (let j = 0; j < 32; j++) {
           const x = Math.sin(j * 4.7 + i) * 4.4,
             yy = -h + 0.2 + ((j * 1.319) % (2 * h - 0.4));
-          P.layer(
+          if(j%4===0)P.layer(
             [
               [x - 0.35, yy],
-              [x + 0.45, yy],
-              [x + 0.3, yy + 0.07],
-              [x - 0.32, yy + 0.09],
+              [x - 0.06, yy + 0.09],
+              [x + 0.45, yy + 0.03],
+              [x + 0.18, yy + 0.15],
+              [x - 0.32, yy + 0.12],
             ],
-            j % 3 ? C.foam : "#4a918c",
+            j % 3 ? "#7cb7aa" : "#4a918c",
           );
         }
         // Cut-paper moss and meadow tufts break up bare soil between fishing positions.
@@ -264,14 +265,15 @@ export function buildUpperRiver({
         const yy = -waterHalf + 0.2 + ((i * 0.983) % (waterHalf * 2 - 0.4)),
           half = Math.min(4.65, 2.65 + (yy + waterHalf) * 0.15),
           x = Math.sin(i * 7.31) * half;
-        P.layer(
+        if(i%5===0)P.layer(
           [
             [x - 0.22, yy],
-            [x + 0.3, yy],
-            [x + 0.24, yy + 0.055],
-            [x - 0.24, yy + 0.075],
+            [x - 0.03, yy + 0.075],
+            [x + 0.3, yy + 0.015],
+            [x + 0.12, yy + 0.11],
+            [x - 0.24, yy + 0.1],
           ],
-          i % 3 ? C.foam : "#4a918c",
+          i % 3 ? "#7cb7aa" : "#4a918c",
         );
       }
     },

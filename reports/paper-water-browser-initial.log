@@ -1,0 +1,12 @@
+
+> song-mo@1.0.0 test:browser
+> node tests/browser-regression-runner.cjs
+
+Starting paper-water-browser.cjs
+Starting river-browser.cjs
+{"file":"paper-water-browser.cjs","exitCode":1,"seconds":84.606}
+Starting fishing-v2-extra-browser.cjs
+{"file":"river-browser.cjs","exitCode":0,"seconds":89.534}
+Starting garden-feedback-browser.cjs
+{"file":"fishing-v2-extra-browser.cjs","exitCode":0,"seconds":146.218}
+{"file":"garden-feedback-browser.cjs","exitCode":0,"seconds":235.684}

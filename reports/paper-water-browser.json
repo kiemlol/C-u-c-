@@ -1,0 +1,107 @@
+{
+  "players": 60,
+  "upper": 8,
+  "unchangedLegacyProps": 445,
+  "hiddenOldWaterBackings": 16,
+  "meshes": [
+    "paper-river-ribbons",
+    "paper-waterfall-ribbons",
+    "paper-waterfall-flow-curls",
+    "paper-ripple-arcs",
+    "layered-paper-foam",
+    "paper-splash-droplets"
+  ],
+  "geometries": 6,
+  "materials": 1,
+  "matte": true,
+  "changedFallCoordinates": 14804,
+  "errors": [],
+  "splash": {
+    "phase": "fight",
+    "cycle": 1,
+    "lock": true,
+    "pool": [
+      {
+        "x": -1.7203718320575998,
+        "y": 0.16,
+        "z": 44.40677930825895,
+        "strength": 1,
+        "at": 37.383333333332494
+      },
+      {
+        "x": -0.9851325479597063,
+        "y": 0.12,
+        "z": -13.6,
+        "strength": 0.65,
+        "at": 36.61666666666587
+      },
+      {
+        "x": 2.204678882965656,
+        "y": 0.12,
+        "z": -13.6,
+        "strength": 0.65,
+        "at": 36.81666666666586
+      },
+      {
+        "x": -2.266300158210623,
+        "y": 0.12,
+        "z": -13.6,
+        "strength": 0.65,
+        "at": 37.01666666666585
+      },
+      {
+        "x": 1.1376321054232141,
+        "y": 0.12,
+        "z": -13.6,
+        "strength": 0.65,
+        "at": 37.21666666666584
+      },
+      {
+        "x": 0.5885346279367654,
+        "y": 0.12,
+        "z": -13.6,
+        "strength": 0.65,
+        "at": 37.416666666665826
+      }
+    ]
+  },
+  "frames": [
+    "1080x1920",
+    "390x844"
+  ],
+  "initialBrowserRunner": [
+    {
+      "file": "paper-water-browser.cjs",
+      "exitCode": 1,
+      "seconds": 84.606
+    },
+    {
+      "file": "river-browser.cjs",
+      "exitCode": 0,
+      "seconds": 89.534
+    },
+    {
+      "file": "fishing-v2-extra-browser.cjs",
+      "exitCode": 0,
+      "seconds": 146.218
+    },
+    {
+      "file": "garden-feedback-browser.cjs",
+      "exitCode": 0,
+      "seconds": 235.684
+    }
+  ],
+  "retries": [
+    {
+      "file": "paper-water-browser.cjs",
+      "exitCode": 0,
+      "log": "paper-water-browser-retry.log"
+    },
+    {
+      "file": "paper-water-browser.cjs",
+      "exitCode": 0,
+      "log": "paper-water-browser-final.log",
+      "note": "Final production build after paper edge winding correction."
+    }
+  ]
+}

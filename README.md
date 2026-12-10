@@ -4,6 +4,8 @@ A playable browser fishing game, in Vietnamese, built with Three.js and the [Pap
 
 Current landscape: the lower banks use the original pre-expansion scatter and full-size assets from a659dba, without reserved clear strips, width caps or seat-row alignment. The eight upper anglers still stand on planted soil, and wide-only visits remain every 4–6 overview seconds. See [LEGACY_BANK_RESTORE_REPORT.md](LEGACY_BANK_RESTORE_REPORT.md).
 
+Water VFX now use layered matte paper ribbons, a curled waterfall lip, paper foam, irregular ripple arcs and pooled splash droplets. Map/camera/gameplay and the original fishing splash trigger times stay unchanged. See [PAPER_WATER_REPORT.md](PAPER_WATER_REPORT.md).
+
 ## Run
 
 Node 22+:

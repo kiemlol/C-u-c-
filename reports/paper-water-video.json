@@ -1,0 +1,15 @@
+{
+  "frames": 64,
+  "fps": 8,
+  "seconds": 8,
+  "size": [
+    540,
+    960
+  ],
+  "segments": [
+    "waterfall:3",
+    "upper-flow:2",
+    "fishing-splash:3"
+  ],
+  "errors": []
+}
