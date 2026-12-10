@@ -2,6 +2,9 @@ export const ROOM_CAPACITY = 60;
 export const RIVER_END = 230;
 export const GROUND_END = 290;
 export const UPPER_MAX_SEATS = 8;
+// The restored treeline occupies the strip outside the circulation lanes.
+// Waiting anglers stand behind it, rather than inside the tree crowns.
+export const LOWER_HOLD_OFFSET = 22;
 export const UPPER = {
   front: -15.3,
   back: -54.5,

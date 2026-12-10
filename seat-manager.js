@@ -1,4 +1,9 @@
-import { fishingSeats, UPPER, riverX } from "./world-config.js";
+import {
+  fishingSeats,
+  UPPER,
+  riverX,
+  LOWER_HOLD_OFFSET,
+} from "./world-config.js";
 const upper = "UPPER_WATERFALL",
   lower = "LOWER_RIVER",
   dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z),
@@ -251,7 +256,7 @@ export class SeatManager {
         copy(a.pos, {
           x: clearSpawn
             ? seat.x + seat.side * 7.2
-            : riverX(seat.z) + seat.side * 18.5,
+            : riverX(seat.z) + seat.side * LOWER_HOLD_OFFSET,
           y: seat.y,
           z: seat.z + 1,
         });
@@ -348,7 +353,13 @@ export class SeatManager {
       level = end;
     };
     if (st.newPlayer && to.zone === lower && bank === to.side) {
-      add(from.x, from.y, to.z, "depart");
+      if (Math.abs(from.x - riverX(from.z)) > 16) {
+        // An overflow spawn behind the trees enters through a gap between rows.
+        const entryZ = to.z + 2.6;
+        add(from.x, from.y, entryZ, "depart");
+        add(riverX(entryZ) + bank * UPPER.downLane, from.y, entryZ);
+        add(riverX(to.z) + bank * UPPER.downLane, from.y, to.z);
+      } else add(from.x, from.y, to.z, "depart");
       add(to.x, to.y, to.z, "seat");
       return points;
     }
@@ -420,7 +431,7 @@ export class SeatManager {
           x:
             zone === upper
               ? side * (i < 3 ? UPPER.seatX : 16.5)
-              : riverX(z) + side * 18.5,
+              : riverX(z) + side * LOWER_HOLD_OFFSET,
           y: zone === upper ? UPPER.height : 0.08,
           z,
         };

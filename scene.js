@@ -29,6 +29,7 @@ import {FishingGame,FISH} from './game.js';
 import {ROOM_CAPACITY,RIVER_END,GROUND_END,UPPER,riverX} from './world-config.js';
 import {SeatManager} from './seat-manager.js';
 import {buildUpperRiver} from './upper-river.js';
+import {buildLowerGardens} from './river-gardens.js';
 import {isBigFish,isFeaturedFish} from './fishing-rules.js';
 import {createRiverLife} from './river-life.js';
 import {createAnglerModel} from './angler.js';
@@ -56,15 +57,11 @@ for(const side of [-1,1])for(let i=0;i<2;i++){const x=side*(5.6+i*1.6);let pts=[
 // Waterfall: layered matte paper ribbons, no reflective water shader.
 for(let i=0;i<7;i++){let w=.8,x=-2.5+i*.78;popup([rect(w,6.25),P=>{base(i%2?'#b5d7c5':'#8fc8bc')(P);P.layer(rect(w*.26,5.9).map(([x,y])=>[x-.1,y+.15]),C.foam);P.rim();}],{x,z:-15.4+(i%2)*.14,sway:0,yaw:0});}
 for(let i=0;i<9;i++)popup([P2.shape.mound(P2.rng(i+40),{w:1.8,h:.65,lobes:4,depth:.2}),P=>{base('#dfebd2')(P);P.layer(ellipse(0,.28,.62,.16),'#c0deca');P.rim();}],{x:-3+i*.8,z:-13.8+Math.sin(i)*.35,sway:.015});
-// Bank clusters, all varied and kept off the seating paths.
-for(let s of [-1,1])for(let j=0;j<24;j++){let z=-9+j*4.8,x=rx(z)+s*between(25,30);popup(tree(30+j+(s+1)*14),{x,z,scale:between(.8,1.1),cross:true});popup(bush(70+j,true),{x:x-s*2.7,z:z+1.5});popup(rock(j),{x:x+s*2,z:z+1,scale:.6});popup(bush(90+j),{x:x-s*1.4,z:z+3,scale:.8});}
-for(let i=0;i<40;i++){let z=-9+i*2.1,s=i%2?1:-1;popup(bush(i+60,true),{x:rx(z)+s*between(7.6,8.1),z,scale:between(.45,.7)});}
+// Close planted banks, with a clear rear circulation lane and waiting strip.
+buildLowerGardens({H,popup,tree,bush,rock});
 // Little cattail cards, river stones and leaves at the water's edge.
 for(let i=0;i<50;i++){let z=-11+i*1.9,s=i%2?1:-1,x=rx(z)+s*4.7;popup([P2.shape.mound(P2.rng(i),{w:1.3,h:1.5,lobes:5,depth:.6}),P=>{base('#6a987b')(P);P.layer(g=>{for(let j=0;j<4;j++)leaf(g,(j-1.5)*.24,.6,.12,1.1,(j-1.5)*.2,j%2?'#b6c894':'#4e7e67');});P.rim();}],{x,z,sway:.025});if(i%3===0)popup(rock(i+6),{x:x+s,z:z+.7,scale:.45});}
 for(let i=0;i<20;i++){let z=2+i*3.8,x=rx(z)+(i%2?3:-3);const pad=makeCard(ellipse(0,0,.6,.48),{paper:H.paper,pxPerUnit:32,paint:P=>{base('#6f9f7e')(P);P.layer(ellipse(-.1,.1,.36,.27),'#a3bb89');P.rim();}});pad.rotation.x=-Math.PI/2;pad.position.set(x,.09,z);H.scene.add(pad);}
-
-const extension=[];for(let k=0;k<6;k++){const t=tree(240+k),b=bush(320+k,true),r=rock(380+k);extension.push([t,H.printed(...t,{cross:true}),b,H.printed(...b),r,H.printed(...r)]);}
-for(let j=0;j<21;j++)for(const s of [-1,1]){const z=94+j*6.5,x=rx(z)+s*(25+(j%3)*1.4),v=extension[j%6];popup(v[0],{x,z,yaw:0,cross:true,materials:v[1],scale:.9+(j%3)*.08});popup(v[2],{x:rx(z)+s*22.5,z:z+1,yaw:0,materials:v[3]});popup(v[4],{x:rx(z)+s*23,z:z+2,yaw:0,materials:v[5],scale:.65});}
 
 
 }

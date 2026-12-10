@@ -1,4 +1,6 @@
-export const OVERVIEW_ROAM_CONFIG={intervalMin:8,intervalMax:14,minTravel:16,retry:1,arrivalHold:.5};
+// Split the former long local overview hold with more frequent wide visits.
+// This clock runs only in overview; fish/join/gift shots keep their own timings.
+export const OVERVIEW_ROAM_CONFIG={intervalMin:4,intervalMax:6,minTravel:16,retry:1,arrivalHold:.5};
 // Wide visits are navigation requests, never character shots. Own camera-only RNG.
 export class OverviewRoam{
  constructor(config={}){this.config={...OVERVIEW_ROAM_CONFIG,...config};this.reset();}

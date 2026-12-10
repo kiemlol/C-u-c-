@@ -1,9 +1,10 @@
 import * as THREE from "three";
 import { makeCard } from "./vendor/lib/paperkit-3d.js";
-import { UPPER, fishingSeats } from "./world-config.js";
+import { UPPER } from "./world-config.js";
+import { buildUpperGardens } from "./river-gardens.js";
 /* PAPER SPEC: three individually printed land/water panels on open folded rock ribs.
-   Eight inlaid timber fishing bays, broad rear circulation walks, paired plank stairs,
-   a rear footbridge, muted ochre paper lanterns and small moss/flower clusters.
+   Eight soil fishing positions, broad rear circulation walks, paired plank stairs,
+   a rear footbridge, muted ochre paper lanterns, leafy rock/flower pockets and rear trees.
    Original river palette/light is supplied by scene.js. No new light sources.
    The navigable floor and stair grade use the same UPPER coordinates as SeatManager. */
 export function buildUpperRiver({
@@ -147,6 +148,14 @@ export function buildUpperRiver({
             j % 3 ? C.foam : "#4a918c",
           );
         }
+        // Cut-paper moss and meadow tufts break up bare soil between fishing positions.
+        for (const s of [-1, 1])
+          for (let j = 0; j < 22; j++) {
+            const x = s * (5.9 + (j % 4) * 0.63),
+              yy = -h + 0.3 + ((j * 0.91 + i * 0.4) % (2 * h - 0.7));
+            P.layer(ellipse(x, yy, 0.35, 0.18), j % 3 ? "#9bb38b" : "#b1c298");
+            P.layer([[x - 0.2, yy], [x - 0.07, yy + 0.32], [x + 0.04, yy + 0.1], [x + 0.2, yy + 0.27], [x + 0.16, yy - 0.04]], "#749c79");
+          }
         for (const s of [-1, 1])
           for (let j = 0; j < 14; j++) {
             const x = s * (5.8 + (j % 3) * 0.8),
@@ -268,57 +277,7 @@ export function buildUpperRiver({
     },
     { y: UPPER.height - 0.022, z: waterZ, rx: -Math.PI / 2 },
   );
-  for (const seat of fishingSeats().filter(
-    (s) => s.zone === "UPPER_WATERFALL",
-  )) {
-    sheet(
-      "upper-fishing-bay",
-      [
-        [-1.75, -2.7],
-        [1.75, -2.7],
-        [1.9, 2.5],
-        [1.6, 2.7],
-        [-1.6, 2.7],
-        [-1.9, 2.5],
-      ],
-      (P) => {
-        base(C.wood)(P);
-        for (let i = 0; i < 7; i++) {
-          const yy = -2.5 + i * 0.75;
-          P.layer(
-            [
-              [-1.65, yy],
-              [1.65, yy],
-              [1.7, yy + 0.55],
-              [-1.65, yy + 0.55],
-            ],
-            i % 2 ? "#c5ae7a" : "#b59e70",
-          );
-          P.layer(
-            [
-              [-1.55, yy + 0.1],
-              [1.45, yy + 0.13],
-              [1.4, yy + 0.18],
-              [-1.5, yy + 0.16],
-            ],
-            "#dfca96",
-          );
-        }
-        P.layer(ellipse(0, 0, 0.42, 0.55), "#7c8b68");
-        P.layer(ellipse(0, 0, 0.26, 0.38), "#cfc393");
-        P.rim();
-      },
-      { x: seat.x, y: UPPER.height - 0.005, z: seat.z, rx: -Math.PI / 2 },
-    );
-    // Low flowers sit between bays and away from both circulation lanes.
-    const at = seat.z - 3.5;
-    popup(rock(610 + seat.index), {
-      x: seat.side * 8.5,
-      z: at - 0.45,
-      scale: 0.23,
-      sway: 0,
-    }).group.position.y = UPPER.height;
-  }
+  // Fishing seats remain fixed on the soil; there are no timber pads underfoot.
   // Chunky pink/cream paper flowers in low moss planters, between the casting bays.
   for (const side of [-1, 1])
     for (let row = 0; row < 3; row++) {
@@ -685,5 +644,6 @@ export function buildUpperRiver({
     },
     { x: 0, y: UPPER.height + 0.12, z: -53.7 },
   );
+  buildUpperGardens({H,popup,tree,bush,rock});
   return root;
 }
