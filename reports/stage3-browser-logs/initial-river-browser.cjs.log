@@ -1,0 +1,18 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'idle' !== 'fight'
+
+    at /workspace/song-mo-github/tests/river-browser.cjs:2:1036 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'idle',
+  expected: 'fight',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

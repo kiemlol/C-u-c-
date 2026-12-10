@@ -1,0 +1,2 @@
+Passed 60 fixed seats, eight upper bays, rank stability, deferred big-fish demotion/lock, reservation uniqueness, route reversal, slot reduction, restart, persistence and default/custom-slot migration.
+Passed exact stair/deck foot surfaces throughout transfers, deletion cleanup, route cancellation and regained entitlement retargeting.

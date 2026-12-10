@@ -1,0 +1,20 @@
+Simulated initial 60 seconds at the unchanged fixed step; media capture disabled
+Simulated 90 seconds
+Simulated 120 seconds
+Simulated 150 seconds
+Simulated 180 seconds
+Simulated 210 seconds
+Simulated 240 seconds
+Simulated 270 seconds
+Simulated 300 seconds
+Simulated 330 seconds
+Simulated 360 seconds
+Simulated 390 seconds
+Simulated 420 seconds
+Simulated 450 seconds
+Simulated 480 seconds
+Simulated 510 seconds
+Simulated 540 seconds
+Simulated 570 seconds
+Simulated 600 seconds
+{"seconds":599.999999999783,"overviewSeconds":190.1666666666036,"tourShots":0,"smallFishShots":18,"bigFishShots":23,"changes":85,"maxBig":1,"longestOverview":18.166666666650144,"actorSwitches":56,"overviewPercent":31.694444444445395,"camera":{"outside":4,"occluded":false,"overviewSeconds":190.16666666671014,"overviewDistanceIntegral":19749.206169144316,"overviewLookAtTravel":1257.2480806385643,"overviewCameraZTravel":2281.2187210822467},"pathTravel":167.0813215598897}

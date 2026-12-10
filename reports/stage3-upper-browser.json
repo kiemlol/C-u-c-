@@ -1,0 +1,133 @@
+{
+  "results": [
+    {
+      "id": 0,
+      "seat": "upper-0",
+      "pos": [
+        -6.5,
+        6.3,
+        -22.5
+      ],
+      "phase": "display",
+      "zone": "UPPER_WATERFALL",
+      "shot": 0,
+      "outside": 0,
+      "gap": 9.961603997329126e-8,
+      "occluded": false,
+      "lock": true
+    },
+    {
+      "id": 1,
+      "seat": "upper-1",
+      "pos": [
+        6.5,
+        6.3,
+        -22.5
+      ],
+      "phase": "display",
+      "zone": "UPPER_WATERFALL",
+      "shot": 1,
+      "outside": 0,
+      "gap": 9.961603997329126e-8,
+      "occluded": false,
+      "lock": true
+    },
+    {
+      "id": 2,
+      "seat": "upper-2",
+      "pos": [
+        -6.5,
+        6.3,
+        -30.3
+      ],
+      "phase": "display",
+      "zone": "UPPER_WATERFALL",
+      "shot": 2,
+      "outside": 0,
+      "gap": 9.961603997329126e-8,
+      "occluded": false,
+      "lock": true
+    },
+    {
+      "id": 3,
+      "seat": "upper-3",
+      "pos": [
+        6.5,
+        6.3,
+        -30.3
+      ],
+      "phase": "display",
+      "zone": "UPPER_WATERFALL",
+      "shot": 3,
+      "outside": 0,
+      "gap": 9.961603997329126e-8,
+      "occluded": false,
+      "lock": true
+    },
+    {
+      "id": 4,
+      "seat": "upper-4",
+      "pos": [
+        -6.5,
+        6.3,
+        -38.1
+      ],
+      "phase": "display",
+      "zone": "UPPER_WATERFALL",
+      "shot": 4,
+      "outside": 0,
+      "gap": 9.961603812071177e-8,
+      "occluded": false,
+      "lock": true
+    },
+    {
+      "id": 5,
+      "seat": "upper-5",
+      "pos": [
+        6.5,
+        6.3,
+        -38.1
+      ],
+      "phase": "display",
+      "zone": "UPPER_WATERFALL",
+      "shot": 5,
+      "outside": 0,
+      "gap": 9.961603812071177e-8,
+      "occluded": false,
+      "lock": true
+    },
+    {
+      "id": 6,
+      "seat": "upper-6",
+      "pos": [
+        -6.5,
+        6.3,
+        -45.9
+      ],
+      "phase": "display",
+      "zone": "UPPER_WATERFALL",
+      "shot": 6,
+      "outside": 0,
+      "gap": 9.961603812071177e-8,
+      "occluded": false,
+      "lock": true
+    },
+    {
+      "id": 7,
+      "seat": "upper-7",
+      "pos": [
+        6.5,
+        6.3,
+        -45.9
+      ],
+      "phase": "display",
+      "zone": "UPPER_WATERFALL",
+      "shot": 7,
+      "outside": 0,
+      "gap": 6.954612270916384e-8,
+      "occluded": false,
+      "lock": true
+    }
+  ],
+  "errors": []
+}

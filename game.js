@@ -1,7 +1,7 @@
 import {FISH} from './fish-catalog.js';
 import {validateAppearance} from './appearance.js';
 export {FISH};
-import {ROOM_CAPACITY} from './world-config.js';
+import {ROOM_CAPACITY,migrateUpperSlots} from './world-config.js';
 import {isBigFish,rarityKey,fishingZoneAt} from './fishing-rules.js';
 import {DEFAULT_FISHING_BALANCE,validateFishingBalance,migrateFishingBalance,rodSnapshot,selectFishingFish,extraCastIsSmallOnly,freezeDeep} from './fishing-balance.js';
 import {migrateFishingPlayer,unlockFishingRods} from './fishing-rods.js';
@@ -13,12 +13,13 @@ export class FishingGame{
   try{this.fishingBalance=migrateFishingBalance(saved?.fishingBalance);}catch{this.fishingBalance=DEFAULT_FISHING_BALANCE;}
   this.players=saved?.players?.length?saved.players:initial.map(([name,score,color],id)=>({id,name,score,color,catches:[]}));
   this.players.forEach(p=>migrateFishingPlayer(p,FISH,this.fishingBalance));
-  this.nextId=Math.max(...this.players.map(p=>p.id))+1;this.me=saved?.me??null;this.threshold=saved?.threshold??1000;this.slots=saved?.slots??3;
+  this.nextId=Math.max(...this.players.map(p=>p.id))+1;this.me=saved?.me??null;this.threshold=saved?.threshold??1000;Object.assign(this,migrateUpperSlots(saved));this.seatingRevision=0;
   this.seed=Number.isInteger(saved?.rngSeed)?saved.rngSeed>>>0:824;this.paused=saved?.paused??false;this.activeFishingCycles=new Map();this.nextFishingCycleId=0;this.bigFishOwnerId=null;this.bigFishCycleId=null;this.fishingContextProvider=null;this.recalculate();
  }
  random(){this.seed=(this.seed*1664525+1013904223)>>>0;return this.seed/4294967296;}
- recalculate(){this.players.sort((a,b)=>b.score-a.score||a.id-b.id);this.players.forEach((p,i)=>{p.rank=i+1;p.upper=i<this.slots&&p.score>=this.threshold;});}
+ recalculate(){const previous=this._seatingSignature;this.players.sort((a,b)=>b.score-a.score||a.id-b.id);this.players.forEach((p,i)=>{p.rank=i+1;p.upper=i<this.slots&&p.score>=this.threshold;});this._seatingSignature=this.slots+':'+this.players.filter(p=>p.upper).map(p=>p.id).sort((a,b)=>a-b).join(',')+':'+this.players.map(p=>p.id).sort((a,b)=>a-b).join(',');if(previous!==this._seatingSignature)this.seatingRevision++;}
  addPlayer(name){name=String(name).trim();if(!name||name.length>18)throw Error('Tên người chơi phải có 1–18 ký tự.');if(this.players.length>=ROOM_CAPACITY)throw Error('Bến đã đủ '+ROOM_CAPACITY+' người.');const p=migrateFishingPlayer({id:this.nextId++,name,score:0,color:'#6e9986',catches:[]},FISH,this.fishingBalance);this.players.push(p);this.recalculate();return p;}
+ removePlayer(id){const i=this.players.findIndex(p=>p.id===id);if(i<0)return false;this.cancelFishing(id);this.players.splice(i,1);if(this.me===id)this.me=null;this.recalculate();return true;}
  join(name){name=name.trim();if(!name)throw Error('Nhập tên của bạn để chọn chỗ câu nhé.');if(this.me!==null)return this.players.find(p=>p.id===this.me);const p=this.addPlayer(name);this.me=p.id;return p;}
  points(id,amount){const p=this.players.find(p=>p.id===id);if(!p)throw Error('Không tìm thấy người chơi.');p.score=Math.max(0,p.score+amount);this.recalculate();return p;}
  get bigFishLocked(){return this.bigFishOwnerId!==null;}
@@ -59,5 +60,5 @@ export class FishingGame{
  equipRod(id,rodId){const p=this.players.find(p=>p.id===id);if(!p||!p.unlockedRods.includes(rodId))throw Error('Cần câu chưa được mở khóa.');if(this.activeFishingCycles.has(id)){p.pendingRodId=rodId;this.activeFishingCycles.get(id).manualEquipmentRequested=true;return 'pending';}p.rodId=rodId;delete p.pendingRodId;return 'equipped';}
  equipAppearance(id,value){const p=this.players.find(p=>p.id===id);if(!p)throw Error('Không tìm thấy người chơi.');const next=validateAppearance(value);if(this.activeFishingCycles.has(id)){p.pendingAppearance={...p.pendingAppearance,...next};return 'pending';}Object.assign(p,next);return 'equipped';}
  setFishingBalance(input){const balance=validateFishingBalance(input),enableAuto=balance.autoEquip&&!this.fishingBalance.autoEquip;this.fishingBalance=balance;for(const p of this.players){const active=this.activeFishingCycles.get(p.id);if(active){active.balanceChanged=true;if(enableAuto)active.enableAutoAfterCycle=true;continue;}const added=unlockFishingRods(p,balance);if(balance.autoEquip&&(added.length||enableAuto)&&!p.pendingRodId)this.equipRod(p.id,p.unlockedRods.at(-1));}return balance;}
- serialize(){return {schemaVersion:2,players:this.players.map(p=>({...p})),me:this.me,threshold:this.threshold,slots:this.slots,paused:this.paused,rngSeed:this.seed,fishingBalance:this.fishingBalance};}
+ serialize(){return {schemaVersion:3,seatingConfigVersion:1,slotsCustomized:this.slotsCustomized,players:this.players.map(p=>({...p})),me:this.me,threshold:this.threshold,slots:this.slots,paused:this.paused,rngSeed:this.seed,fishingBalance:this.fishingBalance};}
 }

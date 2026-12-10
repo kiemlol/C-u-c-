@@ -1,0 +1,277 @@
+{
+  "allPassed": true,
+  "testFiles": 23,
+  "initialFailures": [
+    "puppet-2d-formats.cjs",
+    "browser.cjs",
+    "characters-browser.cjs",
+    "river-browser.cjs",
+    "room-browser.cjs"
+  ],
+  "initial": [
+    {
+      "file": "upper-dock-browser.cjs",
+      "exitCode": 0,
+      "seconds": 481.577
+    },
+    {
+      "file": "reaper-browser.cjs",
+      "exitCode": 0,
+      "seconds": 361.621
+    },
+    {
+      "file": "big-fish-tug-1080.cjs",
+      "exitCode": 0,
+      "seconds": 165.728
+    },
+    {
+      "file": "camera-feedback-v4-browser.cjs",
+      "exitCode": 0,
+      "seconds": 453.518
+    },
+    {
+      "file": "camera-feedback-v4-ui.cjs",
+      "exitCode": 0,
+      "seconds": 56.393
+    },
+    {
+      "file": "puppet-2d-browser.cjs",
+      "exitCode": 0,
+      "seconds": 289.959
+    },
+    {
+      "file": "puppet-2d-formats.cjs",
+      "exitCode": 1,
+      "seconds": 135.684
+    },
+    {
+      "file": "fishing-v2-browser.cjs",
+      "exitCode": 0,
+      "seconds": 882.956
+    },
+    {
+      "file": "fishing-v2-extra-browser.cjs",
+      "exitCode": 0,
+      "seconds": 221.832
+    },
+    {
+      "file": "fishing-v2-upgrade-browser.cjs",
+      "exitCode": 0,
+      "seconds": 149.136
+    },
+    {
+      "file": "cinematic-stress.cjs",
+      "exitCode": 0,
+      "seconds": 110.693
+    },
+    {
+      "file": "browser.cjs",
+      "exitCode": 1,
+      "seconds": 116.004
+    },
+    {
+      "file": "characters-browser.cjs",
+      "exitCode": 1,
+      "seconds": 113.724
+    },
+    {
+      "file": "river-browser.cjs",
+      "exitCode": 1,
+      "seconds": 138.35
+    },
+    {
+      "file": "room-browser.cjs",
+      "exitCode": 1,
+      "seconds": 78.535
+    },
+    {
+      "file": "framing-browser.cjs",
+      "exitCode": 0,
+      "seconds": 60.015
+    },
+    {
+      "file": "cinematic-browser.cjs",
+      "exitCode": 0,
+      "seconds": 322.374
+    },
+    {
+      "file": "overview-v3-browser.cjs",
+      "exitCode": 0,
+      "seconds": 605.005
+    },
+    {
+      "file": "camera-feedback-browser.cjs",
+      "exitCode": 0,
+      "seconds": 474.296
+    },
+    {
+      "file": "camera-variety-browser.cjs",
+      "exitCode": 0,
+      "seconds": 191.13
+    },
+    {
+      "file": "overview-session-browser.cjs",
+      "exitCode": 0,
+      "seconds": 194.521
+    },
+    {
+      "file": "rare-fish-browser.cjs",
+      "exitCode": 0,
+      "seconds": 369.322
+    }
+  ],
+  "targetedRerun": [
+    {
+      "file": "puppet-2d-formats.cjs",
+      "exitCode": 0,
+      "seconds": 133.818
+    },
+    {
+      "file": "browser.cjs",
+      "exitCode": 0,
+      "seconds": 152.197
+    },
+    {
+      "file": "characters-browser.cjs",
+      "exitCode": 0,
+      "seconds": 86.811
+    },
+    {
+      "file": "river-browser.cjs",
+      "exitCode": 0,
+      "seconds": 80.284
+    },
+    {
+      "file": "room-browser.cjs",
+      "exitCode": 0,
+      "seconds": 49.712
+    },
+    {
+      "file": "big-fish-tug-browser.cjs",
+      "exitCode": 0,
+      "seconds": 312.826
+    },
+    {
+      "file": "upper-dock-browser.cjs",
+      "exitCode": 0,
+      "seconds": 365.166
+    }
+  ],
+  "latest": [
+    {
+      "file": "upper-dock-browser.cjs",
+      "exitCode": 0,
+      "seconds": 365.166
+    },
+    {
+      "file": "reaper-browser.cjs",
+      "exitCode": 0,
+      "seconds": 361.621
+    },
+    {
+      "file": "big-fish-tug-1080.cjs",
+      "exitCode": 0,
+      "seconds": 165.728
+    },
+    {
+      "file": "camera-feedback-v4-browser.cjs",
+      "exitCode": 0,
+      "seconds": 453.518
+    },
+    {
+      "file": "camera-feedback-v4-ui.cjs",
+      "exitCode": 0,
+      "seconds": 56.393
+    },
+    {
+      "file": "puppet-2d-browser.cjs",
+      "exitCode": 0,
+      "seconds": 289.959
+    },
+    {
+      "file": "puppet-2d-formats.cjs",
+      "exitCode": 0,
+      "seconds": 133.818
+    },
+    {
+      "file": "fishing-v2-browser.cjs",
+      "exitCode": 0,
+      "seconds": 882.956
+    },
+    {
+      "file": "fishing-v2-extra-browser.cjs",
+      "exitCode": 0,
+      "seconds": 221.832
+    },
+    {
+      "file": "fishing-v2-upgrade-browser.cjs",
+      "exitCode": 0,
+      "seconds": 149.136
+    },
+    {
+      "file": "cinematic-stress.cjs",
+      "exitCode": 0,
+      "seconds": 110.693
+    },
+    {
+      "file": "browser.cjs",
+      "exitCode": 0,
+      "seconds": 152.197
+    },
+    {
+      "file": "characters-browser.cjs",
+      "exitCode": 0,
+      "seconds": 86.811
+    },
+    {
+      "file": "river-browser.cjs",
+      "exitCode": 0,
+      "seconds": 80.284
+    },
+    {
+      "file": "room-browser.cjs",
+      "exitCode": 0,
+      "seconds": 49.712
+    },
+    {
+      "file": "framing-browser.cjs",
+      "exitCode": 0,
+      "seconds": 60.015
+    },
+    {
+      "file": "cinematic-browser.cjs",
+      "exitCode": 0,
+      "seconds": 322.374
+    },
+    {
+      "file": "overview-v3-browser.cjs",
+      "exitCode": 0,
+      "seconds": 605.005
+    },
+    {
+      "file": "camera-feedback-browser.cjs",
+      "exitCode": 0,
+      "seconds": 474.296
+    },
+    {
+      "file": "camera-variety-browser.cjs",
+      "exitCode": 0,
+      "seconds": 191.13
+    },
+    {
+      "file": "overview-session-browser.cjs",
+      "exitCode": 0,
+      "seconds": 194.521
+    },
+    {
+      "file": "rare-fish-browser.cjs",
+      "exitCode": 0,
+      "seconds": 369.322
+    },
+    {
+      "file": "big-fish-tug-browser.cjs",
+      "exitCode": 0,
+      "seconds": 312.826
+    }
+  ]
+}

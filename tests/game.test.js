@@ -1,7 +1,7 @@
 import {successSave} from './fishing-fixtures.js';
 import assert from 'node:assert/strict';
 import {FishingGame,FISH} from '../game.js';
-const game=new FishingGame(successSave());
+const game=new FishingGame(successSave({slots:3,slotsCustomized:true}));
 assert.equal(game.players.filter(p=>p.upper).length,3);
 assert.throws(()=>game.join('  '));
 const me=game.join('<Mây>');

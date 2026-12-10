@@ -1,0 +1,50 @@
+{
+  "seconds": 1800,
+  "players": 60,
+  "rankEvents": 600,
+  "attempts": 2026,
+  "maxConcurrentBigFish": 1,
+  "maxReservations": 7,
+  "maxStairQueueWait": 0,
+  "minMovingSeparation": 2.6257710890066273,
+  "assignmentPasses": 144,
+  "closest": {
+    "t": 312,
+    "id": 12,
+    "other": 54,
+    "a": {
+      "x": -10,
+      "y": 0.08,
+      "z": -9
+    },
+    "b": {
+      "x": -7.572105065728121,
+      "y": 0.08,
+      "z": -8
+    },
+    "next": {
+      "x": -10,
+      "y": 6.3,
+      "z": -20.9,
+      "tag": "stair-slope",
+      "stair": -1
+    },
+    "otherStatus": "seated"
+  },
+  "seed": 2137,
+  "maxTransferQueueSeconds": 135.1333333333332,
+  "moves": 31,
+  "arrivals": 49,
+  "remainingMoving": [],
+  "reservations": [],
+  "upper": {
+    "used": 8,
+    "reserved": 0,
+    "leaving": 0,
+    "capacity": 8,
+    "free": 0
+  },
+  "stairLeases": [],
+  "holdingPlaces": [],
+  "XP": 194410
+}

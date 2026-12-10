@@ -1,0 +1,5 @@
+{"count":1,"baselineDistance":88.26152007822539,"localDistance":86.74641204383558,"reductionPercent":1.7166122145267693,"window":20,"viewedZTravel":27.07636093478234,"cameraZTravel":64.215244399652,"outside":0,"errors":[]}
+{"count":6,"baselineDistance":97.65154741070593,"localDistance":82.5168834283561,"reductionPercent":15.498642247517068,"window":27.8,"viewedZTravel":65.84470255624649,"cameraZTravel":89.02493962823931,"outside":0,"errors":[]}
+{"count":12,"baselineDistance":139.47296096015006,"localDistance":81.65233034109048,"reductionPercent":41.456516174185175,"window":29.6,"viewedZTravel":73.13871020750702,"cameraZTravel":109.52475062260186,"outside":0,"errors":[]}
+{"count":24,"baselineDistance":185.00000000000117,"localDistance":101.32656618354034,"reductionPercent":45.228883144032594,"window":33.2,"viewedZTravel":75.5654655333718,"cameraZTravel":103.72857109151883,"outside":0,"errors":[]}
+{"count":60,"baselineDistance":185.00000000000117,"localDistance":111.04880943710761,"reductionPercent":39.97361652048276,"window":38,"viewedZTravel":78.00030884551525,"cameraZTravel":96.83398541006832,"outside":0,"errors":[]}

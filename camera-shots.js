@@ -4,7 +4,7 @@ import {fitDistance} from './camera-framing.js';
 import {WideViewProjection} from './camera-wide-view.js';
 import {OverviewRoam} from './camera-overview-roam.js';
 import {RiverOverviewPath} from './camera-overview-path.js';
-import {RIVER_END} from './world-config.js';
+import {RIVER_END,RIVER_START,UPPER} from './world-config.js';
 export const CAMERA_CONFIG={safe:{top:.1,bottom:.22,right:.15,left:.05},giftThreshold:350,manualTimeout:0,nearBlur:0,near:26,far:185};
 const PROFILES={OVERVIEW:[0,49,28],JOIN_FOLLOW:[-6,46,27],IDLE_TOUR:[6,48,26],FISH_BITE:[-4,47,26],FISH_FIGHT:[-7,46,27],FISH_HOIST:[-5,44,26],FISH_SHOWCASE:[-3,42,25],RANK_PROMOTION:[-8,50,28],GIFT_SPOTLIGHT:[5,45,25]};
 export const SHOT_PROFILES=Object.fromEntries(Object.entries(PROFILES).map(([name,[yaw,pitch,fov]])=>[name,{yaw,pitch,fov,transitionDuration:1.8,shotDuration:name.startsWith('FISH')?null:8}]));
@@ -17,10 +17,10 @@ export function createCinematicCamera({H,director,actors,rigs,game,rx,projectLab
  function point(x,y,z){if(n>=pool.length)return;const p=pool[n++];p.set(x,y,z);points.push(p);}
  function body(a){const radius=a.visualRadius||1,height=Math.max(4.3,(a.labelHeight||4.1)+.1);point(a.pos.x-radius,a.pos.y,a.pos.z-1);point(a.pos.x+radius,a.pos.y+height,a.pos.z+1);if(a.skinId==='blood-reaper'){point(a.pos.x-radius,a.pos.y+height,a.pos.z-1.4);point(a.pos.x+radius,a.pos.y+height,a.pos.z-1.4);point(a.pos.x-radius,a.pos.y,a.pos.z+1);}const anchors=a.rodMount?.current.framingAnchors;if(anchors)for(const anchor of anchors){anchor.getWorldPosition(world);point(world.x,world.y,world.z);}}
  function overviewPoints(center,half){
-  n=0;points.length=0;const z0=Math.max(-30,center-half),z1=Math.min(RIVER_END,center+half);
-  for(const z of [z0,center,z1]){const y=z<-15?6.3:0;point(rx(z)-6.8,y,z);point(rx(z)+6.8,y+(y>0?0:4.3),z);}
+  n=0;points.length=0;const z0=Math.max(RIVER_START,center-half),z1=Math.min(RIVER_END,center+half);
+  for(const z of [z0,center,z1]){const y=z<UPPER.front?UPPER.height:0;point((y>0?0:rx(z))-6.8,y,z);point((y>0?0:rx(z))+6.8,y+(y>0?0:4.3),z);}
   for(const actor of actors.values())if(actor.pos.z>=z0&&actor.pos.z<=z1)body(actor);
-  if(z0<-15&&z1>-29&&center<-10){point(-8,6.3,-23);point(8,6.3,-23);}
+  if(z0<UPPER.front&&z1>UPPER.front&&center>UPPER.front-8){point(-8,UPPER.height,UPPER.front-1);point(8,UPPER.height,UPPER.front-1);}
  }
  function layout(){overviewDistanceLock=null;const r=H.renderer.domElement.getBoundingClientRect(),board=document.querySelector('.leaderboard').getBoundingClientRect(),cinema=document.body.classList.contains('cinema');Object.assign(viewport,{width:H.frame.w,height:H.frame.h,left:r.left,top:r.top,cssWidth:r.width,cssHeight:r.height});Object.assign(safe,CAMERA_CONFIG.safe);
  if(!cinema&&board.width)safe.right=Math.max(safe.right,1-(board.left-r.left-12)/r.width);safe.right=Math.min(.55,safe.right);layoutDirty=false;lastCinema=cinema;}
@@ -28,7 +28,7 @@ export function createCinematicCamera({H,director,actors,rigs,game,rx,projectLab
  function manual(){director.setMode('MANUAL');lastInput=lastTime;goal.x=motion.x.value;goal.y=motion.y.value;goal.z=motion.z.value;goal.yaw=motion.yaw.value;goal.pitch=motion.pitch.value;goal.distance=motion.distance.value;}
  const canvas=H.renderer.domElement;
  canvas.addEventListener('pointerdown',e=>{if(e.button!==0&&e.button!==2)return;manual();drag={x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button===2};canvas.setPointerCapture(e.pointerId);e.stopImmediatePropagation();},true);
- canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;lastInput=lastTime;if(drag.pan){goal.x-=dx*.055;goal.z-=dy*.055;goal.x=Math.max(-15,Math.min(15,goal.x));goal.z=Math.max(-30,Math.min(RIVER_END,goal.z));}else{goal.yaw=Math.max(-.21,Math.min(.21,goal.yaw-dx*.002));goal.pitch=Math.max(.663,Math.min(.96,goal.pitch+dy*.002));}e.stopImmediatePropagation();},true);
+ canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;lastInput=lastTime;if(drag.pan){goal.x-=dx*.055;goal.z-=dy*.055;goal.x=Math.max(-15,Math.min(15,goal.x));goal.z=Math.max(RIVER_START,Math.min(RIVER_END,goal.z));}else{goal.yaw=Math.max(-.21,Math.min(.21,goal.yaw-dx*.002));goal.pitch=Math.max(.663,Math.min(.96,goal.pitch+dy*.002));}e.stopImmediatePropagation();},true);
  canvas.addEventListener('pointerup',e=>{drag=null;e.stopImmediatePropagation();},true);canvas.addEventListener('pointercancel',()=>drag=null);canvas.addEventListener('contextmenu',e=>e.preventDefault());
  canvas.addEventListener('wheel',e=>{manual();goal.distance=Math.max(26,Math.min(185,goal.distance+e.deltaY*.04));e.preventDefault();},{passive:false});
  window.addEventListener('keydown',e=>{if(director.mode!=='MANUAL'||/INPUT|SELECT/.test(e.target.tagName))return;const keys={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};if(keys[e.key]){goal.x+=keys[e.key][0];goal.z+=keys[e.key][1];lastInput=lastTime;e.preventDefault();}});

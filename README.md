@@ -15,7 +15,7 @@ Port 3000, bound to 0.0.0.0. `npm run build` creates `dist/` for static hosting.
 
 ## Play
 
-Enter a name. Your figure walks to the river and sits down. “Thử cá cắn câu” starts a fishing cycle that can succeed, miss or break its line; “Thử quà tặng” awards 350 ranking points without fishingXP. The room keeps its existing full-roll cadence every 7 game seconds plus fair small-only rolls; individual bots take turns. The top 3 players with at least 1,000 points occupy the upper river. Rank changes move figures along the stairs to their new seats. Room settings adjust the score threshold and 1–6 upper seats. LocalStorage preserves your session. Maximum 60 anglers.
+Enter a name. Your figure walks to a fixed riverbank position and fishes standing. “Thử cá cắn câu” uses the existing fishing outcome rules; “Thử quà tặng” awards 350 ranking points without fishingXP. The room keeps its existing full-roll cadence every 7 game seconds plus fair small-only rolls; individual bots take turns. By default, the Top 8 players with at least 1,000 points qualify for the upper river, with four positions on each bank. Positions remain stable within each area. Transfers wait for the current fishing cycle and use reserved destinations, rear paths and stairs. Room settings adjust the score threshold and 1–8 active upper positions. LocalStorage preserves your session, equipment, progress and seat IDs. Maximum 60 anglers.
 
 The fish notebook tracks your discoveries. Sound, zoom, drag-to-look, interface-free stream view and responsive layouts are included. Press Escape to leave stream view.
 
@@ -129,3 +129,9 @@ Large-fish fights now share one deterministic motion track: fish running outward
 ## Huyết Ảnh appearance set
 
 Equipment now includes the optional silver-haired, red-eyed hooded **Huyết Ảnh** and skull/crescent **Liêm Huyết Nguyệt** with deterministic red lightning. Select a player or add a demo from **Trang bị → Bộ Huyết Ảnh**. The scythe uses the equipped rod tier's existing stats; cosmetics persist and wait until a cycle ends before changing. See [REAPER_SET_REPORT.md](REAPER_SET_REPORT.md) for implementation, images and validation.
+
+## Stage 3: eight upper-waterfall bays
+
+The upper river now has eight fixed fishing bays (four per bank), expanded paper land/water, timber platforms, open stair wells, rear walks/bridge, waiting alcoves, flowers and lanterns. Room capacity stays 60. Rank grants upper-river eligibility; `SeatManager` preserves stable seat IDs, reserves destinations, waits through active fishing cycles, and routes actors through the built stairs without teleporting. Settings allow 1–8 active upper bays. Old default-three saves migrate to eight; identifiable custom settings and player progress are preserved.
+
+See [STAGE3_UPPER_DOCK_REPORT.md](STAGE3_UPPER_DOCK_REPORT.md) for geometry, traffic/reservation rules, migration, tests and visual evidence. `npm run test:seating-long` runs the 60-player score-churn simulation; `npm run test:browser` runs the browser regression suite on production port 3002 plus the asset studios on port 3003.

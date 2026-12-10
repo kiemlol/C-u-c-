@@ -1,0 +1,40 @@
+{
+  "renderer": "Headless Chromium / SwiftShader, Cloud CPU; not a phone FPS benchmark. Same downstream camera subject; original map supports six upper seats, new map eight.",
+  "results": [
+    {
+      "label": "before",
+      "players": 60,
+      "slots": 6,
+      "buildMs": 7570,
+      "meshes": 4180,
+      "uniqueGeometries": 1353,
+      "uniqueMaterials": 3303,
+      "sharedGeometryFraction": 0.6763157894736842,
+      "upper": 6,
+      "wallSeconds": 6.394099999998885,
+      "frames": 6,
+      "fps": 0.9383650552855047,
+      "medianFrameMs": 1100,
+      "p95FrameMs": 1816.6000000000058,
+      "activeCycles": 60
+    },
+    {
+      "label": "after",
+      "players": 60,
+      "slots": 8,
+      "buildMs": 27619,
+      "meshes": 4220,
+      "uniqueGeometries": 1316,
+      "uniqueMaterials": 3192,
+      "sharedGeometryFraction": 0.6881516587677725,
+      "upper": 8,
+      "wallSeconds": 7.385500000000371,
+      "frames": 8,
+      "fps": 1.0832035745717417,
+      "medianFrameMs": 1000,
+      "p95FrameMs": 1600,
+      "activeCycles": 60
+    }
+  ],
+  "errors": []
+}
