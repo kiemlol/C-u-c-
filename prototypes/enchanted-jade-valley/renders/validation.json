@@ -1,0 +1,27 @@
+{
+  "errors": [],
+  "stats": {
+    "sheets": 4489,
+    "materials": 257,
+    "drawCalls": 3300,
+    "triangles": 2299416
+  },
+  "geometry": {
+    "meshes": 897,
+    "nonFinite": 0
+  },
+  "views": 5,
+  "portrait": [
+    1080,
+    1920
+  ],
+  "landscape": [
+    1920,
+    1080
+  ],
+  "cameraMatch": {
+    "pitch": 48,
+    "shortSideFov": 28
+  },
+  "runtimePerformanceMeasured": false
+}
