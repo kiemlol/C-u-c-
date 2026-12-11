@@ -1,0 +1,498 @@
+{
+  "phase": "after",
+  "metrics": {
+    "sheets": 5284,
+    "materials": 263,
+    "drawCalls": 3156,
+    "triangles": 2613680,
+    "meshes": 894,
+    "geometries": 894,
+    "usedMaterials": 263,
+    "shoreMeshes": 22,
+    "nonFinite": 0,
+    "invalidIndices": 0,
+    "degenerateShoreTriangles": 0,
+    "frontageVertices": 0,
+    "shoreGeometryMaxZ": -17.308942794799805,
+    "gorgeSignatures": [
+      "00ee6fd9dc2d3ea3d1b16020ca96394a505de68343c5254b2dcc8d6a78b3b8fe",
+      "020b7807ec3eea65ff907afa57b0b2c7d5698dad9ac6deba6696690edc5d374f",
+      "02510b5870be56543e51b08ae58872dcd40978c11be98ad397ac1d27b0250858",
+      "031496f8ef2758a31df75b47963578afaf9d2544af353e88ecb33cef917b7974",
+      "07ed55f13b0749114e7d5d41845c6cbfdf356af7b6650958dbb9d2c83270cf29",
+      "0ad4816849d137055dee8c0864db61680d569f4c6a11d24f06d5603bb124fdce",
+      "10199c2344c3c8eac285383bdb79897984d12b3bd63c6b5c173a7711e41133d5",
+      "14c031d0f172068ce54260196b00970fcc17f9e93af8ab336c22b1012ebca5b9",
+      "167808c11f1b218cc7d660ca9a03d140548584a1262986ede45d9c91b1a6abaf",
+      "18529ebb775bedacdb0d8637137a08511b898fca007f50398cfc13aaab68816a",
+      "1b5b0afb22a38e5bed716be3e5e36b6da59bac4d67fb106d6fcbcf99887bb419",
+      "1d5999c16c545cf780e6bab8d2caf04ff4ef9f5ab889ab55b1aa9293642b68b4",
+      "1d716a6f935865d4cc5c7b394a00849c084c012207e940e6e6b73494609ef033",
+      "1d84dce34debdbc1eea5e0c2ed46ce1bb9749b15cdb328da3b2e826cbdd27a54",
+      "1fba689e7ab00809518d3b2f446046bbe01385b6e80e29aaaa5b93205c2b462f",
+      "20754ba95def3b543533ca0edfa62f695aa479610f546f0b382fc46e1c7cbdd8",
+      "24948ddf2f1e88164f7f86c6f28a0b2562a3081e547550f0c71995f42a98d9de",
+      "2b7ffea6547cd1836edabd8c9fadb95f4a2886ebb2dd8bbdc6400a21bf0a70d1",
+      "2c36736827cc22384466a3d77fecc7e2805b86175bf5d6b25d93ef3ccb38b754",
+      "2ec7acba5c681d15dd0de0173d4a2410ac7a73f4367f822f5b8be69ff448955d",
+      "332c55384951a78b96eedb78649398b6d7038785b98a51078aaeafed26d4b2d8",
+      "34c5e64c30fcf307918f43f4403be466d0a9b997d1da8a5984860b5a34e854d6",
+      "379d4473f863ed20076650c6eee4d9a68915e53c8818f0515b5e49847b195131",
+      "3b405ce80e1387b6a2b142c4df4ec9f52a9479b385f3f0bf3f7f8d306d02945d",
+      "3fad7dbcb8f25961223541838c7b4071c4332afc2692128499d3a092bb26c690",
+      "447a34b6eeae38079359f57fa9eaf6d5364045d3026caf09ec562a5d05d0348a",
+      "5341024d8e80ef94a11befdb0968cc74439c48ed8de755b2a30eae7257eaf69b",
+      "5616cba78b42b315484b0f46625b0f511879b15b3de3ad81c15894a66efe16fa",
+      "5804a2f073af351da90c7d216efd03bcf451e9e0d7d36c8e47625fcaf4fdbe10",
+      "66c3893840bc3d37ecfeec8cce4037221ac8f04e27161548deeccdfe9970a0e0",
+      "68f90d4701fc2e8ee2142ef3f0f4ef9d938958e194ccb6d23f922c96b1e62cbf",
+      "6a094a057a3608227c74f8c44d8fd6aba02781deb3f8cbb71dcb4e9493aad4e0",
+      "6c114a9a4acdf96e1cce5d72917d9b96ff37053c82f7dd0784078bf6054e2801",
+      "6e6f134c4e740b9259781c2ee382b5578820fb728611fb3408139a0bbee668c5",
+      "711d0df281d0c965fdc4362f7c8914466ec8fd11e27b2350f8694cdfa46a0817",
+      "728967ed27c61493ece4bdca5d796a0768f659fd3051e3c55a6902ea1dbbe5f7",
+      "732d9c9b0ab368b47569d89e1163c93f027b094f8cbd855546a9c33a5b91d0aa",
+      "733b873323fb7f191a962355bb7d87a977d15f11a7f27237b42ff6c11b80275b",
+      "744f77f23bd1d2c84192e3a6728f6a59810eab15fed6f3f8f0eecf71b63bce2d",
+      "77998e8c19044a78605bd2012e5f040200ec3ce99d7e961ee9d51b5a12ad9f77",
+      "7d71bab6952b6903054ac7f0b3c233b43126b796dd929a58d2e03c907b33384c",
+      "7f3cb650ba141fc932a89dcaa47cfbd866fd887ea0860f80c0695167e0155682",
+      "81361f576598d1f5a3d9aa7255db60f6db3f304371ec5432bc64174822ed343a",
+      "85419baa763ba75397bb19db0d6e7b5c077143e2ecad1c36383276d71d87622d",
+      "8bf3d40c18be487a432c79bae91cdf4f0e1c5511b27b190bdd64c2f8420b8731",
+      "91cb4c21671ce1ca51bd3c7c85c7e36d7a48a0d968801464b0d19a8cc68e212e",
+      "a232156e68fa8e80c818d006876ef30d5690b16d2d3066a0428ef2f4f0f5c149",
+      "a2323b9edde975ac043fda9dfcdfbd69710b0dc2e0d8f95fc3728596ea3bb98d",
+      "a2404f021039f207deeeebfd073d59a4cb0d529c7dd36d7b1b8ae8f5c02c6ebc",
+      "a287aa4f55c6e7bc95d4c182f0bfa9b4cf6b61be10e1e48f4f9bf464f04783a4",
+      "a2d496a2bd81abd572e827b799d992df3983a93aee483dfe5c080e4706821e54",
+      "a3e058b761e8cd60046f46e7aadb506ab31407dd643e3519f5368b3491926028",
+      "a8ce9c26fed920d2476d42c61c2856c63343216f2b24feac782e7dd802c41f9e",
+      "ad7190574491d835f2bf4468bc8f15c4127a203fc1b2bb24411239932907729e",
+      "ae4b52f1fe598188f92ae13022154fd2a9ced3bb35821329428d42eaacbd4aa4",
+      "ae9ef8224f9e5753150e5ceb243f0891d00040694d6096b55c245bd00ea2b1d1",
+      "b70ea883216815772e84fc07d676c26dfea51d22b9e41e5fc39da8c8e10ef85e",
+      "b82a4eed5c74602fcaeec736f480586e1c6d2b9dc9d90343648f39aecc397a66",
+      "bbf1b93a7db2a90085f70fd2a97583d4d678fd11a677a83b01c908faf56ae84b",
+      "c23546268d32c68673c23b649406bb0a9dfba2397f169beb69d2cae2465fe0ba",
+      "c394445d3b3d630ea772a21eb21787a5ded7991b40d105c42c75ca92a3375260",
+      "c9d137f83b25d0977b2e8e058890b9ed41b57f6a888923ae077359b23b951432",
+      "ca96ec62995a39922f90ccbd999f724b1bcb10a636be4f88be8b62ca9a064dce",
+      "cbb37ec043ae59cdbdd0d67aac4f751214a08d17802498469314141a89938713",
+      "cdf70a4e3286823d919f9f4bc15868684d00d56e5eca378f903614e3d5e3d932",
+      "d04ed65eb24fd950fb14e49fad276b97bad6148c37205003ceea36e03e2d9cf9",
+      "d5c50b2857601d2d88811cf96071be98c0989906b8f5782d3ac51c30755e4d51",
+      "da7b70f1950bca0e9d2a9613b24145cb47703b364014936b5309ed5063752a64",
+      "ddf9cb71add340dc51ea2427f49eaa5b4b56caf254148d9758b464ab1f18ccd2",
+      "de7c3c09208962d49d2b99a4badf78381650da7da234ff0388e3ab19acbb1e8c",
+      "df32bc730ab8adbf14fd35181dbe061ecf97fefadbef3ca4a4cd5e6fb7b47459",
+      "eb6ba6367b00ae97910a48c550147db61939d229a27de86aaa2e785648a4d3ef",
+      "ebd57b76f95987b44f4787ade1f400da2e72b2ff0b66aa00884134a16d0ae9f1",
+      "f001cd055ac5d531b3da1867314dd3405e31b250d8541a42bfe05d3ef358fad2",
+      "f1473cb034bc6ec5a765604f55e552279fcd121efb5aa7f872fd8d51106d3de5",
+      "f6669a4c1c9ff36df3c9a537dfa26b2dee54d27b3716f3d38d3e4d47103d28e1",
+      "f8e730d614d3b0930aa17f8d040cd86413e52efb1e0398c76ff4e4921d2beb06",
+      "fa39d4e6aa72a150737246efd959f78a509d5dbfe1f2f3636ec219d9faa5bf7a"
+    ]
+  },
+  "clearings": [
+    {
+      "position": [
+        -14.355032052588891,
+        9.37375668059217,
+        -20.165315480078814
+      ],
+      "radius": 1.05,
+      "bankWidth": 4.05877052779944,
+      "lookAt": [
+        -12.149925425691993,
+        9.125,
+        -19.771482058420133
+      ],
+      "samplesOnLand": true,
+      "clearOfObstacles": true,
+      "heightRange": [
+        9.29540456309526,
+        9.358773483151985
+      ],
+      "blockers": []
+    },
+    {
+      "position": [
+        -12.457894796700703,
+        9.369175058679192,
+        -23.004859183498727
+      ],
+      "radius": 1.05,
+      "bankWidth": 4.814035703647663,
+      "lookAt": [
+        -11.101679575660546,
+        9.125,
+        -22.012522696071372
+      ],
+      "samplesOnLand": true,
+      "clearOfObstacles": true,
+      "heightRange": [
+        9.283063402095678,
+        9.367871667824929
+      ],
+      "blockers": []
+    },
+    {
+      "position": [
+        -11.299248335950745,
+        9.366568235605673,
+        -25.083855437158032
+      ],
+      "radius": 1.05,
+      "bankWidth": 5.30161152658251,
+      "lookAt": [
+        -9.661547310039007,
+        9.125,
+        -24.25275663204652
+      ],
+      "samplesOnLand": true,
+      "clearOfObstacles": true,
+      "heightRange": [
+        9.284551873746338,
+        9.366268487002621
+      ],
+      "blockers": []
+    },
+    {
+      "position": [
+        -3.8476003608562035,
+        9.326616627060401,
+        -32.274035445443545
+      ],
+      "radius": 1.05,
+      "bankWidth": 5.213079089659487,
+      "lookAt": [
+        -3.44791327410475,
+        9.125,
+        -30.510577381510572
+      ],
+      "samplesOnLand": true,
+      "clearOfObstacles": true,
+      "heightRange": [
+        9.260667247798288,
+        9.321007449805577
+      ],
+      "blockers": []
+    },
+    {
+      "position": [
+        3.9149928289262785,
+        9.347718018101755,
+        -32.10975649129536
+      ],
+      "radius": 1.05,
+      "bankWidth": 4.677905930406571,
+      "lookAt": [
+        3.565470776817082,
+        9.125,
+        -30.510577381510572
+      ],
+      "samplesOnLand": true,
+      "clearOfObstacles": true,
+      "heightRange": [
+        9.279900529204156,
+        9.341173684442197
+      ],
+      "blockers": []
+    },
+    {
+      "position": [
+        9.540532190586976,
+        9.368645827076515,
+        -29.186202354757643
+      ],
+      "radius": 1.05,
+      "bankWidth": 5.580983685287788,
+      "lookAt": [
+        7.908970447034108,
+        9.125,
+        -28.162896919381463
+      ],
+      "samplesOnLand": true,
+      "clearOfObstacles": true,
+      "heightRange": [
+        9.285919406778412,
+        9.363195717946581
+      ],
+      "blockers": []
+    },
+    {
+      "position": [
+        11.302043699556519,
+        9.358529556817144,
+        -25.333755351138183
+      ],
+      "radius": 1.05,
+      "bankWidth": 5.45272244525964,
+      "lookAt": [
+        9.757964315626614,
+        9.125,
+        -24.252756632046513
+      ],
+      "samplesOnLand": true,
+      "clearOfObstacles": true,
+      "heightRange": [
+        9.283237004399403,
+        9.355248290908442
+      ],
+      "blockers": []
+    },
+    {
+      "position": [
+        13.858041557955948,
+        9.33088768204706,
+        -19.841975236239435
+      ],
+      "radius": 1.05,
+      "bankWidth": 3.855274638754843,
+      "lookAt": [
+        12.269604995835529,
+        9.125,
+        -19.771482058420133
+      ],
+      "samplesOnLand": true,
+      "clearOfObstacles": true,
+      "heightRange": [
+        9.265261704470412,
+        9.323448766266509
+      ],
+      "blockers": []
+    }
+  ],
+  "errors": [],
+  "cameras": {
+    "overview": {
+      "target": [
+        0,
+        8,
+        -5
+      ],
+      "distance": 94,
+      "pitch": 49,
+      "yaw": 0
+    },
+    "falls": {
+      "target": [
+        0,
+        8,
+        -10
+      ],
+      "distance": 46,
+      "pitch": 49,
+      "yaw": -9
+    },
+    "botanical": {
+      "target": [
+        -11,
+        6.5,
+        21
+      ],
+      "distance": 29,
+      "pitch": 49,
+      "yaw": 12
+    },
+    "craft": {
+      "target": [
+        7,
+        8,
+        -9
+      ],
+      "distance": 26,
+      "pitch": 49,
+      "yaw": -27
+    },
+    "game": {
+      "target": [
+        0,
+        3.5,
+        13
+      ],
+      "distance": 70,
+      "pitch": 48,
+      "yaw": 0
+    },
+    "oblique": {
+      "target": [
+        0,
+        7,
+        -10
+      ],
+      "distance": 57,
+      "pitch": 37,
+      "yaw": 32
+    },
+    "reference": {
+      "target": [
+        0,
+        5,
+        -10
+      ],
+      "distance": 45,
+      "pitch": 23,
+      "yaw": 0
+    },
+    "shore": {
+      "target": [
+        0,
+        9,
+        -23
+      ],
+      "distance": 58,
+      "pitch": 57,
+      "yaw": 0
+    },
+    "fishing": {
+      "target": [
+        -11.5,
+        9,
+        -21
+      ],
+      "distance": 31,
+      "pitch": 50,
+      "yaw": -32
+    }
+  },
+  "shore": {
+    "waterLevel": 9.125,
+    "landLevel": 9.23,
+    "frontageReservedFromZ": -17,
+    "bankStartAngle": 2.5915926535897933,
+    "bankEndAngle": 6.833185307179586,
+    "treeSites": [
+      [
+        -13.306233931032406,
+        9.333787364678575,
+        -27.55933598749111,
+        0.65
+      ],
+      [
+        13.391886560121915,
+        9.337922043633222,
+        -28.096610272282543,
+        0.6
+      ]
+    ],
+    "fishingClearings": [
+      {
+        "position": [
+          -14.355032052588891,
+          9.37375668059217,
+          -20.165315480078814
+        ],
+        "radius": 1.05,
+        "bankWidth": 4.05877052779944,
+        "lookAt": [
+          -12.149925425691993,
+          9.125,
+          -19.771482058420133
+        ]
+      },
+      {
+        "position": [
+          -12.457894796700703,
+          9.369175058679192,
+          -23.004859183498727
+        ],
+        "radius": 1.05,
+        "bankWidth": 4.814035703647663,
+        "lookAt": [
+          -11.101679575660546,
+          9.125,
+          -22.012522696071372
+        ]
+      },
+      {
+        "position": [
+          -11.299248335950745,
+          9.366568235605673,
+          -25.083855437158032
+        ],
+        "radius": 1.05,
+        "bankWidth": 5.30161152658251,
+        "lookAt": [
+          -9.661547310039007,
+          9.125,
+          -24.25275663204652
+        ]
+      },
+      {
+        "position": [
+          -3.8476003608562035,
+          9.326616627060401,
+          -32.274035445443545
+        ],
+        "radius": 1.05,
+        "bankWidth": 5.213079089659487,
+        "lookAt": [
+          -3.44791327410475,
+          9.125,
+          -30.510577381510572
+        ]
+      },
+      {
+        "position": [
+          3.9149928289262785,
+          9.347718018101755,
+          -32.10975649129536
+        ],
+        "radius": 1.05,
+        "bankWidth": 4.677905930406571,
+        "lookAt": [
+          3.565470776817082,
+          9.125,
+          -30.510577381510572
+        ]
+      },
+      {
+        "position": [
+          9.540532190586976,
+          9.368645827076515,
+          -29.186202354757643
+        ],
+        "radius": 1.05,
+        "bankWidth": 5.580983685287788,
+        "lookAt": [
+          7.908970447034108,
+          9.125,
+          -28.162896919381463
+        ]
+      },
+      {
+        "position": [
+          11.302043699556519,
+          9.358529556817144,
+          -25.333755351138183
+        ],
+        "radius": 1.05,
+        "bankWidth": 5.45272244525964,
+        "lookAt": [
+          9.757964315626614,
+          9.125,
+          -24.252756632046513
+        ]
+      },
+      {
+        "position": [
+          13.858041557955948,
+          9.33088768204706,
+          -19.841975236239435
+        ],
+        "radius": 1.05,
+        "bankWidth": 3.855274638754843,
+        "lookAt": [
+          12.269604995835529,
+          9.125,
+          -19.771482058420133
+        ]
+      }
+    ],
+    "removedDegenerateTreeTriangles": 5600
+  },
+  "fpsMeasured": false
+}

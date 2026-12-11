@@ -1,0 +1,44 @@
+[
+  {
+    "metric": "sheets",
+    "rejected_e996b0e": 5284,
+    "corrected": 5284,
+    "change": 0
+  },
+  {
+    "metric": "meshes",
+    "rejected_e996b0e": 894,
+    "corrected": 894,
+    "change": 0
+  },
+  {
+    "metric": "geometries",
+    "rejected_e996b0e": 894,
+    "corrected": 894,
+    "change": 0
+  },
+  {
+    "metric": "usedMaterials",
+    "rejected_e996b0e": 263,
+    "corrected": 263,
+    "change": 0
+  },
+  {
+    "metric": "drawCalls",
+    "rejected_e996b0e": 3156,
+    "corrected": 3156,
+    "change": 0
+  },
+  {
+    "metric": "triangles",
+    "rejected_e996b0e": 2613680,
+    "corrected": 2613680,
+    "change": 0
+  },
+  {
+    "metric": "shoreMeshes",
+    "rejected_e996b0e": 22,
+    "corrected": 22,
+    "change": 0
+  }
+]

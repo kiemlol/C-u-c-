@@ -1,0 +1,19 @@
+{
+  "baselineCommit": "e9626a6786b6f037d42f4a8109a346a186412869",
+  "originalSceneSourceRestoredApartFromShoreAdditions": true,
+  "frontageEmptyOfNewLand": true,
+  "shoreGeometryMaxZ": -17.308942794799805,
+  "oldWaterAndCliffModuleUnchanged": true,
+  "vendorUnchanged": true,
+  "waterLakeCliffMeshesUnchanged": 78,
+  "camerasAndLightSourceUnchanged": true,
+  "noPageErrors": true,
+  "finiteGeometry": true,
+  "invalidIndices": 0,
+  "degenerateTriangles": 0,
+  "clearingsChecked": 8,
+  "samplesPerClearing": 13,
+  "clearingDiameter": 2.1,
+  "maxHeightVariation": 0.08480826572925082,
+  "fpsMeasured": false
+}

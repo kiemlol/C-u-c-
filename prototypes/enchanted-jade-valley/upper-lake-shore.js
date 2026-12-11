@@ -1,17 +1,19 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-// A broad C-shaped bank, following the existing lake exactly. No water, gorge,
-// camera or old terrain geometry is modified. The opening stays over the falls.
+// Rear-only bank: start behind the two outer cliff shoulders and wrap around
+// the back of the lake. Keep the entire original lake/cliff frontage empty.
 export function buildUpperLakeShore({root,sheet,V}){
  root.updateMatrixWorld(true);
- const first=root.children.length,inherited=root.children.filter(m=>m.isMesh),ray=new THREE.Raycaster(),start=Math.PI*.5+.34,end=Math.PI*2.5-.34;
+ const first=root.children.length,inherited=root.children.filter(m=>m.isMesh),ray=new THREE.Raycaster(),start=Math.PI-.55,end=Math.PI*2+.55;
  const mix=THREE.MathUtils.lerp,gauss=(t,c,s)=>Math.exp(-(((t-c)/s)**2));
  function waterEdge(t){const a=mix(start,end,t),z=Math.sin(a)*8.9,x=Math.cos(a)*11.3*(1+.035*Math.sin(a*5+.5));return V(x*(1+.10*Math.sin(z*.45)),9.23,z-22);}
- function bank(t){const p=waterEdge(t),a=waterEdge(Math.max(0,t-.0002)),b=waterEdge(Math.min(1,t+.0002)),n=V(b.z-a.z,0,a.x-b.x).normalize(),
-  width=2.8+2.1*Math.sin(t*Math.PI)**.55+1.10*gauss(t,.22,.13)+1.20*gauss(t,.77,.12)+.28*Math.sin(t*19)*Math.sin(t*Math.PI);
+ function bank(t){const p=waterEdge(t),a=waterEdge(Math.max(0,t-.0002)),b=waterEdge(Math.min(1,t+.0002)),n=V(b.z-a.z,0,a.x-b.x).normalize();
+  // Turn both terminal cross-sections toward the rear, not onto the rock caps.
+  const turn=gauss(t,0,.10)+gauss(t,1,.10);n.z-=turn*(Math.max(0,n.z)+.16);n.normalize();
+  const width=2.8+2.1*Math.sin(t*Math.PI)**.55+1.10*gauss(t,.22,.13)+1.20*gauss(t,.77,.12)+.28*Math.sin(t*19)*Math.sin(t*Math.PI);
   return {p,n,width};}
- function surface(t,v){const {p,n,width}=bank(t);p.addScaledVector(n,.14+v*width);p.y=9.23+.030*Math.sin(t*11)*Math.sin(v*Math.PI)**2+.025*v+.22*(gauss(t,0,.060)+gauss(t,1,.060));return p;}
+ function surface(t,v){const {p,n,width}=bank(t);p.addScaledVector(n,.14+v*width);p.y=9.23+.030*Math.sin(t*11)*Math.sin(v*Math.PI)**2+.025*v;return p;}
  // Cache the contact with inherited terrain before adding the new bank.
  const feet=[];for(let i=0;i<=112;i++){const t=i/112,{p,n,width}=bank(t),foot=p.clone().addScaledVector(n,width+1.6+.30*Math.sin(t*13));ray.set(V(foot.x,55,foot.z),V(0,-1,0));const hits=ray.intersectObjects(inherited,false);foot.y=Math.min(8.1,(hits[0]?.point.y??1.3)-.045);feet.push(foot);}
  function foot(t){const q=t*112,i=Math.min(111,Math.floor(q));return feet[i].clone().lerp(feet[i+1],q-i);}
@@ -34,8 +36,8 @@ export function buildUpperLakeShore({root,sheet,V}){
  },112,4,colors[i],.065);
  const pieces=root.children.slice(first);for(const m of pieces){m.name='upper-lake-shore-land';m.userData.upperLakeShore=true;m.userData.shoreSurface=true;}
  const treeSites=[surface(.25,.82),surface(.75,.83)].map((p,i)=>[p.x,p.y+.08,p.z,i?.60:.65]);
- const fishingClearings=[.07,.19,.31,.43,.57,.69,.81,.93].map(t=>{const {width}=bank(t),p=surface(t,Math.max(.32,1.45/width));return {position:[p.x,p.y+.11,p.z],radius:1.05,bankWidth:width,lookAt:[waterEdge(t).x,9.125,waterEdge(t).z]};});
- const metadata={waterLevel:9.125,landLevel:9.23,spillwayOpeningHalfAngle:.34,treeSites,fishingClearings};
+ const fishingClearings=[.07,.13,.19,.43,.57,.69,.81,.93].map((t,i)=>{const {width}=bank(t),p=surface(t,Math.max(.32,1.45/width)+(i===0?.65/width:0));return {position:[p.x,p.y+.11,p.z],radius:1.05,bankWidth:width,lookAt:[waterEdge(t).x,9.125,waterEdge(t).z]};});
+ const metadata={waterLevel:9.125,landLevel:9.23,frontageReservedFromZ:-17.0,bankStartAngle:start,bankEndAngle:end,treeSites,fishingClearings};
  root.userData.upperLakeShore=metadata;
  return metadata;
 }

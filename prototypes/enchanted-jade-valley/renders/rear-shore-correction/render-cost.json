@@ -1,0 +1,44 @@
+[
+  {
+    "metric": "sheets",
+    "before": 4780,
+    "after": 5284,
+    "change": 504
+  },
+  {
+    "metric": "meshes",
+    "before": 872,
+    "after": 894,
+    "change": 22
+  },
+  {
+    "metric": "geometries",
+    "before": 872,
+    "after": 894,
+    "change": 22
+  },
+  {
+    "metric": "usedMaterials",
+    "before": 243,
+    "after": 263,
+    "change": 20
+  },
+  {
+    "metric": "drawCalls",
+    "before": 3092,
+    "after": 3156,
+    "change": 64
+  },
+  {
+    "metric": "triangles",
+    "before": 2374080,
+    "after": 2613680,
+    "change": 239600
+  },
+  {
+    "metric": "shoreMeshes",
+    "before": 0,
+    "after": 22,
+    "change": 22
+  }
+]

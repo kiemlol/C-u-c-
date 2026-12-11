@@ -1,0 +1,14 @@
+{
+  "reference": {
+    "originalCliffInteriorPixels": 578567,
+    "lostCliffPixels": 0,
+    "changedOriginalCliffPixels": 0,
+    "maximumColorDifference": 0
+  },
+  "falls": {
+    "originalCliffInteriorPixels": 471552,
+    "lostCliffPixels": 0,
+    "changedOriginalCliffPixels": 0,
+    "maximumColorDifference": 0
+  }
+}
