@@ -164,69 +164,65 @@ const ranges=[
 for(const [x,z,w,h,color,folds] of ranges)mountain({x,z,w,h,color,folds});
 // Cliff lamellae: scored strips wrapped around the two shoulders of the waterfall.
 function cliff(cx,cz,side){
- const first=root.children.length;
- const colors=['#326675','#467e89','#62959c','#80b3af','#b0c9b8'];
- // Keep the original paper stock and blue-grey inks. The three unequal folded
- // buttresses occupy the old vertical cliff envelope, never the lake surface.
- for(const c of colors){mat(c);mat(dark(c,.70));}
+ const first=root.children.length,colors=['#326675','#467e89','#62959c','#80b3af','#b0c9b8'];
+ for(const color of colors){mat(color);mat(dark(color,.70));}
+ // Paper scarp beneath the EXISTING lake lip (water y=9.07). The broad tops
+ // stay below its lowest visible rim, instead of becoming peaks above the lake.
  const cores=[
-  {r:-2.55,w:2.65,h:10.95,z:.62,d:1.10,phase:.6},
-  {r:-.05,w:3.70,h:13.70,z:1.30,d:1.15,phase:1.9},
-  {r:3.05,w:2.80,h:12.05,z:.40,d:1.08,phase:3.1}
+  {r:4.88,w:3.55,z:cz+1.15,top:8.47,base:1.02,depth:1.12,lean:.20},
+  {r:8.05,w:3.85,z:cz+.80,top:8.33,base:1.13,depth:1.32,lean:-.12},
+  {r:11.05,w:3.15,z:cz+.50,top:8.28,base:1.32,depth:1.06,lean:.15}
  ];
- function profile(points,u){let i=0;while(i<points.length-2&&u>points[i+1][0])i++;const a=points[i],b=points[i+1];return mix(a[1],b[1],(u-a[0])/(b[0]-a[0]));}
+ function profile(points,t){let i=0;while(i<points.length-2&&t>points[i+1][0])i++;const a=points[i],b=points[i+1];return mix(a[1],b[1],(t-a[0])/(b[0]-a[0]));}
  for(const [i,c] of cores.entries()){
-  const x=cx+side*c.r,w=c.w*(side>0?1.01:1),h=c.h+(side>0?-.12:0),
-   cap=u=>profile([[0,.80],[.18,.94],[.35,.89],[.63,1],[.82,.86],[1,.88]],u),
-   face=(u,v)=>{
-    const flare=.82+.17*Math.sin(v*5.0+c.phase)+.10*Math.sin(v*10.5+c.phase),
-     xx=x+(u-.5)*w*flare+.27*Math.sin(v*2.9+c.phase)+side*(i===1?.26:-.30)*v,
-     yy=1.3+h*v*cap(u),
-     fold=profile([[0,.02],[.28,.70],[.66,1],[1,.14]],u)*c.d,
-     hollow=.50*Math.exp(-(((u-.51)/.19)**2+((v-.43)/.19)**2)),
-     ledgeFold=.10*Math.abs(v-(.24+u*.40));
-    return V(xx,yy,cz+c.z+fold+.16*Math.sin(v*3.6+c.phase)+ledgeFold-hollow);
-   };
-  // Three connected faces meet on deliberate, unequal creases. Their broad
-  // vertical mass and returned sides read as rock, rather than parallel strips.
-  for(const [a,b,col] of [[0,.28,colors[i%3]],[.28,.66,colors[(i+2)%5]],[.66,1,colors[(i+1)%4]]]){
-   sheet((u,v)=>face(mix(a,b,u),v),5,19,col,.10);
+  const face=(u,v)=>{
+   const cut=profile([[0,-.27],[.19,.02],[.61,-.19],[.81,.04],[1,-.30]],u),
+    fold=profile([[0,-.18],[.19,.18],[.77,.0],[1,-.40]],u)*c.depth,
+    x=side*(c.r+(u-.5)*c.w*(.96+.055*Math.sin(v*5.3+i))+c.lean*(v-.5)+.10*Math.sin(v*4.3+i)),
+    y=mix(c.base,c.top+cut,v),
+    z=c.z+fold+2.43*(1-v)+.06*Math.sin(v*5.4+i);
+   return V(x,y,z);
+  };
+  // Each broad plane is a cut thin card, folded at two unequal vertical seams.
+  // One real opening per flank has a recessed backing and folded paper reveals.
+  const opening=i===(side<0?1:0)?[[.35,.23],[.55,.19],[.68,.29],[.64,.43],[.49,.49],[.36,.39]]:null;
+  function faceCard(outline,color,hole=null,offset=0){
+   const shape=new THREE.Shape(outline.map(([u,v])=>new THREE.Vector2(u,v)));
+   if(hole)shape.holes.push(new THREE.Path(hole.map(([u,v])=>new THREE.Vector2(u,v))));
+   const g=new THREE.ExtrudeGeometry(shape,{depth:.075,bevelEnabled:false,curveSegments:1}),a=g.attributes.position;
+   for(let k=0;k<a.count;k++){const u=a.getX(k),v=a.getY(k),t=a.getZ(k),p=face(u,v);a.setXYZ(k,p.x,p.y,p.z+t+offset);}
+   g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();
+   const m=new THREE.Mesh(g,[mat(color),mat(dark(color,.70))]);m.castShadow=m.receiveShadow=true;root.add(m);sheetCount++;return m;
   }
-  for(const u of [0,1])sheet((s,v)=>{
-   const front=face(u,v),back=front.clone();back.z=cz+.18;back.x+=(u===0?.10:-.10);
-   return front.lerp(back,s);
-  },4,16,colors[(i+1)%3],.09);
-  // Folded summit lids close the visible rim; no separate raised hill or tray.
-  sheet((u,v)=>{const p=face(u,1);return V(p.x,p.y+.035,mix(p.z,cz+.18,v));},15,4,colors[(i+1)%3],.075);
-  // Angular fracture laminae follow the parent face, rather than floating
-  // rounded patches. Each has a different cut and diagonal direction.
-  sheet((u,v)=>{const q=.10+u*.79,lo=[.15,.36,.62][i]+u*(i===1?.14:-.08),hi=lo+.15+.07*Math.sin(u*3+i);const p=face(q,mix(lo,hi,v));p.z+=.065+.045*Math.sin(u*Math.PI);return p;},15,5,colors[(i+1)%4],.075);
- }
- // Small local ledges are cut rock strata at different heights. They remain on
- // the steep face and do not turn into contour bands running down the ground.
- const shelves=side<0?
-  [[-.65,3.7,3.05,2.27,.90],[2.6,7.0,2.5,1.55,.82],[-1.65,9.6,2.75,2.04,.85],[.1,13.6,2.35,2.03,.74]]:
-  [[.25,4.1,2.70,2.37,.85],[-2.4,6.9,2.45,1.50,.78],[1.9,10.4,2.55,1.75,.84],[-.25,13.2,2.30,1.96,.74]];
- for(const [j,s] of shelves.entries()){
-  const [r,y,w,z,d]=s;
-  for(let layer=0;layer<3;layer++){
-   const k=1-layer*.055,
-    outline=[[-.52,-.32],[-.27,-.50],[.12,-.38],[.46,-.15],[.50,.07],[.31,.37],[.07,.43],[-.18,.28],[-.43,.23]]
-     .map(([a,b])=>[cx+side*r+a*w*k,-(cz+z+b*d*k)]);
-   const rounded=new THREE.CatmullRomCurve3(outline.map(([x,y])=>V(x,y,0)),true,'catmullrom',.30).getPoints(38).map(p=>[p.x,p.y]);
-   const m=cutout(rounded,colors[(j+layer+2)%5],.065);
-   m.rotation.x=-Math.PI/2;m.position.y=y+layer*.085;
+  for(const [a,b,color] of [[0,.19,colors[(i+1)%3]],[.19,.77,colors[(i+2)%4]],[.77,1,colors[i%3]]]){
+   // Extra vertices on the two tall edges preserve a gently bent sheet, not a
+   // chain of horizontal steps. No large ledge spans neighbouring rock masses.
+   const outline=[[a,0],[b,0],[b,.28],[b,.63],[b,1],[a,1],[a,.68],[a,.31]];
+   faceCard(outline,color,a===.19?opening:null);
+  }
+  const backZ=cz-5.30-(c.r-4.88)*.70;
+  for(const u of [0,1])sheet((s,v)=>{const p=face(u,v);return V(p.x+side*(u===0?.12:-.12)*s,mix(p.y,mix(c.base,6.55,v),s),mix(p.z,backZ,s));},3,12,colors[(i+1)%3],.075);
+  sheet((u,v)=>{const p=face(u,1);return V(p.x,mix(p.y,6.55,v),mix(p.z,backZ,v));},12,3,colors[(i+1)%3],.075);
+  if(opening){
+   faceCard(opening,colors[0],null,-.70);
+   for(let k=0;k<opening.length;k++){
+    const a=opening[k],b=opening[(k+1)%opening.length];
+    sheet((u,v)=>{const p=face(mix(a[0],b[0],u),mix(a[1],b[1],u));p.z+=mix(.075,-.70,v);return p;},3,3,colors[k%2],.055);
+   }
+  }
+  // A short diagonal overlapping lamina; its cast shadow articulates a fracture.
+  if(i!==2)faceCard([[.09,.50],[.40,.44],[.69,.52],[.72,.79],[.58,.86],[.16,.78]],colors[(i+1)%4],null,.14);
+  // Only one small broken ledge on this rock. It never reaches across a flank.
+  if(i!==1){
+   const y=c.base+(c.top-c.base)*(i===0?.31:.66),u=.55,p=face(u,i===0?.31:.66);
+   for(let layer=0;layer<2;layer++){
+    const k=1-layer*.075,pts=[[-.85,-.12],[-.32,-.30],[.45,-.24],[.83,.10],[.30,.43],[-.58,.36]].map(([x,z])=>[p.x+x*k,-(p.z+z*k)]),
+     m=cutout(pts,colors[(i+layer+2)%5],.065);
+    m.rotation.x=-Math.PI/2;m.position.y=y+layer*.085;
+   }
   }
  }
- // Fit only these new cliff pieces to the measured Stage 0 envelope. This
- // preserves the old footprint, vertical limits and front/back projection.
- const pieces=root.children.slice(first),box=new THREE.Box3();
- for(const m of pieces){m.updateMatrix();m.geometry.applyMatrix4(m.matrix);m.position.set(0,0,0);m.rotation.set(0,0,0);m.scale.set(1,1,1);m.updateMatrix();m.geometry.computeBoundingBox();box.union(m.geometry.boundingBox);}
- const target=side<0?{min:[-11.951817512512207,1.2807058095932007,-8.907565116882324],max:[-1.8745932579040527,15.125043869018555,-5.439478397369385]}:{min:[2.264117956161499,1.2803529500961304,-9.40872859954834],max:[12.34101390838623,15.125033378601074,-5.939478397369385]},
-  size=box.getSize(new THREE.Vector3()),scale=target.max.map((n,i)=>(n-target.min[i])/size.getComponent(i)),fit=new THREE.Matrix4().makeScale(...scale);
- fit.setPosition(...target.min.map((n,i)=>n-box.min.getComponent(i)*scale[i]));
- for(const m of pieces){m.geometry.applyMatrix4(fit);m.geometry.computeBoundingBox();m.geometry.computeBoundingSphere();m.name='targeted-cliff-'+(side<0?'west':'east');m.userData.targetedCliff=true;}
-
+ for(const m of root.children.slice(first)){m.name='targeted-cliff-'+(side<0?'west':'east');m.userData.targetedCliff=true;}
 }
 cliff(-7,-9,-1);cliff(7.2,-9.5,1);
 hill(-9,-12,7.3,6.3,8,['#1e6868','#47837a','#7ba58d','#a6c59f'],.4);

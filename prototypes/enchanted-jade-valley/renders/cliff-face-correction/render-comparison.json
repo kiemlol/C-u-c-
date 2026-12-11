@@ -1,0 +1,71 @@
+{
+  "controlsWithoutCliffGeometryAndShadows": {
+    "overview": {
+      "changedPixels": 0,
+      "totalPixels": 2073600,
+      "maxChannelDifference": 0
+    },
+    "falls": {
+      "changedPixels": 0,
+      "totalPixels": 2073600,
+      "maxChannelDifference": 0
+    }
+  },
+  "cliffEnvelopeMatchesStage0WithinWorldUnits": null,
+  "cliffTopsBelowLakeLip": true,
+  "comparisonBaseline": "b25172a",
+  "clearFallCorridorHalfWidthWorldUnits": 3.038506507873535,
+  "renderCost": [
+    {
+      "metric": "sheets",
+      "before": 4519,
+      "after": 4515,
+      "change": -4,
+      "percent": -0.08851515822084766
+    },
+    {
+      "metric": "meshes",
+      "before": 927,
+      "after": 923,
+      "change": -4,
+      "percent": -0.4314994606256728
+    },
+    {
+      "metric": "geometries",
+      "before": 927,
+      "after": 923,
+      "change": -4,
+      "percent": -0.4314994606256728
+    },
+    {
+      "metric": "usedMaterials",
+      "before": 262,
+      "after": 260,
+      "change": -2,
+      "percent": -0.7633587786259555
+    },
+    {
+      "metric": "drawCalls",
+      "before": 3420,
+      "after": 3404,
+      "change": -16,
+      "percent": -0.4678362573099393
+    },
+    {
+      "metric": "triangles",
+      "before": 2304360,
+      "after": 2274168,
+      "change": -30192,
+      "percent": -1.3102119460500994
+    },
+    {
+      "metric": "cliffMeshes",
+      "before": 66,
+      "after": 62,
+      "change": -4,
+      "percent": -6.060606060606055
+    }
+  ],
+  "fpsMeasured": false,
+  "note": "No global batching/optimization. Direct cliff and shadow changes are expected; no-cliff controls isolate the rest of the scene."
+}

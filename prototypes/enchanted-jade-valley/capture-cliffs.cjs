@@ -1,7 +1,7 @@
 const {chromium}=require('@playwright/test');
 const fs=require('node:fs'),path=require('node:path');
 const phase=process.env.PHASE||'after',url=phase==='before'?'http://localhost:3004':'http://localhost:3006';
-const out=`renders/targeted-cliff/${phase}`;fs.mkdirSync(out,{recursive:true});
+const out=`renders/${process.env.CAPTURE_SET||'targeted-cliff'}/${phase}`;fs.mkdirSync(out,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
  const p=await browser.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});p.setDefaultTimeout(180000);
@@ -14,7 +14,7 @@ const out=`renders/targeted-cliff/${phase}`;fs.mkdirSync(out,{recursive:true});
  });
  const metrics=await p.evaluate(async()=>{
   const {scene,renderer}=jadePrototype,cliffs=new Set(cliffMeshes),materials=new Set(),geometries=new Set(),signature=[];
-  scene.updateMatrixWorld(true);let meshes=0,nonFinite=0;
+  scene.updateMatrixWorld(true);let meshes=0,nonFinite=0,invalidCliffIndices=0,degenerateCliffTriangles=0;
   const bounds=[new THREEBox(),new THREEBox()];
   function THREEBox(){this.min=[Infinity,Infinity,Infinity];this.max=[-Infinity,-Infinity,-Infinity];}
   const sha=async parts=>{let size=0;for(const a of parts)size+=a.byteLength;const all=new Uint8Array(size);let at=0;for(const a of parts){all.set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength),at);at+=a.byteLength;}return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',all)),n=>n.toString(16).padStart(2,'0')).join('');};
@@ -22,6 +22,11 @@ const out=`renders/targeted-cliff/${phase}`;fs.mkdirSync(out,{recursive:true});
   for(const o of objects){meshes++;geometries.add(o.geometry);const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>materials.add(m));
    for(const key of ['position','normal'])for(const n of (o.geometry.attributes[key]?.array||[]))if(!Number.isFinite(n))nonFinite++;
    if(cliffs.has(o)){
+    const pos=o.geometry.attributes.position,idx=o.geometry.index,count=idx?idx.count:pos.count;
+    for(let t=0;t<count;t+=3){const ids=[0,1,2].map(k=>idx?idx.getX(t+k):t+k);if(ids.some(n=>n<0||n>=pos.count)){invalidCliffIndices++;continue;}
+     const ps=ids.map(n=>[pos.getX(n),pos.getY(n),pos.getZ(n)]),a=ps[1].map((n,k)=>n-ps[0][k]),b=ps[2].map((n,k)=>n-ps[0][k]),cross=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+     if(cross.reduce((s,n)=>s+n*n,0)<1e-14)degenerateCliffTriangles++;
+    }
     const a=o.geometry.attributes.position,m=o.matrixWorld.elements,b=bounds[o.name.includes('west')?0:o.name.includes('east')?1:(a.getX(0)<0?0:1)];
     for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),q=[m[0]*x+m[4]*y+m[8]*z+m[12],m[1]*x+m[5]*y+m[9]*z+m[13],m[2]*x+m[6]*y+m[10]*z+m[14]];for(let k=0;k<3;k++){b.min[k]=Math.min(b.min[k],q[k]);b.max[k]=Math.max(b.max[k],q[k]);}}
    }else{
@@ -30,7 +35,7 @@ const out=`renders/targeted-cliff/${phase}`;fs.mkdirSync(out,{recursive:true});
     parts.push(new TextEncoder().encode(meta));signature.push(await sha(parts));
    }
   }
-  jadePrototype.setView('overview');return {...jadePrototype.stats(),meshes,geometries:geometries.size,usedMaterials:materials.size,nonFinite,cliffMeshes:cliffs.size,cliffBounds:bounds,nonCliffSignatures:signature.sort()};
+  jadePrototype.setView('overview');return {...jadePrototype.stats(),meshes,geometries:geometries.size,usedMaterials:materials.size,nonFinite,invalidCliffIndices,degenerateCliffTriangles,cliffMeshes:cliffs.size,cliffBounds:bounds,nonCliffSignatures:signature.sort()};
  });
  for(const view of ['overview','falls','craft','oblique','game']){await p.evaluate(v=>jadePrototype.setView(v),view);await p.screenshot({path:path.join(out,view+'-1080x1920.png')});console.log('Rendered '+view);}
  await p.setViewportSize({width:1920,height:1080});
