@@ -12,6 +12,7 @@ No solid low-poly rocks, procedural noise overlay, external images or generated 
 */
 import * as THREE from 'three';
 import { buildReferenceGorge } from './reference-gorge.js';
+import { buildUpperLakeShore, batchUpperLakeShoreTrees } from './upper-lake-shore.js';
 import { paperMaterial, paperTextures, PAPER_LIGHT } from './vendor/lib/paperkit-3d.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -170,6 +171,9 @@ for(const [x,z,w,h,color,folds] of ranges)mountain({x,z,w,h,color,folds});
 // New reference gorge replaces only the old cliff, two local cliff-shoulder
 // contour stacks and the old water curtain/impact rings. It joins the S river.
 buildReferenceGorge({root,sheet,cutout,ribbon,curve,mat,V,countPaper:()=>sheetCount++});
+// UPPER LAKE SHORE LAND BEGIN
+const upperLakeShore=buildUpperLakeShore({root,sheet,V});
+// UPPER LAKE SHORE LAND END
 // Root placement reads the actual prototype sheets; no detached plants over relief.
 root.updateMatrixWorld(true);
 const groundMeshes=root.children.filter(m=>m.isMesh),groundRay=new THREE.Raycaster();
@@ -253,7 +257,7 @@ function fern(x,y,z,s=1,angle=0){
 pine(-16,5.0,4,1.12);pine(16,6,-3,.95);pine(-12,10.2,-18,.72);pine(18,10.8,-19,.8);
 pine(-21,5.3,25,1.45);pine(23,5.8,21,1.1);
 blossomTree(-11,3.9,22,1.25,2);blossomTree(-16,4.7,15,.78,7);blossomTree(12.8,4.0,15,.95,10);
-blossomTree(16.0,4.3,26,.72,14);blossomTree(-9,9.7,-17,.50,20);
+blossomTree(16.0,4.3,26,.72,14);blossomTree(-11.0,9.7,-17,.50,20);
 for(const [x,y,z,s] of [[-8,2,29,1.3],[-10,2,26,.9],[12,2.1,7,1.2],[13,2.6,10,.8],[-11,3,6,1.1],[18,4,31,1.1],[-17,5,20,.8]])fern(x,y,z,s);
 // Iris clusters: long pleated leaves and three hanging petals.
 for(let k=0;k<7;k++){
@@ -290,6 +294,12 @@ for(let i=0;i<7;i++){
  for(const side of [-1,1])sheet((u,v)=>V(x+side*u*s*1.7,y+Math.sin(u*Math.PI)*s*.55+(v-.5)*s*.25,z+(v-.5)*s*.7+u*s*.3),8,2,'#f1f2df',.025);
 }
 flush();
+// UPPER LAKE SHORE TREES BEGIN
+const shoreTreeStart=root.children.length;
+for(const [x,y,z,s] of upperLakeShore.treeSites)pine(x,y,z,s);
+flush();
+batchUpperLakeShoreTrees(root,root.children.slice(shoreTreeStart));
+// UPPER LAKE SHORE TREES END
 // No global sepia post-process. The neutral matte material and physical relief do the work.
 const camera=new THREE.PerspectiveCamera(48,1,.1,350);
 const views={
