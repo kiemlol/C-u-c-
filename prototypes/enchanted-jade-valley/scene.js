@@ -11,6 +11,7 @@ contour-cut bank laminations, rolled waterfall strips, botanical folded leaves/p
 No solid low-poly rocks, procedural noise overlay, external images or generated art.
 */
 import * as THREE from 'three';
+import { buildReferenceGorge } from './reference-gorge.js';
 import { paperMaterial, paperTextures, PAPER_LIGHT } from './vendor/lib/paperkit-3d.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -95,16 +96,21 @@ for(const side of [-1,1])sheet((u,v)=>{
  return V(xx,.1+v*1.3+Math.sin(v*Math.PI)*relief,z);
 },160,14,side<0?'#52876d':'#437b69',.11);
 // Recessed jade water and a pale cut-paper shoreline. No flat land expanse.
-ribbon(river,u=>9.8+2*Math.sin(u*6), '#d5eee1',{thickness:.16});
-ribbon(riverCurve(.65),u=>8.8+1.7*Math.sin(u*6),'#24979e',{thickness:.09});
+const riverBegin=root.children.length;
+ribbon(river,u=>9.8+2*Math.sin(u*6),'#b9d8cc',{thickness:.16});
+ribbon(riverCurve(.65),u=>8.8+1.7*Math.sin(u*6),'#489fb5',{thickness:.09,edge:false});
+// Keep the original contact relief for the river plants, in one blue paper ink.
 for(let layer=0;layer<3;layer++){
  const p=riverCurve(.72+layer*.035,layer*.15);
- ribbon(p,u=>(6.7-layer*1.78)*(1+.15*Math.sin(u*6)),['#48bebc','#65d0c5','#38b3b5'][layer],{thickness:.04});
+ ribbon(p,u=>(6.7-layer*1.78)*(1+.15*Math.sin(u*6)),'#489fb5',{thickness:.04,edge:false});
 }
-for(let line=0;line<3;line++){
- const path=new THREE.CatmullRomCurve3(Array.from({length:80},(_,i)=>{const u=i/79,p=river.getPoint(u),t=river.getTangent(u);p.y=.88;return p.addScaledVector(V(-t.z,0,t.x).normalize(),-2.7+line*.32+Math.sin(u*8)*.35);}));
- ribbon(path,.075+line*.025,['#cef0df','#8cdbcf','#e2f2df'][line],{thickness:.025,edge:false});
+// Unequal current ribbons follow the S, rather than three concentric colour bands.
+for(let i=0;i<7;i++){
+ const a=.02+(i%3)*.055,b=.94-(i%2)*.08,
+  path=curve(Array.from({length:90},(_,j)=>{const u=mix(a,b,j/89),p=river.getPoint(u),t=river.getTangent(u);p.y=.77+(i%3)*.025;return p.addScaledVector(V(-t.z,0,t.x).normalize(),(i-3)*.78+Math.sin(u*8+i)*.28);}));
+ ribbon(path,u=>(.045+(i%3)*.035)*Math.sin(Math.PI*(u*.9+.05))**.5,['#a8dce0','#d6eeeb','#76c6d0'][i%3],{thickness:.022,edge:false});
 }
+for(const m of root.children.slice(riverBegin))m.userData.referenceGorge=true;
 // Banks: each complete cut contour sits at its own height and follows the S.
 for(const side of [-1,1])for(let l=0;l<7;l++){
  const pts=[],n=110;
@@ -134,18 +140,16 @@ hill(18,9,10,13,4.3,['#1d6b62','#397d67','#6c996b','#a3be7d'],1.5);
 hill(-18,-3,10,10,5.6,['#1f6b65','#477f6e','#6d9a7a','#9ebc88'],2.1);
 hill(17,33,9,9,2.9,['#39745d','#68985f','#a6be76','#c8d895'],.4);
 // High lake: an actual raised nest of scalloped paper shelves between the cliffs.
+const lakeBegin=root.children.length;
 for(let l=0;l<8;l++){
  const pts=ellipsePoints(13.8-l*.28,10.3-l*.18,100,l*.2).map(([x,z])=>[x*(1+.10*Math.sin(z*.45)),-z+23]);
- horizontal(pts,6.7+l*.27,['#285f69','#36757b','#588d89','#78aba1','#99c4ae','#bdd8ba','#d6e7c7','#e7efda'][l],.12);
+ horizontal(pts,6.7+l*.27,['#716e6c','#817d75','#96918a','#a59c8c','#b0a393','#b9aa94','#c0b39c','#a5ac83'][l],.12);
 }
 for(let l=0;l<3;l++){
  const pts=ellipsePoints(11.3-l*.23,8.9-l*.17,100,.5).map(([x,z])=>[x*(1+.10*Math.sin(z*.45)),-z+22]);
- horizontal(pts,9.0+l*.035,['#cee9d3','#3eafb2','#20939e'][l],.055);
+ horizontal(pts,9.0+l*.035,['#a7b897','#63b4c3','#4da6bf'][l],.055);
 }
-for(let k=0;k<3;k++){
- const p=curve(Array.from({length:35},(_,j)=>{const a=.14+j/34*Math.PI*(.78-k*.06);return [Math.cos(a)*(4.2+k*1.3),9.15+k*.015,-22+Math.sin(a)*(3+k*.9)];}));
- ribbon(p,.08+k*.025,'#9de0cf',{thickness:.026,edge:false});
-}
+for(const m of root.children.slice(lakeBegin))m.userData.referenceGorge=true;
 // Paper pleats: a thin profile with scored planar ribs, never a closed mountain solid.
 function mountain({x,z,w,h,color,folds=11,lean=0}){
  const fn=(u,v)=>{const a=u*2-1;
@@ -163,85 +167,9 @@ const ranges=[
  [-23,-24,23,13,'#216a7d',10],[18,-25,23,14,'#2c7f8e',11],[-11,-31,22,14,'#408b99',11]];
 for(const [x,z,w,h,color,folds] of ranges)mountain({x,z,w,h,color,folds});
 // Cliff lamellae: scored strips wrapped around the two shoulders of the waterfall.
-function cliff(cx,cz,side){
- const first=root.children.length,colors=['#326675','#467e89','#62959c','#80b3af','#b0c9b8'];
- for(const color of colors){mat(color);mat(dark(color,.70));}
- // Paper scarp beneath the EXISTING lake lip (water y=9.07). The broad tops
- // stay below its lowest visible rim, instead of becoming peaks above the lake.
- const cores=[
-  {r:4.88,w:3.55,z:cz+1.15,top:8.47,base:1.02,depth:1.12,lean:.20},
-  {r:8.05,w:3.85,z:cz+.80,top:8.33,base:1.13,depth:1.32,lean:-.12},
-  {r:11.05,w:3.15,z:cz+.50,top:8.28,base:1.32,depth:1.06,lean:.15}
- ];
- function profile(points,t){let i=0;while(i<points.length-2&&t>points[i+1][0])i++;const a=points[i],b=points[i+1];return mix(a[1],b[1],(t-a[0])/(b[0]-a[0]));}
- for(const [i,c] of cores.entries()){
-  const face=(u,v)=>{
-   const cut=profile([[0,-.27],[.19,.02],[.61,-.19],[.81,.04],[1,-.30]],u),
-    fold=profile([[0,-.18],[.19,.18],[.77,.0],[1,-.40]],u)*c.depth,
-    x=side*(c.r+(u-.5)*c.w*(.96+.055*Math.sin(v*5.3+i))+c.lean*(v-.5)+.10*Math.sin(v*4.3+i)),
-    y=mix(c.base,c.top+cut,v),
-    z=c.z+fold+2.43*(1-v)+.06*Math.sin(v*5.4+i);
-   return V(x,y,z);
-  };
-  // Each broad plane is a cut thin card, folded at two unequal vertical seams.
-  // One real opening per flank has a recessed backing and folded paper reveals.
-  const opening=i===(side<0?1:0)?[[.35,.23],[.55,.19],[.68,.29],[.64,.43],[.49,.49],[.36,.39]]:null;
-  function faceCard(outline,color,hole=null,offset=0){
-   const shape=new THREE.Shape(outline.map(([u,v])=>new THREE.Vector2(u,v)));
-   if(hole)shape.holes.push(new THREE.Path(hole.map(([u,v])=>new THREE.Vector2(u,v))));
-   const g=new THREE.ExtrudeGeometry(shape,{depth:.075,bevelEnabled:false,curveSegments:1}),a=g.attributes.position;
-   for(let k=0;k<a.count;k++){const u=a.getX(k),v=a.getY(k),t=a.getZ(k),p=face(u,v);a.setXYZ(k,p.x,p.y,p.z+t+offset);}
-   g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();
-   const m=new THREE.Mesh(g,[mat(color),mat(dark(color,.70))]);m.castShadow=m.receiveShadow=true;root.add(m);sheetCount++;return m;
-  }
-  for(const [a,b,color] of [[0,.19,colors[(i+1)%3]],[.19,.77,colors[(i+2)%4]],[.77,1,colors[i%3]]]){
-   // Extra vertices on the two tall edges preserve a gently bent sheet, not a
-   // chain of horizontal steps. No large ledge spans neighbouring rock masses.
-   const outline=[[a,0],[b,0],[b,.28],[b,.63],[b,1],[a,1],[a,.68],[a,.31]];
-   faceCard(outline,color,a===.19?opening:null);
-  }
-  const backZ=cz-5.30-(c.r-4.88)*.70;
-  for(const u of [0,1])sheet((s,v)=>{const p=face(u,v);return V(p.x+side*(u===0?.12:-.12)*s,mix(p.y,mix(c.base,6.55,v),s),mix(p.z,backZ,s));},3,12,colors[(i+1)%3],.075);
-  sheet((u,v)=>{const p=face(u,1);return V(p.x,mix(p.y,6.55,v),mix(p.z,backZ,v));},12,3,colors[(i+1)%3],.075);
-  if(opening){
-   faceCard(opening,colors[0],null,-.70);
-   for(let k=0;k<opening.length;k++){
-    const a=opening[k],b=opening[(k+1)%opening.length];
-    sheet((u,v)=>{const p=face(mix(a[0],b[0],u),mix(a[1],b[1],u));p.z+=mix(.075,-.70,v);return p;},3,3,colors[k%2],.055);
-   }
-  }
-  // A short diagonal overlapping lamina; its cast shadow articulates a fracture.
-  if(i!==2)faceCard([[.09,.50],[.40,.44],[.69,.52],[.72,.79],[.58,.86],[.16,.78]],colors[(i+1)%4],null,.14);
-  // Only one small broken ledge on this rock. It never reaches across a flank.
-  if(i!==1){
-   const y=c.base+(c.top-c.base)*(i===0?.31:.66),u=.55,p=face(u,i===0?.31:.66);
-   for(let layer=0;layer<2;layer++){
-    const k=1-layer*.075,pts=[[-.85,-.12],[-.32,-.30],[.45,-.24],[.83,.10],[.30,.43],[-.58,.36]].map(([x,z])=>[p.x+x*k,-(p.z+z*k)]),
-     m=cutout(pts,colors[(i+layer+2)%5],.065);
-    m.rotation.x=-Math.PI/2;m.position.y=y+layer*.085;
-   }
-  }
- }
- for(const m of root.children.slice(first)){m.name='targeted-cliff-'+(side<0?'west':'east');m.userData.targetedCliff=true;}
-}
-cliff(-7,-9,-1);cliff(7.2,-9.5,1);
-hill(-9,-12,7.3,6.3,8,['#1e6868','#47837a','#7ba58d','#a6c59f'],.4);
-hill(10,-14,7.2,6.8,8.6,['#245f69','#4a827e','#80a99a','#b1cfb2'],1.6);
-// Rolled waterfall: a continuous bent sheet from lake lip to basin.
-const fallPath=curve([[0,9.24,-13.5],[0,9.24,-10.8],[0,8.85,-9.1],[0,7.6,-7.8],[0,4.1,-6.7],[0,1.1,-5.9],[0,.82,-3.9]]);
-for(let i=0;i<11;i++){
- const x=(i-5)*.50;
- sheet((u,v)=>{const p=fallPath.getPoint(u);p.x+=x+(v-.5)*(.58+.08*Math.sin(u*5+i));
-  p.z+=.12*Math.sin(u*20+i*.6)+.09*Math.cos(v*Math.PI*2);p.y+=.065*Math.sin(u*18+i*.9);
-  return p;},80,6,['#d7f2df','#92dcd3','#f1f5df','#6ec7c9','#c0ecdf'][i%5],.052);
-}
-for(let i=0;i<3;i++){
- const r=1.9+i*.72,z=-4.6+i*.16;
- const p=curve(Array.from({length:30},(_,j)=>{const a=.1+i*.35+j/29*Math.PI*1.55;return [Math.cos(a)*r,.86+i*.045,z+Math.sin(a)*r*.5];}));
- ribbon(p,.23+i*.045,['#eef4dc','#bce9d8','#e7f2df'][i],{thickness:.042});
-}
-for(let i=0;i<11;i++)sheet((u,v)=>{const a=i*.62,x=Math.cos(a)*(1.3+(i%3)*.32),z=-4.5+Math.sin(a)*.65;
- return V(x+(u-.5)*.7,.89+Math.sin(u*Math.PI)*(.24+i%3*.07)+Math.sin(v*Math.PI)*.08,z+(v-.5)*.32);},14,5,i%3?'#ddf0dd':'#96dace',.04);
+// New reference gorge replaces only the old cliff, two local cliff-shoulder
+// contour stacks and the old water curtain/impact rings. It joins the S river.
+buildReferenceGorge({root,sheet,cutout,ribbon,curve,mat,V,countPaper:()=>sheetCount++});
 // Root placement reads the actual prototype sheets; no detached plants over relief.
 root.updateMatrixWorld(true);
 const groundMeshes=root.children.filter(m=>m.isMesh),groundRay=new THREE.Raycaster();

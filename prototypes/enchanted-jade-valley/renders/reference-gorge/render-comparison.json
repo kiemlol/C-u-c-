@@ -1,0 +1,67 @@
+{
+  "outsideScopePixelControls": {
+    "overview": {
+      "changedPixels": 0,
+      "totalPixels": 2073600,
+      "maxChannelDifference": 0
+    },
+    "falls": {
+      "changedPixels": 0,
+      "totalPixels": 2073600,
+      "maxChannelDifference": 0
+    }
+  },
+  "renderCost": [
+    {
+      "metric": "sheets",
+      "before": 4515,
+      "after": 4780,
+      "change": 265,
+      "percent": 5.8693244739756345
+    },
+    {
+      "metric": "meshes",
+      "before": 923,
+      "after": 872,
+      "change": -51,
+      "percent": -5.525460455037923
+    },
+    {
+      "metric": "geometries",
+      "before": 923,
+      "after": 872,
+      "change": -51,
+      "percent": -5.525460455037923
+    },
+    {
+      "metric": "usedMaterials",
+      "before": 260,
+      "after": 243,
+      "change": -17,
+      "percent": -6.538461538461537
+    },
+    {
+      "metric": "drawCalls",
+      "before": 3404,
+      "after": 3092,
+      "change": -312,
+      "percent": -9.165687426556989
+    },
+    {
+      "metric": "triangles",
+      "before": 2274168,
+      "after": 2374080,
+      "change": 99912,
+      "percent": 4.393342972023184
+    },
+    {
+      "metric": "gorgeMeshes",
+      "before": 129,
+      "after": 78,
+      "change": -51,
+      "percent": -39.53488372093024
+    }
+  ],
+  "fpsMeasured": false,
+  "note": "Actual static render counters, same overview camera and 1080x1920 viewport. No FPS or player-load benchmark."
+}

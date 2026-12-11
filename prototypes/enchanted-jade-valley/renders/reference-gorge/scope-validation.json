@@ -1,0 +1,13 @@
+{
+  "baselineCommit": "a4bc7ab69ba1a82e480f518cc11526b35a843541",
+  "sourceOutsideWaterAndGorgeIdentical": true,
+  "outsideSha256": "ed8090aa17307a0c40a5ec979e389b8f0ab75a6e8dd0f3d807104779136597f0",
+  "libraryUnchanged": true,
+  "unchangedMeshesVerified": 794,
+  "unchangedGeometryMaterialPose": true,
+  "camerasAndLightingUnchanged": true,
+  "noPageErrors": true,
+  "finiteGeometry": true,
+  "invalidIndices": 0,
+  "degenerateGorgeTriangles": 0
+}
