@@ -1,0 +1,18 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "realBrowserTouchDispatch": true,
+  "oneFingerRotate": true,
+  "pinchZoomIn": true,
+  "pinchZoomOut": true,
+  "twoFingerPan": true,
+  "reachSelector": true,
+  "resetView": true,
+  "capacityMarkers": true,
+  "hideAndRestoreUI": true,
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "errors": [],
+  "physicalPhoneTest": false
+}

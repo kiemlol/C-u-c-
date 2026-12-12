@@ -1,0 +1,184 @@
+{
+  "unchangedInheritedMeshes": 894,
+  "inheritedSignaturesIdentical": true,
+  "fallsComparison": {
+    "changedPixels": 13,
+    "totalPixels": 2073600,
+    "maxChannelDelta": 24
+  },
+  "geometry": {
+    "meshes": {
+      "before": 919,
+      "after": 949,
+      "delta": 30
+    },
+    "triangles": {
+      "before": 1453232,
+      "after": 1786172,
+      "delta": 332940
+    },
+    "usedMaterials": {
+      "before": 271,
+      "after": 276,
+      "delta": 5
+    },
+    "extensionMeshes": {
+      "before": 24,
+      "after": 54,
+      "delta": 30
+    },
+    "extensionTriangles": {
+      "before": 122072,
+      "after": 455012,
+      "delta": 332940
+    }
+  },
+  "frames": [
+    {
+      "view": "full",
+      "width": 1080,
+      "height": 1920,
+      "drawCalls": {
+        "before": 3462,
+        "after": 3522,
+        "delta": 60
+      },
+      "renderedTrianglesIncludingShadowPass": {
+        "before": 2906400,
+        "after": 3572280
+      },
+      "paperPanels": {
+        "before": 5326,
+        "after": 10395
+      }
+    },
+    {
+      "view": "downstream",
+      "width": 1080,
+      "height": 1920,
+      "drawCalls": {
+        "before": 2932,
+        "after": 2992,
+        "delta": 60
+      },
+      "renderedTrianglesIncludingShadowPass": {
+        "before": 2729508,
+        "after": 3395388
+      },
+      "paperPanels": {
+        "before": 5326,
+        "after": 10395
+      }
+    },
+    {
+      "view": "falls",
+      "width": 1080,
+      "height": 1920,
+      "drawCalls": {
+        "before": 2105,
+        "after": 2135,
+        "delta": 30
+      },
+      "renderedTrianglesIncludingShadowPass": {
+        "before": 2465276,
+        "after": 2798216
+      },
+      "paperPanels": {
+        "before": 5326,
+        "after": 10395
+      }
+    },
+    {
+      "view": "full",
+      "width": 1920,
+      "height": 1080,
+      "drawCalls": {
+        "before": 3430,
+        "after": 3490,
+        "delta": 60
+      },
+      "renderedTrianglesIncludingShadowPass": {
+        "before": 2893360,
+        "after": 3559240
+      },
+      "paperPanels": {
+        "before": 5326,
+        "after": 10395
+      }
+    },
+    {
+      "view": "grove",
+      "width": 1920,
+      "height": 1080,
+      "drawCalls": {
+        "before": 1964,
+        "after": 2024,
+        "delta": 60
+      },
+      "renderedTrianglesIncludingShadowPass": {
+        "before": 2342116,
+        "after": 3007996
+      },
+      "paperPanels": {
+        "before": 5326,
+        "after": 10395
+      }
+    },
+    {
+      "view": "bamboo",
+      "width": 1920,
+      "height": 1080,
+      "drawCalls": {
+        "before": 1864,
+        "after": 1924,
+        "delta": 60
+      },
+      "renderedTrianglesIncludingShadowPass": {
+        "before": 1908036,
+        "after": 2573916
+      },
+      "paperPanels": {
+        "before": 5326,
+        "after": 10395
+      }
+    },
+    {
+      "view": "meadow",
+      "width": 1920,
+      "height": 1080,
+      "drawCalls": {
+        "before": 1773,
+        "after": 1833,
+        "delta": 60
+      },
+      "renderedTrianglesIncludingShadowPass": {
+        "before": 1600772,
+        "after": 2266652
+      },
+      "paperPanels": {
+        "before": 5326,
+        "after": 10395
+      }
+    },
+    {
+      "view": "detail",
+      "width": 1920,
+      "height": 1080,
+      "drawCalls": {
+        "before": 1853,
+        "after": 1913,
+        "delta": 60
+      },
+      "renderedTrianglesIncludingShadowPass": {
+        "before": 2305948,
+        "after": 2971828
+      },
+      "paperPanels": {
+        "before": 5326,
+        "after": 10395
+      }
+    }
+  ],
+  "fpsMeasured": false,
+  "fpsReason": "Static viewer renders on demand; capture uses software SwiftShader, not target mobile hardware."
+}

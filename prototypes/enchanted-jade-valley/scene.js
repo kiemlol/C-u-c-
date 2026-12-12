@@ -176,7 +176,7 @@ buildReferenceGorge({root,sheet,cutout,ribbon,curve,mat,V,countPaper:()=>sheetCo
 // UPPER LAKE SHORE LAND BEGIN
 const upperLakeShore=buildUpperLakeShore({root,sheet,V});
 // UPPER LAKE SHORE LAND END
-const fishingLayout=buildValleyExtension({root,sheet,V,upperLakeShore});
+const fishingLayout=buildValleyExtension({root,sheet,mat,V,upperLakeShore,countPaper:()=>sheetCount++});
 const fishingMarkers=createFishingMarkers(root,fishingLayout);
 // Root placement reads the actual prototype sheets; no detached plants over relief.
 root.updateMatrixWorld(true);
@@ -315,6 +315,9 @@ controls.addEventListener('change',render);
 const views={
  full:{target:[0,6,35],distance:270,pitch:57,yaw:0},
  downstream:{target:[0,2,83],distance:103,pitch:49,yaw:0},
+ grove:{target:[0,3,60],distance:76,pitch:49,yaw:-10},
+ bamboo:{target:[0,3,85],distance:78,pitch:49,yaw:14},
+ meadow:{target:[0,3,108],distance:76,pitch:49,yaw:-10},
  overview:{target:[0,8,-5],distance:94,pitch:49,yaw:0},
  falls:{target:[0,8,-10],distance:46,pitch:49,yaw:-9},
  botanical:{target:[-11,6.5,21],distance:29,pitch:49,yaw:12},
@@ -323,12 +326,13 @@ const views={
 };let current='overview';
 function setView(name){current=views[name]?name:'overview';const v=views[current],p=v.pitch*Math.PI/180,a=v.yaw*Math.PI/180;
  camera.position.set(v.target[0]+Math.sin(a)*Math.cos(p)*v.distance,v.target[1]+Math.sin(p)*v.distance,v.target[2]+Math.cos(a)*Math.cos(p)*v.distance);
- controls.target.set(...v.target);camera.lookAt(...v.target);controls.update();camera.updateMatrixWorld();document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===current));render();}
+ controls.target.set(...v.target);camera.lookAt(...v.target);controls.update();camera.updateMatrixWorld();document.querySelector('[data-reach]').value=['grove','bamboo','meadow'].includes(current)?current:'';document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===current));render();}
 function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;
  // Match the game's 28deg short-side lens in portrait, 28deg vertical in landscape.
  camera.fov=camera.aspect<1?THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(14*Math.PI/180)/camera.aspect)):28;camera.updateProjectionMatrix();render();}
 function render(){renderer.render(scene,camera);}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+document.querySelector('[data-reach]').onchange=e=>{if(e.target.value)setView(e.target.value);};
 document.querySelector('[data-reset]').onclick=()=>setView(current);
 document.querySelector('[data-capacity]').onclick=e=>{fishingMarkers.visible=!fishingMarkers.visible;e.currentTarget.setAttribute('aria-pressed',String(fishingMarkers.visible));render();};
 document.querySelector('.hide').onclick=e=>{const hidden=document.body.classList.toggle('ui-hidden');e.currentTarget.textContent=hidden?'Hiện UI':'Ẩn UI';};

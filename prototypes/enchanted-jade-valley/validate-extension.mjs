@@ -9,7 +9,7 @@ const mat=c=>{if(!mats.has(c))mats.set(c,new THREE.MeshBasicMaterial({color:c,si
 // Run the actual shared sheet constructor, not a simplified terrain surrogate.
 const sheet=new Function('THREE','root','mat','addBatch','dark','let sheetCount=0;'+source.slice(source.indexOf('function sheet('),source.indexOf('const V='))+'return sheet;')(THREE,root,mat,()=>{throw Error('Unexpected batch');},(c,k)=>'#'+new THREE.Color(c).multiplyScalar(k).getHexString());
 const V=(...p)=>new THREE.Vector3(...p),upperLakeShore=buildUpperLakeShore({root,sheet,V});
-const inherited=root.children.slice(),layout=buildValleyExtension({root,sheet,V,upperLakeShore});
+const inherited=root.children.slice(),layout=buildValleyExtension({root,sheet,mat,V,upperLakeShore});
 assert.equal(layout.lower.length,52);assert.equal(layout.upper.length,8);
 assert.equal(layout.capacity,60);assert.deepEqual(root.children.slice(0,inherited.length),inherited);
 const extension=root.children.filter(m=>m.userData.valleyExtension);root.updateMatrixWorld(true);
@@ -24,8 +24,10 @@ assert.equal(nonFinite,0);assert.equal(invalidIndices,0);assert.equal(degenerate
 const ray=new THREE.Raycaster(),clearings=[];
 for(const s of layout.lower){const heights=[];
  for(let j=0;j<13;j++){const r=j===12?0:s.radius,angle=j/12*Math.PI*2,x=s.position[0]+Math.cos(angle)*r,z=s.position[2]+Math.sin(angle)*r;
-  ray.set(V(x,30,z),V(0,-1,0));const hit=ray.intersectObjects(extension,false)[0];assert(hit,'Missing standing ground '+s.id);heights.push(hit.point.y);}
- assert(Math.max(...heights)-Math.min(...heights)<.05,'Uneven standing ground '+s.id);
+  ray.set(V(x,30,z),V(0,-1,0));const hit=ray.intersectObjects(extension.filter(m=>m.userData.downstreamTerrain),false)[0];assert(hit,'Missing standing ground '+s.id);heights.push(hit.point.y);
+  const obstructions=ray.intersectObjects(extension.filter(m=>m.userData.downstreamDecor),false).filter(h=>h.point.y>hit.point.y+.15&&h.point.y<hit.point.y+3.6);
+  assert.equal(obstructions.length,0,'Vegetation/stone obstruction at seat '+s.id);}
+ assert(Math.max(...heights)-Math.min(...heights)<.05,'Uneven standing ground '+s.id+': '+JSON.stringify(heights));
  assert(Math.abs(heights[12]-s.position[1])<.03,'Standing height mismatch '+s.id);
  clearings.push({id:s.id,position:s.position,groundHeight:heights[12],heightVariation:Math.max(...heights)-Math.min(...heights)});
 }
@@ -52,6 +54,6 @@ let target=controls.target.clone();move(1,135,320);move(2,215,320);assert(contro
 // Test cancellation and the remaining finger after a multi-touch transition.
 down(1,100,300);down(2,200,300);canvas.emit('pointercancel',{pointerId:2});move(1,125,310);up(1);assert(camera.position.toArray().every(Number.isFinite));
 controls.dispose();
-const result={capacity:60,lowerClearings:52,upperClearings:8,addedRiverLength:76,lowerMinimumSpacing:minimumSpacing,extensionMeshes:extension.length,extensionGeometries:new Set(extension.map(m=>m.geometry)).size,extensionMaterials:new Set(extension.map(m=>m.material)).size,extensionTriangles:triangles,extensionVertices:vertices,nonFinite,invalidIndices,degenerateTriangles:degenerate,all52GroundFootprintsPass:true,touchEventSimulation:{orbit:true,zoomIn:true,zoomOut:true,pan:true,cancel:true},browserQA:false,runtimePerformanceMeasured:false,clearings};
+const result={capacity:60,lowerClearings:52,upperClearings:8,addedRiverLength:76,lowerMinimumSpacing:minimumSpacing,extensionMeshes:extension.length,extensionGeometries:new Set(extension.map(m=>m.geometry)).size,extensionMaterials:new Set(extension.map(m=>m.material)).size,extensionTriangles:triangles,extensionVertices:vertices,nonFinite,invalidIndices,degenerateTriangles:degenerate,all52GroundFootprintsPass:true,all52HeadroomChecksPass:true,landscape:root.userData.downstreamLandscape,touchEventSimulation:{orbit:true,zoomIn:true,zoomOut:true,pan:true,cancel:true},browserQA:false,runtimePerformanceMeasured:false,clearings};
 mkdirSync(new URL('./renders/valley-extension/',import.meta.url),{recursive:true});writeFileSync(new URL('./renders/valley-extension/validation.json',import.meta.url),JSON.stringify(result,null,2)+'\n');
-console.log(JSON.stringify({...result,clearings:undefined},null,2));
+console.log(JSON.stringify({...result,clearings:undefined,landscape:{...result.landscape,assemblies:undefined}},null,2));

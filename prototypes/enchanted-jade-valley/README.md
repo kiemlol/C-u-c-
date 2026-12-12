@@ -48,4 +48,42 @@ Nước và cảnh đang tĩnh theo phạm vi Stage 0. Đây là geometry để 
 
 Kiểm tra bằng `node validate-extension.mjs`: 52/52 khoảng đứng có nền trên toàn bộ 13 điểm lấy mẫu, độ chênh nền dưới 0,05; không có giá trị không hữu hạn, index ngoài phạm vi hoặc tam giác suy biến ở geometry mới. Mô phỏng sự kiện pointer chạy qua OrbitControls thật: xoay một ngón, zoom vào/ra, kéo hai ngón và hủy touch đều đạt. Kết quả ở `renders/valley-extension/validation.json`.
 
-Giới hạn: managed preview không mở được relay cổng 4173; công cụ trình duyệt báo lỗi sandbox. Vì vậy chưa có ảnh render mới, chưa duyệt trực tiếp chất lượng hình ảnh trên điện thoại, chưa đo FPS/frame time/draw calls runtime hoặc thử 60 nhân vật thực tế. Kiểm tra geometry và pointer không thay thế nghiệm thu hình ảnh hoặc kiểm thử thiết bị thật. Hệ ánh sáng và vùng shadow cũ được giữ nguyên; chất lượng bóng ở hạ lưu xa cần được kiểm tra khi render khả dụng.
+Giới hạn của bản nối dài đầu tiên (trước cải tạo cảnh quan bên dưới): managed preview không mở được relay cổng 4173; công cụ trình duyệt báo lỗi sandbox. Vì vậy chưa có ảnh render mới, chưa duyệt trực tiếp chất lượng hình ảnh trên điện thoại, chưa đo FPS/frame time/draw calls runtime hoặc thử 60 nhân vật thực tế. Kiểm tra geometry và pointer không thay thế nghiệm thu hình ảnh hoặc kiểm thử thiết bị thật. Hệ ánh sáng và vùng shadow cũ được giữ nguyên; chất lượng bóng ở hạ lưu xa cần được kiểm tra khi render khả dụng.
+
+## Cảnh quan hạ lưu — bản chỉnh sửa sau đánh giá hình ảnh
+
+**Phạm vi:** chỉ phần hạ lưu mới. Giữ nguyên 52 + 8 vị trí bố trí, núi, hồ, đất quanh hồ, vách/thác, thực vật cũ, nước cũ, ánh sáng và các preset cũ. Không sửa game chính hoặc tích hợp hệ thống người chơi.
+
+**Tạo hình:** thay bốn dải đồi có đầu cắt đột ngột bằng trường cao độ liên tục trên các tờ giấy bờ sông, có gò, khe chuyển tiếp và đỉnh lệch. Giới hạn độ dịch dọc ở bờ ngoài để các đường offset không tự cuộn ngược trong khúc cua. Các mảng cỏ được đặt theo bề mặt giấy thực tế bằng raycast để tránh cắt xuyên địa hình.
+
+**Ba vùng:** vườn lá rộng / liễu, khúc sông tre, bãi đá / thảm hoa. Có 14 cây lá rộng với cành và rosette lá giấy uốn, 4 cây liễu rủ, 6 cụm tre (30 thân có đốt giấy), 17 bụi cây, 82 vỏ đá giấy lớn nhỏ, 34 cụm hoa và 39 cụm cỏ. Đá là các mặt giấy ghép có cạnh gấp và hai lớp nắp mỏng, không dùng khối ico đổi màu. Cây tùng và hoa đào cũ không đổi công thức. Bảng màu tiếp tục dùng các mực xanh, đá xám nâu, kem, vàng nhạt và hồng hiện có.
+
+**Vòng duyệt:** đã xem render toàn cảnh, vườn cây, rừng tre, bãi đá/hoa và cận cảnh. Sau vòng đầu đã sửa đất bị cuộn ở cua, đưa lớp cỏ về đúng bề mặt, gom tán cây thành cụm, thay dãy đá đều bằng các bãi sỏi không đều. Kiểm tra khoảng đứng phát hiện lá liễu lấn chỗ; đã đổi vị trí và kiểm tra lại. Không dùng cây để che các lỗi mép đất đã phát hiện.
+
+**Ảnh thật:** [Bảng duyệt trước/sau](downstream-review.html), [bảng ảnh tổng hợp](renders/downstream-landscape/comparison-board.png). Có 8 góc trước và 8 góc sau, gồm dọc 1080×1920, ngang 1920×1080, ba vùng hạ lưu, cận cấu trúc giấy và hồ/vách/thác. Các cặp dùng cùng camera và ánh sáng.
+
+**Kiểm tra:**
+
+- `node validate-extension.mjs`: 52/52 khoảng đứng đạt 13 mẫu nền và khoảng không cao 3,6 đơn vị, không cây/đá lấn chỗ; không NaN/Infinity, index sai hoặc tam giác suy biến ở geometry mới. Khoảng cách tâm tối thiểu 2,573 đơn vị.
+- `node capture-downstream.cjs`, `PHASE=before node capture-downstream.cjs` (chạy baseline trước khi sửa): render qua Chromium có sẵn của dự án; không lỗi console/page.
+- `node validate-downstream-browser.cjs`: Chrome giả lập 390×844 nhận touch qua CDP; xoay, zoom vào/ra, pan hai ngón, chọn vùng, đặt lại góc, marker và ẩn/hiện UI đều đạt. Đã đợi animation frame giữa touch để tránh kiểm thử trên sự kiện còn đang được trình duyệt gom.
+- `python compare-downstream.py`: 894 mesh kế thừa có chữ ký geometry/material/transform giống hệt. Ảnh cận hồ/vách/thác khác 13/2.073.600 pixel, sai khác kênh tối đa 24/255; không khẳng định khung này giống tuyệt đối từng pixel.
+- `npm run build`, `git diff --check`: đạt. Thư viện Papercraft không thay đổi.
+
+| Chỉ số thực tế | Trước | Sau |
+| --- | ---: | ---: |
+| Mesh toàn scene | 919 | 949 |
+| Tam giác geometry toàn scene | 1.453.232 | 1.786.172 |
+| Material được dùng toàn scene | 271 | 276 |
+| Mesh / geometry hạ lưu | 24 / 24 | 54 / 54 |
+| Material được dùng trong hạ lưu | 24 | 46 |
+| Tam giác hạ lưu | 122.072 | 455.012 |
+| Thành phần giấy toàn scene theo bộ đếm | 5.326 | 10.395 |
+| Draw calls toàn cảnh dọc, gồm pass bóng | 3.462 | 3.522 |
+| Tam giác render toàn cảnh dọc, gồm pass bóng | 2.906.400 | 3.572.280 |
+
+5.079 tờ/panel cảnh quan mới được gộp thành mesh theo material và loại nền/thực vật để kiểm tra riêng nền; marker 60 chỗ vẫn dùng một InstancedMesh, mặc định tắt. Tổng draw calls tăng 60 ở cùng góc toàn cảnh dọc; tam giác geometry tăng 22,9%. Đây là chi phí tăng thực tế, không phải một bản tối ưu hay benchmark 60 người.
+
+**Giới hạn còn lại:** ảnh dùng SwiftShader trên máy Cloud; chưa đo FPS trên điện thoại thật, chưa kiểm thử 60 nhân vật hoạt động đồng thời. Vẫn giữ hành lang bờ tương đối liên tục cho các chỗ câu; nước và các nét dòng chảy chưa thiết kế lại. Ánh sáng/vùng shadow cũ giữ nguyên nên chất lượng bóng xa chưa đồng đều như vùng cận. Đây là bản để duyệt chất lượng cảnh quan, chưa được coi là nghiệm thu nghệ thuật cuối cùng.
+
+Source mới/chỉnh sửa: `downstream-landscape.js`, `valley-extension.js`, `scene.js`, `index.html`, `validate-extension.mjs`, `capture-downstream.cjs`, `validate-downstream-browser.cjs`, `compare-downstream.py`, `downstream-review.html`, README, bundle dist và kết quả trong `renders/downstream-landscape/`, `renders/valley-extension/validation.json`.

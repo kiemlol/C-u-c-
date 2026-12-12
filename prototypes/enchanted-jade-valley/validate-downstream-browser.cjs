@@ -1,0 +1,20 @@
+const {chromium}=require('@playwright/test'),assert=require('node:assert/strict'),fs=require('node:fs');
+(async()=>{
+ const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']}),context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true}),p=await context.newPage();p.setDefaultTimeout(180000);
+ const errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('http://localhost:3004/?view=downstream',{waitUntil:'networkidle'});await p.waitForFunction(()=>window.jadePrototype?.ready);
+ const cdp=await context.newCDPSession(p),touch=async(type,points)=>{await cdp.send('Input.dispatchTouchEvent',{type,touchPoints:points.map(([id,x,y])=>({id,x,y,radiusX:2,radiusY:2,force:1}))});await p.evaluate(()=>new Promise(requestAnimationFrame));};
+ const state=()=>p.evaluate(()=>({position:jadePrototype.camera.position.toArray(),target:jadePrototype.controls.target.toArray(),distance:jadePrototype.controls.getDistance()}));
+ const dist=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));let before=await state();
+ await touch('touchStart',[[1,130,190]]);await touch('touchMove',[[1,190,225]]);await touch('touchEnd',[]);let after=await state();assert(dist(before.position,after.position)>.1);
+ await touch('touchStart',[[1,100,200]]);await touch('touchStart',[[1,100,200],[2,250,200]]);before=await state();await touch('touchMove',[[1,70,200],[2,280,200]]);after=await state();assert(after.distance<before.distance);const zoomIn=true;
+ before=after;await touch('touchMove',[[1,115,200],[2,235,200]]);after=await state();assert(after.distance>before.distance,JSON.stringify({before,after}));
+ before=after;await touch('touchMove',[[1,135,220],[2,255,220]]);after=await state();assert(dist(before.target,after.target)>.1);await touch('touchEnd',[]);
+ await p.selectOption('[data-reach]','bamboo');before=await state();assert(dist(before.target,[0,3,85])<1e-6);
+ await touch('touchStart',[[1,130,190]]);await touch('touchMove',[[1,175,230]]);await touch('touchEnd',[]);await p.locator('[data-reset]').click();after=await state();assert(dist(before.position,after.position)<1e-6);
+ await p.locator('[data-capacity]').click();assert.equal(await p.evaluate(()=>jadePrototype.scene.getObjectByName('fishing-layout-60').visible),true);
+ await p.locator('.hide').click();assert.equal(await p.locator('body').evaluate(e=>e.classList.contains('ui-hidden')),true);assert.equal(await p.locator('.hide').innerText(),'Hiện UI');await p.locator('.hide').click();
+ const gpu=await p.evaluate(()=>{const g=jadePrototype.renderer.getContext(),e=g.getExtension('WEBGL_debug_renderer_info');return e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER);});
+ await p.screenshot({path:'renders/downstream-landscape/mobile-controls-390x844.png'});
+ const result={viewport:[390,844],realBrowserTouchDispatch:true,oneFingerRotate:true,pinchZoomIn:zoomIn,pinchZoomOut:true,twoFingerPan:true,reachSelector:true,resetView:true,capacityMarkers:true,hideAndRestoreUI:true,gpu,errors,physicalPhoneTest:false};
+ fs.writeFileSync('renders/downstream-landscape/browser-validation.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));await browser.close();assert.equal(errors.length,0);
+})().catch(e=>{console.error(e);process.exit(1)});
