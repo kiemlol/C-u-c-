@@ -35,4 +35,17 @@ Capture dùng Chromium hiện có ở `/usr/bin/chromium`, không cần tạo nh
 
 `scene.js` hoàn toàn riêng. Không import source game hoặc dùng localStorage. Bản sao nguyên trạng của Papercraft 0.7.0 ở `vendor/lib`, giữ MIT trong `vendor/LICENSE`; không thay thư viện của Sông Mơ. Không có ảnh bên thứ ba hoặc ảnh sinh trong scene.
 
-Nước và cảnh đang tĩnh theo phạm vi Stage 0. Đây là geometry để duyệt nghệ thuật, chưa benchmark hoặc tích hợp vào phòng 60 người. Không push GitHub hoặc triển khai Sites.
+Nước và cảnh đang tĩnh theo phạm vi Stage 0. Đây là geometry để duyệt nghệ thuật, chưa benchmark hoặc tích hợp vào phòng 60 người. Game chính chưa sử dụng prototype này. Bản test riêng được xuất bản trên Sites từ nhánh `codex/map-redesign-v2-stage-0`.
+
+## Nối dài hạ lưu và điều khiển chạm — 12/12/2026
+
+- Giữ nguyên source núi, hồ, đất sau hồ và vách/thác của commit `4ba9b3c`.
+- `valley-extension.js` nối thêm 76 đơn vị về hạ lưu, từ z=44 đến z=120; đoạn sông cũ dài 51 đơn vị. Các lớp bờ giấy nối tiếp hai bên dòng sông.
+- Bố trí thử 52 chỗ dưới thác (26 mỗi bờ) và giữ 8 khoảng đứng quanh hồ trên. Đây là dữ liệu bố trí, chưa phải tích hợp phòng 60 người, nhân vật, spawning hoặc navmesh. Nút **Xem 60 vị trí** hiện các vòng đánh dấu, mặc định tắt.
+- Khoảng đứng hạ lưu bán kính 0,72 đơn vị; khoảng cách tâm nhỏ nhất đo được 2,573 đơn vị. Phân bố theo chiều dài đường bờ để tránh dồn chỗ ở các khúc cua.
+- Một ngón xoay, hai ngón kéo để di chuyển, chụm/tách để thu phóng. Chuột: kéo trái xoay, kéo phải di chuyển, lăn để thu phóng. **Đặt lại góc** trả về preset đang chọn. **Toàn map** xem toàn tuyến; **Hạ lưu mới** xem phần nối dài. Các preset cũ giữ nguyên thông số, camera game chính không đổi.
+- Chỉ render khi tương tác hoặc đổi kích thước; không thêm vòng render liên tục. Các mặt giấy mới được gộp theo material trong riêng phần mở rộng: 24 mesh / 24 geometry / 24 material được sử dụng / 122.072 tam giác thực tế từ geometry. Marker 60 chỗ dùng 1 InstancedMesh, mặc định không render.
+
+Kiểm tra bằng `node validate-extension.mjs`: 52/52 khoảng đứng có nền trên toàn bộ 13 điểm lấy mẫu, độ chênh nền dưới 0,05; không có giá trị không hữu hạn, index ngoài phạm vi hoặc tam giác suy biến ở geometry mới. Mô phỏng sự kiện pointer chạy qua OrbitControls thật: xoay một ngón, zoom vào/ra, kéo hai ngón và hủy touch đều đạt. Kết quả ở `renders/valley-extension/validation.json`.
+
+Giới hạn: managed preview không mở được relay cổng 4173; công cụ trình duyệt báo lỗi sandbox. Vì vậy chưa có ảnh render mới, chưa duyệt trực tiếp chất lượng hình ảnh trên điện thoại, chưa đo FPS/frame time/draw calls runtime hoặc thử 60 nhân vật thực tế. Kiểm tra geometry và pointer không thay thế nghiệm thu hình ảnh hoặc kiểm thử thiết bị thật. Hệ ánh sáng và vùng shadow cũ được giữ nguyên; chất lượng bóng ở hạ lưu xa cần được kiểm tra khi render khả dụng.

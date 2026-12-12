@@ -11,6 +11,8 @@ contour-cut bank laminations, rolled waterfall strips, botanical folded leaves/p
 No solid low-poly rocks, procedural noise overlay, external images or generated art.
 */
 import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { buildValleyExtension, createFishingMarkers } from './valley-extension.js';
 import { buildReferenceGorge } from './reference-gorge.js';
 import { buildUpperLakeShore, batchUpperLakeShoreTrees } from './upper-lake-shore.js';
 import { paperMaterial, paperTextures, PAPER_LIGHT } from './vendor/lib/paperkit-3d.js';
@@ -174,6 +176,8 @@ buildReferenceGorge({root,sheet,cutout,ribbon,curve,mat,V,countPaper:()=>sheetCo
 // UPPER LAKE SHORE LAND BEGIN
 const upperLakeShore=buildUpperLakeShore({root,sheet,V});
 // UPPER LAKE SHORE LAND END
+const fishingLayout=buildValleyExtension({root,sheet,V,upperLakeShore});
+const fishingMarkers=createFishingMarkers(root,fishingLayout);
 // Root placement reads the actual prototype sheets; no detached plants over relief.
 root.updateMatrixWorld(true);
 const groundMeshes=root.children.filter(m=>m.isMesh),groundRay=new THREE.Raycaster();
@@ -301,8 +305,16 @@ flush();
 batchUpperLakeShoreTrees(root,root.children.slice(shoreTreeStart));
 // UPPER LAKE SHORE TREES END
 // No global sepia post-process. The neutral matte material and physical relief do the work.
-const camera=new THREE.PerspectiveCamera(48,1,.1,350);
+const camera=new THREE.PerspectiveCamera(48,1,.1,650);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=false;controls.minDistance=12;controls.maxDistance=320;
+controls.minPolarAngle=THREE.MathUtils.degToRad(12);controls.maxPolarAngle=THREE.MathUtils.degToRad(80);
+controls.screenSpacePanning=false;controls.panSpeed=1.0;controls.rotateSpeed=.65;controls.zoomSpeed=.8;
+controls.touches.ONE=THREE.TOUCH.ROTATE;controls.touches.TWO=THREE.TOUCH.DOLLY_PAN;
+controls.addEventListener('change',render);
 const views={
+ full:{target:[0,6,35],distance:270,pitch:57,yaw:0},
+ downstream:{target:[0,2,83],distance:103,pitch:49,yaw:0},
  overview:{target:[0,8,-5],distance:94,pitch:49,yaw:0},
  falls:{target:[0,8,-10],distance:46,pitch:49,yaw:-9},
  botanical:{target:[-11,6.5,21],distance:29,pitch:49,yaw:12},
@@ -311,15 +323,17 @@ const views={
 };let current='overview';
 function setView(name){current=views[name]?name:'overview';const v=views[current],p=v.pitch*Math.PI/180,a=v.yaw*Math.PI/180;
  camera.position.set(v.target[0]+Math.sin(a)*Math.cos(p)*v.distance,v.target[1]+Math.sin(p)*v.distance,v.target[2]+Math.cos(a)*Math.cos(p)*v.distance);
- camera.lookAt(...v.target);camera.updateMatrixWorld();document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===current));render();}
+ controls.target.set(...v.target);camera.lookAt(...v.target);controls.update();camera.updateMatrixWorld();document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===current));render();}
 function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;
  // Match the game's 28deg short-side lens in portrait, 28deg vertical in landscape.
  camera.fov=camera.aspect<1?THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(14*Math.PI/180)/camera.aspect)):28;camera.updateProjectionMatrix();render();}
 function render(){renderer.render(scene,camera);}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
-document.querySelector('.hide').onclick=()=>document.body.classList.toggle('capture');
+document.querySelector('[data-reset]').onclick=()=>setView(current);
+document.querySelector('[data-capacity]').onclick=e=>{fishingMarkers.visible=!fishingMarkers.visible;e.currentTarget.setAttribute('aria-pressed',String(fishingMarkers.visible));render();};
+document.querySelector('.hide').onclick=e=>{const hidden=document.body.classList.toggle('ui-hidden');e.currentTarget.textContent=hidden?'Hiện UI':'Ẩn UI';};
 addEventListener('keydown',e=>{if(e.key.toLowerCase()==='h')document.body.classList.toggle('capture');});
 addEventListener('resize',resize);
 if(new URLSearchParams(location.search).has('capture'))document.body.classList.add('capture');
-resize();setView(new URLSearchParams(location.search).get('view')||'overview');
-window.jadePrototype={ready:true,setView,render,scene,camera,renderer,views,stats:()=>({sheets:sheetCount,materials:mats.size,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles}),scope:'standalone-art-only'};
+resize();setView(new URLSearchParams(location.search).get('view')||'full');
+window.jadePrototype={ready:true,setView,render,scene,camera,renderer,views,controls,fishingLayout,stats:()=>({sheets:sheetCount,materials:mats.size,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles}),scope:'standalone-art-only'};
